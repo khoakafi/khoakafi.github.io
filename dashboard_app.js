@@ -2341,7 +2341,7 @@ window.__knPaneH = function(){ return (window.innerWidth || 999) < 620 ? 84 : 11
 window.__knRsiH = function(){ return ((KN_IND.rsi ? 1 : 0) + (KN_IND.pe ? 1 : 0) + (KN_IND.pb ? 1 : 0)) * window.__knPaneH(); };
 window.__knDo = { on: false, a: null, b: null, xong: false };
 /* 28/11/2026 anh Khoa: cong cu ke duong xu huong (trend line). Bam diem dau, bam diem cuoi; luu theo ma (localStorage kn_tl_<MA>).
-   Moi diem luu {t: thoi gian nen, o: so phien vuot nen cuoi (ke ra tuong lai), p: gia}. Net dut keo dai sang phai. */
+   Moi diem luu {t: thoi gian nen, o: so phien vuot nen cuoi (ke ra tuong lai), p: gia}. Chi ve doan A-B (29/11 anh Khoa bo net dut keo dai). */
 window.__knTl = { on: false, a: null, b: null, sel: null };
 function knTlDoc(t){ try { return JSON.parse(localStorage.getItem('kn_tl_' + t) || '[]') || []; } catch(e){ return []; } }
 function knTlGhi(t, ds){ try { if (ds.length) localStorage.setItem('kn_tl_' + t, JSON.stringify(ds)); else localStorage.removeItem('kn_tl_' + t); } catch(e){} }
@@ -2399,8 +2399,6 @@ function knVeTl(){
       const A = knTlXY(L.a), B = knTlXY(L.b); if (!A || !B) return; const sel = i === T.sel;
       g.strokeStyle = '#1F4FD8'; g.lineWidth = sel ? 2.6 : 1.6; g.setLineDash([]);
       g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(B[0], B[1]); g.stroke();
-      if (Math.abs(B[0] - A[0]) > 2) { const k = (B[1] - A[1]) / (B[0] - A[0]), R = B[0] > A[0] ? B : A, xe = B[0] > A[0] ? wR : 0;
-        g.setLineDash([5, 4]); g.lineWidth = 1.1; g.globalAlpha = .6; g.beginPath(); g.moveTo(R[0], R[1]); g.lineTo(xe, R[1] + k * (xe - R[0])); g.stroke(); g.globalAlpha = 1; g.setLineDash([]); }
       if (sel) { g.fillStyle = '#fff'; g.strokeStyle = '#1F4FD8'; g.lineWidth = 1.6; [A, B].forEach(P => { g.beginPath(); g.rect(P[0] - 4, P[1] - 4, 8, 8); g.fill(); g.stroke(); }); }
     });
     const L = T.sel != null ? knTlDoc(curT)[T.sel] : null, A = L && knTlXY(L.a), B = L && knTlXY(L.b);
