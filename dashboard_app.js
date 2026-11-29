@@ -2342,28 +2342,34 @@ window.__knRsiH = function(){ return ((KN_IND.rsi ? 1 : 0) + (KN_IND.pe ? 1 : 0)
 window.__knDo = { on: false, a: null, b: null, xong: false };
 /* 28/11/2026 anh Khoa: cong cu ke duong xu huong (trend line). Bam diem dau, bam diem cuoi; luu theo ma (localStorage kn_tl_<MA>).
    Moi diem luu {t: thoi gian nen, o: so phien vuot nen cuoi (ke ra tuong lai), p: gia}. Net dut keo dai sang phai. */
-window.__knTl = { on: false, a: null, b: null };
+window.__knTl = { on: false, a: null, b: null, sel: null };
 function knTlDoc(t){ try { return JSON.parse(localStorage.getItem('kn_tl_' + t) || '[]') || []; } catch(e){ return []; } }
 function knTlGhi(t, ds){ try { if (ds.length) localStorage.setItem('kn_tl_' + t, JSON.stringify(ds)); else localStorage.removeItem('kn_tl_' + t); } catch(e){} }
 function knVeTools(){
+  /* 29/11/2026 anh Khoa: thanh doc nho ben trai chart kieu AmiBroker (khong chinh inh). Chi bao: chu ngan + gach mau; cong cu: icon. */
   const box = document.getElementById('dTools'); if (!box) return;
-  const DS = [['ma20', 'MA20', '#2962FF'], ['ma50', 'MA50', '#FF9800'], ['ma200', 'MA200', '#9C27B0'], ['rsi', 'RSI', '#7E57C2'], ['pe', 'P/E', '#475569'], ['pb', 'P/B', '#18A34B']];
-  const nut = (k, ten, mau, bat) => `<button type="button" data-k="${k}" class="knTool${bat ? ' on' : ''}" style="--m:${mau}"><i></i>${ten}</button>`;
-  box.innerHTML = DS.map(d => nut(d[0], d[1], d[2], !!KN_IND[d[0]])).join('')
-    + `<button type="button" data-k="do" class="knTool knDo${window.__knDo.on ? ' on' : ''}" title="Bấm điểm đầu rồi điểm cuối trên chart để đo % (Esc để xoá)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/></svg>Đo %</button>`
-    + `<button type="button" data-k="tl" class="knTool knDo${window.__knTl.on ? ' on' : ''}" title="Kẻ đường xu hướng: bấm điểm đầu rồi điểm cuối trên chart (Esc để huỷ)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19 20 5"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="5" r="2"/></svg>Kẻ</button>`
-    + (curT && knTlDoc(curT).length ? `<button type="button" data-k="tlx" class="knTool" title="Xoá các đường đã kẻ của ${curT}">Xoá nét kẻ (${knTlDoc(curT).length})</button>` : '');
+  const DS = [['ma20', '20', '#2962FF', 'MA20'], ['ma50', '50', '#FF9800', 'MA50'], ['ma200', '200', '#9C27B0', 'MA200'], ['rsi', 'RSI', '#7E57C2', 'RSI 14'], ['pe', 'P/E', '#475569', 'P/E theo ngày'], ['pb', 'P/B', '#18A34B', 'P/B theo ngày']];
+  const ico = {
+    tl: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19 19 5"/><circle cx="5" cy="19" r="2.2" fill="currentColor"/><circle cx="19" cy="5" r="2.2" fill="currentColor"/></svg>',
+    do: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/></svg>'};
+  box.innerHTML = DS.map(d => `<button type="button" data-k="${d[0]}" class="knTool${KN_IND[d[0]] ? ' on' : ''}" style="--m:${d[2]}" title="${d[3]}">${d[1]}<i></i></button>`).join('')
+    + '<span class="knSep"></span>'
+    + `<button type="button" data-k="tl" class="knTool knIco${window.__knTl.on ? ' act' : ''}" title="Kẻ đường xu hướng: giữ chuột kéo từ điểm A tới điểm B. Bấm vào đường để chọn, Delete để xoá.">${ico.tl}</button>`
+    + `<button type="button" data-k="do" class="knTool knIco${window.__knDo.on ? ' act' : ''}" title="Đo %: bấm điểm đầu rồi điểm cuối (Esc để xoá)">${ico.do}</button>`;
   if (!document.getElementById('knToolCss')) { const st = document.createElement('style'); st.id = 'knToolCss';
-    st.textContent = '#dTools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}'
-      + '.knTool{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:1px solid #DDE1E6;border-radius:7px;background:#fff;color:#6B7280;font:600 12.5px Inter,sans-serif;cursor:pointer}'
-      + '.knTool i{width:12px;height:3px;border-radius:2px;background:#C3CCD8}.knTool.on{color:#111827;border-color:#B8C2CF;background:#F6F8FA}.knTool.on i{background:var(--m)}'
-      + '.knTool.knDo.on{color:#fff;background:#18A34B;border-color:#18A34B}.knTool:hover{border-color:#9AA4B2}'
-      + '#proK.coRsi{height:auto!important}';
+    st.textContent = '#dTools{display:flex;flex-direction:column;gap:3px;width:34px;flex:none;padding:4px 3px;border:1px solid #E6EAEE;border-radius:9px;background:#FAFBFC;margin-top:2px}'
+      + '.knTool{position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:24px;padding:0;border:0;border-radius:6px;background:none;color:#8A93A0;font:700 9.5px/1 Inter,sans-serif;letter-spacing:-.2px;cursor:pointer}'
+      + '.knTool i{position:absolute;left:6px;right:6px;bottom:2px;height:2px;border-radius:2px;background:transparent}.knTool.on{color:#1F2937;background:#EEF1F5}.knTool.on i{background:var(--m)}'
+      + '.knTool:hover{background:#EEF1F5;color:#1F2937}.knTool.knIco.act{background:#18A34B;color:#fff}'
+      + '.knSep{height:1px;background:#E1E6EB;margin:3px 2px}'
+      + '#proK.coRsi{height:auto!important}'
+      + '#knTlDel{position:absolute;z-index:8;width:22px;height:22px;border-radius:50%;border:1px solid #E5484D;background:#fff;color:#E5484D;font:700 13px/20px Inter,sans-serif;text-align:center;cursor:pointer;padding:0;box-shadow:0 2px 6px rgba(0,0,0,.15)}'
+      + '#knTlDel:hover{background:#E5484D;color:#fff}'
+      + '@media(max-width:700px){#dTools{width:30px}.knTool{width:23px;font-size:8.5px}}';
     document.head.appendChild(st); }
   box.onclick = function(e){ const b = e.target.closest('.knTool'); if (!b) return; const k = b.dataset.k;
-    if (k === 'do') { const D = window.__knDo; D.on = !D.on; D.a = D.b = null; D.xong = false; if (D.on) { window.__knTl.on = false; window.__knTl.a = window.__knTl.b = null; } knVeTools(); if (window.__knVeDo) window.__knVeDo(); if (window.__knVeTl) window.__knVeTl(); return; }
-    if (k === 'tl') { const T = window.__knTl; T.on = !T.on; T.a = T.b = null; if (T.on) { const D = window.__knDo; D.on = false; D.a = D.b = null; D.xong = false; } knVeTools(); if (window.__knVeDo) window.__knVeDo(); if (window.__knVeTl) window.__knVeTl(); return; }
-    if (k === 'tlx') { knTlGhi(curT, []); knVeTools(); if (window.__knVeTl) window.__knVeTl(); return; }
+    if (k === 'do') { const D = window.__knDo; D.on = !D.on; D.a = D.b = null; D.xong = false; if (D.on) { window.__knTl.on = false; } knVeTools(); if (window.__knVeDo) window.__knVeDo(); knVeTl(); return; }
+    if (k === 'tl') { const T = window.__knTl; T.on = !T.on; T.a = T.b = null; if (T.on) { const D = window.__knDo; D.on = false; D.a = D.b = null; D.xong = false; } knVeTools(); if (window.__knVeDo) window.__knVeDo(); knVeTl(); return; }
     KN_IND[k] = KN_IND[k] ? 0 : 1; b.classList.toggle('on', !!KN_IND[k]);
     try { localStorage.setItem('kn_ind', JSON.stringify(KN_IND)); } catch(x){}
     if (k === 'rsi' || k === 'pe' || k === 'pb') { proLoadedFor = null; loadProChart(); if (window.__knTranMan) setTimeout(window.__knTranMan, 30); return; }
@@ -2371,6 +2377,80 @@ function knVeTools(){
     try { if (sr) sr.applyOptions({ visible: !!KN_IND[k] }); } catch(x){}
     if (window.__proLegend) window.__proLegend(null);
   };
+}
+/* ==== Duong xu huong kieu AmiBroker: keo A -> B; bam vao duong de chon (to dam + 2 tay nam + nut x), keo tay nam / keo ca duong,
+   Delete / Backspace / nut x de xoa. Su kien bat o pha capture tren #proPx -> chart khong bi keo theo khi dang ve. ==== */
+function knTlIdx(d){ const ts = curOhlc.t; let lo = 0, hi = ts.length - 1; if (d.t <= ts[0]) return 0; if (d.t >= ts[hi]) return hi + (d.o || 0);
+  while (lo < hi) { const m = (lo + hi + 1) >> 1; if (ts[m] <= d.t) lo = m; else hi = m - 1; } return lo; }
+function knTlTu(l, p){ const n = curOhlc.t.length - 1, i = Math.round(l), c = Math.max(0, Math.min(n, i)); return { t: curOhlc.t[c], o: i > n ? i - n : 0, p: +(+p).toFixed(2) }; }
+function knTlXY(d){ try { const x = proChart.timeScale().logicalToCoordinate(knTlIdx(d)), y = proCandle.priceToCoordinate(d.p); return (x == null || y == null) ? null : [x, y]; } catch(e){ return null; } }
+function knVeTl(){
+  try {
+    const px = document.getElementById('proPx'); if (!px || !proChart || !curOhlc) return;
+    let cv = document.getElementById('proTlCv');
+    if (!cv) { cv = document.createElement('canvas'); cv.id = 'proTlCv'; cv.style.cssText = 'position:absolute;left:0;top:0;z-index:4;pointer-events:none'; px.appendChild(cv); }
+    const w = px.clientWidth, h = px.clientHeight, dpr = window.devicePixelRatio || 1;
+    if (cv.width !== Math.round(w*dpr) || cv.height !== Math.round(h*dpr)) { cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr); cv.style.width = w+'px'; cv.style.height = h+'px'; }
+    const g = cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,w,h);
+    const T = window.__knTl; px.style.cursor = (T.on || window.__knDo.on) ? 'crosshair' : '';
+    const ds = knTlDoc(curT); if (T.on && T.a && T.b) ds.push({a: T.a, b: T.b});
+    const wR = w - 60; let del = document.getElementById('knTlDel');
+    ds.forEach((L, i) => {
+      const A = knTlXY(L.a), B = knTlXY(L.b); if (!A || !B) return; const sel = i === T.sel;
+      g.strokeStyle = '#1F4FD8'; g.lineWidth = sel ? 2.6 : 1.6; g.setLineDash([]);
+      g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(B[0], B[1]); g.stroke();
+      if (Math.abs(B[0] - A[0]) > 2) { const k = (B[1] - A[1]) / (B[0] - A[0]), R = B[0] > A[0] ? B : A, xe = B[0] > A[0] ? wR : 0;
+        g.setLineDash([5, 4]); g.lineWidth = 1.1; g.globalAlpha = .6; g.beginPath(); g.moveTo(R[0], R[1]); g.lineTo(xe, R[1] + k * (xe - R[0])); g.stroke(); g.globalAlpha = 1; g.setLineDash([]); }
+      if (sel) { g.fillStyle = '#fff'; g.strokeStyle = '#1F4FD8'; g.lineWidth = 1.6; [A, B].forEach(P => { g.beginPath(); g.rect(P[0] - 4, P[1] - 4, 8, 8); g.fill(); g.stroke(); }); }
+    });
+    const L = T.sel != null ? knTlDoc(curT)[T.sel] : null, A = L && knTlXY(L.a), B = L && knTlXY(L.b);
+    if (A && B) { if (!del) { del = document.createElement('button'); del.id = 'knTlDel'; del.type = 'button'; del.title = 'Xoá đường này (Delete)'; del.textContent = '×';
+        del.onmousedown = e => e.stopPropagation(); del.onclick = e => { e.stopPropagation(); knTlXoa(); }; }
+      if (del.parentNode !== px) px.appendChild(del);
+      del.style.left = Math.max(2, Math.min(w - 26, (A[0] + B[0]) / 2 + 10)) + 'px'; del.style.top = Math.max(2, Math.min(h - 26, (A[1] + B[1]) / 2 - 28)) + 'px'; del.style.display = '';
+    } else if (del) del.style.display = 'none';
+  } catch(e){}
+}
+window.__knVeTl = knVeTl;
+function knTlXoa(){ const T = window.__knTl; if (T.sel == null) return; const ds = knTlDoc(curT); ds.splice(T.sel, 1); knTlGhi(curT, ds); T.sel = null; knVeTl(); }
+function knTlNoi(px){
+  if (px.__knTl) return; px.__knTl = 1;
+  const pt = e => { const r = px.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top, r.width]; };
+  const tu = (x, y) => { const l = proChart.timeScale().coordinateToLogical(x), p = proCandle.coordinateToPrice(y); return (l == null || p == null) ? null : knTlTu(l, p); };
+  const dS = (P, A, B) => { const dx = B[0] - A[0], dy = B[1] - A[1], L2 = dx*dx + dy*dy; let t = L2 ? ((P[0]-A[0])*dx + (P[1]-A[1])*dy) / L2 : 0; t = Math.max(0, Math.min(1, t)); return Math.hypot(P[0] - A[0] - t*dx, P[1] - A[1] - t*dy); };
+  px.addEventListener('mousedown', e => {
+    if (e.button !== 0 || !proChart || !curOhlc || (e.target && e.target.id === 'knTlDel')) return; const [x, y, w] = pt(e); if (x > w - 58) return;
+    const T = window.__knTl; let keo = null;
+    if (T.on) { const a = tu(x, y); if (!a) return; T.a = a; T.b = a; keo = {kieu: 'moi', x0: x, y0: y}; }
+    else {
+      const ds = knTlDoc(curT); let hit = null;
+      ds.forEach((L, i) => { if (hit) return; const A = knTlXY(L.a), B = knTlXY(L.b); if (!A || !B) return;
+        if (Math.hypot(x - A[0], y - A[1]) < 8) hit = {i, kieu: 'a'}; else if (Math.hypot(x - B[0], y - B[1]) < 8) hit = {i, kieu: 'b'}; else if (dS([x, y], A, B) < 6) hit = {i, kieu: 'ca'}; });
+      if (!hit) { if (T.sel != null) { T.sel = null; knVeTl(); } return; }       // bam ra ngoai -> bo chon, chart keo binh thuong
+      T.sel = hit.i; const L = ds[hit.i];
+      keo = {kieu: hit.kieu, i: hit.i, x0: x, y0: y, l0: proChart.timeScale().coordinateToLogical(x), p0: proCandle.coordinateToPrice(y),
+        a: {l: knTlIdx(L.a), p: L.a.p}, b: {l: knTlIdx(L.b), p: L.b.p}};
+    }
+    e.preventDefault(); e.stopPropagation(); knVeTl();
+    const mv = ev => { const [x2, y2] = pt(ev); ev.preventDefault(); ev.stopPropagation();
+      if (keo.kieu === 'moi') { const b = tu(x2, y2); if (b) T.b = b; knVeTl(); return; }
+      const ds = knTlDoc(curT), L = ds[keo.i]; if (!L) return;
+      if (keo.kieu === 'a' || keo.kieu === 'b') { const q = tu(x2, y2); if (q) L[keo.kieu] = q; }
+      else { const l = proChart.timeScale().coordinateToLogical(x2), p = proCandle.coordinateToPrice(y2); if (l == null || p == null) return;
+        const dl = Math.round(l - keo.l0), dp = p - keo.p0; L.a = knTlTu(keo.a.l + dl, keo.a.p + dp); L.b = knTlTu(keo.b.l + dl, keo.b.p + dp); }
+      knTlGhi(curT, ds); knVeTl(); };
+    const up = ev => { window.removeEventListener('mousemove', mv, true); window.removeEventListener('mouseup', up, true); ev.stopPropagation();
+      if (keo.kieu === 'moi') { const [x2, y2] = pt(ev);
+        if (Math.hypot(x2 - keo.x0, y2 - keo.y0) > 6 && T.b) { const ds = knTlDoc(curT); ds.push({a: T.a, b: T.b}); knTlGhi(curT, ds); T.sel = ds.length - 1; }
+        T.on = false; T.a = T.b = null; knVeTools(); }
+      knVeTl(); };
+    window.addEventListener('mousemove', mv, true); window.addEventListener('mouseup', up, true);
+  }, true);
+  if (!window.__knTlKey) { window.__knTlKey = 1; document.addEventListener('keydown', e => {
+    const tg = (e.target && e.target.tagName) || ''; if (/INPUT|TEXTAREA|SELECT/.test(tg)) return;
+    const T = window.__knTl;
+    if ((e.key === 'Delete' || e.key === 'Backspace') && T.sel != null) { e.preventDefault(); knTlXoa(); }
+    if (e.key === 'Escape') { if (T.on) { T.on = false; T.a = T.b = null; knVeTools(); } T.sel = null; knVeTl(); } }); }
 }
 // Dung lai toan bo mui tren chart = tin hieu DA CHOT + tin hieu DANG DAT TRONG PHIEN.
 // Trong phien: gia >= nguong gia va volume >= nguong volume (bep da phat hanh trong SIGS.trig)
@@ -2769,46 +2849,13 @@ function loadProChart(){
   proChart.subscribeCrosshairMove(p => { const D = window.__knDo; if (!D.on || !D.a || D.xong) return; const d = diemDo(p); if (d) { D.b = d; veDo(); } });
   if (!window.__knDoEsc) { window.__knDoEsc = 1; document.addEventListener('keydown', e => { if (e.key === 'Escape' && window.__knDo.a) { window.__knDo.a = window.__knDo.b = null; window.__knDo.xong = false; if (window.__knVeDo) window.__knVeDo(); } }); }
   veDo();
-  /* ==== Duong xu huong ==== */
-  const tlIdx = d => { const ts = curOhlc.t; let lo = 0, hi = ts.length - 1; if (d.t <= ts[0]) return 0; if (d.t >= ts[hi]) return hi + (d.o || 0);
-    while (lo < hi) { const m = (lo + hi + 1) >> 1; if (ts[m] <= d.t) lo = m; else hi = m - 1; } return lo; };
-  const tlTu = q => { const n = curOhlc.t.length - 1, i = Math.round(q.l), c = Math.max(0, Math.min(n, i)); return { t: curOhlc.t[c], o: i > n ? i - n : 0, p: +q.p.toFixed(2) }; };
-  const veTl = () => {
-    try {
-      const px = document.getElementById('proPx'); if (!px || !proChart) return;
-      let cv = document.getElementById('proTlCv');
-      if (!cv) { cv = document.createElement('canvas'); cv.id = 'proTlCv'; cv.style.cssText = 'position:absolute;left:0;top:0;z-index:4;pointer-events:none'; px.appendChild(cv); }
-      const w = px.clientWidth, h = px.clientHeight, dpr = window.devicePixelRatio || 1;
-      if (cv.width !== Math.round(w*dpr) || cv.height !== Math.round(h*dpr)) { cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr); cv.style.width = w+'px'; cv.style.height = h+'px'; }
-      const g = cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,w,h);
-      const T = window.__knTl; if (T.on) px.style.cursor = 'crosshair'; else if (!window.__knDo.on) px.style.cursor = '';
-      const ts = proChart.timeScale(), ds = knTlDoc(curT).slice();
-      if (T.on && T.a && T.b) ds.push({a: T.a, b: T.b, tam: 1});
-      const wR = w - 60;   // chua truc gia ben phai
-      ds.forEach(L => {
-        const i1 = tlIdx(L.a), i2 = tlIdx(L.b); const x1 = ts.logicalToCoordinate(i1), x2 = ts.logicalToCoordinate(i2);
-        const y1 = proCandle.priceToCoordinate(L.a.p), y2 = proCandle.priceToCoordinate(L.b.p); if (x1 == null || x2 == null || y1 == null || y2 == null) return;
-        g.strokeStyle = L.tam ? '#2962FF' : '#1F4FD8'; g.lineWidth = 1.8; g.setLineDash([]);
-        g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
-        if (Math.abs(x2 - x1) > 2) { const k = (y2 - y1) / (x2 - x1), xe = x2 > x1 ? wR : 0; g.setLineDash([5, 4]); g.lineWidth = 1.2; g.globalAlpha = .7;
-          g.beginPath(); g.moveTo(x2, y2); g.lineTo(xe, y2 + k * (xe - x2)); g.stroke(); g.globalAlpha = 1; g.setLineDash([]); }
-        g.fillStyle = '#fff'; g.strokeStyle = '#1F4FD8'; g.lineWidth = 1.5; [[x1, y1], [x2, y2]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 3.2, 0, 7); g.fill(); g.stroke(); });
-      });
-      if (T.on && T.a && !T.b) { const x = ts.logicalToCoordinate(tlIdx(T.a)), y = proCandle.priceToCoordinate(T.a.p); if (x != null && y != null) { g.fillStyle = '#2962FF'; g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill(); } }
-    } catch(e){}
-  };
-  window.__knVeTl = veTl;
-  proChart.timeScale().subscribeVisibleLogicalRangeChange(() => requestAnimationFrame(veTl));
-  proChart.subscribeClick(p => { const T = window.__knTl; if (!T.on) return; const d = diemDo(p); if (!d) return;
-    if (!T.a) { T.a = tlTu(d); T.b = null; veTl(); return; }
-    const b = tlTu(d); const ds = knTlDoc(curT); ds.push({a: T.a, b}); knTlGhi(curT, ds);
-    T.on = false; T.a = T.b = null; knVeTools(); veTl(); });
-  proChart.subscribeCrosshairMove(p => { const T = window.__knTl; if (!T.on || !T.a) return; const d = diemDo(p); if (d) { T.b = tlTu(d); veTl(); } });
-  if (!window.__knTlEsc) { window.__knTlEsc = 1; document.addEventListener('keydown', e => { if (e.key === 'Escape' && window.__knTl.on) { window.__knTl.on = false; window.__knTl.a = window.__knTl.b = null; knVeTools(); if (window.__knVeTl) window.__knVeTl(); } }); }
-  veTl(); knVeTools();
+  /* duong xu huong: ve lai khi cuon/zoom, noi su kien keo tren #proPx (mot lan cho moi phan tu) */
+  proChart.timeScale().subscribeVisibleLogicalRangeChange(() => requestAnimationFrame(knVeTl));
+  try { knTlNoi(document.getElementById('proPx')); } catch(e){}
+  window.__knTl.sel = null; knVeTl(); knVeTools();
   window.__knAlign = alignScales;
   try { const _pe = document.getElementById('proPx'); if (!_pe.__knRO) { _pe.__knRO = 1;
-    new ResizeObserver(() => { if (window.__paintBadges) requestAnimationFrame(window.__paintBadges); if (window.__knVeDo) requestAnimationFrame(window.__knVeDo); if (window.__knVeTl) requestAnimationFrame(window.__knVeTl); if (window.__knAlign) window.__knAlign(); }).observe(_pe); } } catch(e){}
+    new ResizeObserver(() => { if (window.__paintBadges) requestAnimationFrame(window.__paintBadges); if (window.__knVeDo) requestAnimationFrame(window.__knVeDo); requestAnimationFrame(knVeTl); if (window.__knAlign) window.__knAlign(); }).observe(_pe); } } catch(e){}
   addProBadges();
   const __setRange = () => { try { proChart.timeScale().setVisibleLogicalRange({ from: Math.max(0, curOhlc.t.length - 130), to: curOhlc.t.length + 5 }); } catch(e){} };
   __setRange(); setTimeout(__setRange, 150); setTimeout(__setRange, 600);
@@ -2831,11 +2878,13 @@ function loadProChart(){
       const botH = ft2 ? Math.max(0, Math.round(window.innerHeight - ft2.getBoundingClientRect().top)) : 0;
       /* 28/11/2026: phong to van giu thanh ten ma + cong cu (MA, RSI, Do %, Ke). Doi #dTitle/#dTools vao mot dai co dinh tren chart, thu nho thi tra ve cho cu. */
       let fh = document.getElementById('proFsHead');
-      if (!fh) { fh = document.createElement('div'); fh.id = 'proFsHead'; document.body.appendChild(fh);
-        ['dTitle', 'dTools'].forEach(id => { const e = document.getElementById(id); if (!e) return; const m = document.createComment('fs-' + id); e.parentNode.insertBefore(m, e); fh.appendChild(e); }); }
+      let fs = document.getElementById('proFsSide');
+      if (!fh) { fh = document.createElement('div'); fh.id = 'proFsHead'; document.body.appendChild(fh); fs = document.createElement('div'); fs.id = 'proFsSide'; document.body.appendChild(fs);
+        [['dTitle', fh], ['dTools', fs]].forEach(([id, dich]) => { const e = document.getElementById(id); if (!e) return; const m = document.createComment('fs-' + id); e.parentNode.insertBefore(m, e); dich.appendChild(e); }); }
       fh.style.cssText = 'position:fixed;left:0;right:0;top:' + topY + 'px;z-index:71;background:#fff;padding:8px 14px 6px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid #EEF1F4';
       const fhH = fh.offsetHeight;
-      w2.style.cssText = 'position:fixed;left:0;right:0;top:' + (topY + fhH) + 'px;bottom:' + botH + 'px;z-index:70;background:#fff;padding:8px 12px;overflow:hidden';
+      fs.style.cssText = 'position:fixed;left:0;width:46px;top:' + (topY + fhH) + 'px;bottom:' + botH + 'px;z-index:71;background:#fff;padding:8px 0 0 6px;box-sizing:border-box';
+      w2.style.cssText = 'position:fixed;left:46px;right:0;top:' + (topY + fhH) + 'px;bottom:' + botH + 'px;z-index:70;background:#fff;padding:8px 12px;overflow:hidden';
       if (pk2) pk2.style.setProperty('height','auto','important');
       const vh2 = window.innerHeight - topY - fhH - botH - 16;
       const volH = Math.max(110, Math.round(vh2 * 0.20)), rsH = window.__knRsiH();
@@ -2848,7 +2897,7 @@ function loadProChart(){
       const fh = document.getElementById('proFsHead');
       if (fh) { ['dTitle', 'dTools'].forEach(id => { const e = document.getElementById(id); if (!e) return;
           const it = document.createNodeIterator(document.body, NodeFilter.SHOW_COMMENT); let c; while ((c = it.nextNode())) if (c.nodeValue === 'fs-' + id) { c.parentNode.insertBefore(e, c); c.remove(); break; } });
-        fh.remove(); }
+        fh.remove(); const fs = document.getElementById('proFsSide'); if (fs) fs.remove(); }
       w2.style.cssText = '';
       if (pk2) pk2.style.removeProperty('height');
       px2.style.height = (360 - window.__knRsiH()) + 'px'; delete px2.dataset.knTm;
@@ -2960,8 +3009,8 @@ inits.detail = function(t){
           <div id="dRanges" style="display:none"></div>
           <div id="dTpn" style="margin-left:auto"></div>
         </div>
-        <div id="dTools" style="margin:0 0 8px"></div>
         <div style="display:flex;gap:10px;align-items:flex-start" id="dFlex">
+          <div id="dTools"></div>
           <div style="flex:1;min-width:0">
             <div id="chartSigWrap" style="display:none">
               <div style="flex:1;min-width:0;position:relative">
