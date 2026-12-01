@@ -327,7 +327,7 @@ ${trangThai(T, X) || `<div class="tqh"><b>Toàn cảnh thị trường</b><span 
 
 <div class="card">
   <div class="tqhd"><div><div class="tqt">Nếu chỉ mua trong vùng xanh</div>
-    <div class="tqs">Đường là giá 150 cổ phiếu giao dịch nhiều nhất. Nền xanh = MUA ĐƯỢC, nền đỏ = ĐỨNG NGOÀI, nền trắng = CHƯA NÊN MUA MỚI.</div></div>
+    <div class="tqs">Đường là chỉ số 150 cổ phiếu giao dịch nhiều nhất (01/2018 = 100): mỗi phiên lấy mức tăng/giảm trung bình của 150 mã, mã nào cũng tính ngang nhau. Nền xanh = MUA ĐƯỢC, nền đỏ = ĐỨNG NGOÀI, nền trắng = CHƯA NÊN MUA MỚI.</div></div>
     <button class="tqzoom" data-z="gia" aria-label="Phóng to chart">⤢ Phóng to</button></div>
   ${chuGiai()}
   <div class="tqc" id="tqW1"><canvas id="tqC1" aria-label="Giá 150 cổ phiếu giao dịch nhiều nhất, nền màu theo trạng thái thị trường"></canvas></div>
@@ -346,7 +346,7 @@ ${trangThai(T, X) || `<div class="tqh"><b>Toàn cảnh thị trường</b><span 
   <div class="tqc" id="tqW3"><canvas id="tqC3" aria-label="Lãi suất tiết kiệm và cho vay theo tháng"></canvas></div>
 </div>
 
-<div class="ft">Tiền giao dịch = giá trị khớp lệnh bình quân 1 tháng so với bình quân 1 năm, toàn thị trường. Giá đi lên = nhóm 150 cổ phiếu giao dịch nhiều nhất nằm trên đường trung bình 50 phiên.
+<div class="ft">Tiền giao dịch = giá trị khớp lệnh bình quân 1 tháng so với bình quân 1 năm, toàn thị trường. Chỉ số 150 mã: mỗi đầu tháng chọn 150 mã có giá trị khớp lệnh bình quân lớn nhất tháng trước; mỗi phiên lấy trung bình % tăng/giảm của 150 mã (giá đã điều chỉnh cổ tức), cộng dồn từ 100 điểm ngày 02/01/2018. Giá đi lên = chỉ số này nằm trên đường trung bình 50 phiên.
 FTD (Follow-Through Day, W. O'Neil): sau khi VN-Index giảm ≥ 8%, phiên thứ 4 trở đi của nhịp hồi tăng ≥ 1,25% với khối lượng lớn hơn phiên trước.
 Nguồn: VNDirect, NHNN. Quy tắc cố định, không dùng mô hình học máy. Chỉ mang tính tham khảo, không phải khuyến nghị đầu tư.</div>`;
   }
@@ -448,7 +448,7 @@ Nguồn: VNDirect, NHNN. Quy tắc cố định, không dùng mô hình học m�
   function hopGia(X, i0){ const N = X.N;
     return i => { const r = N[i0 + i], st = X.st[i0 + i], f = FTD && FTD.ds.find(o => o.d === r[0]);
       return `<div class="d">${ngay(r[0])}</div>
-      <div class="r"><span>Giá 150 cổ phiếu</span><b>${vn(r[1], 1)}</b></div>
+      <div class="r"><span>Chỉ số 150 mã (2018 = 100)</span><b>${vn(r[1], 1)}</b></div>
       <div class="r"><span>Tiền giao dịch / bình thường</span><b>${Math.round(r[2] * 100)}%</b></div>
       ${f ? `<div class="r"><span>FTD (VN-Index +${vn(f.ch, 2)}%)</span><b>${f.hong ? 'hỏng ' + ngay(f.het) : 'giữ được'}</b></div>` : ''}
       <div class="s" style="color:${st ? MST[st] : '#E5E7EB'}"><i style="background:${MST[st]}"></i>${TENST[st]}</div>`; }; }
