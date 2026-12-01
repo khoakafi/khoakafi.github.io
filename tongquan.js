@@ -144,54 +144,50 @@
 @media(max-width:700px){#tqModal{padding:0}#tqModal .tqmp{border-radius:0;height:100%;padding:12px}#tqModal .tqmh{flex-wrap:wrap}}
 #view-tq .ft{font-size:11.5px;color:${MUT};line-height:1.6;margin:4px 2px 0}
 @media(max-width:900px){#view-tq .tqdks{grid-template-columns:1fr}#view-tq .tqhero h3{font-size:20px}#view-tq .tqc{height:250px}#view-tq .tqhero{padding:18px 16px}}
-#view-tq .tqa{background:#fff;border:1px solid var(--border);border-radius:14px;margin-bottom:16px;box-shadow:0 1px 3px rgba(16,24,40,.05);overflow:hidden}
-#view-tq .tqa1{padding:22px 24px 18px;background:linear-gradient(180deg,var(--n),#fff);border-top:4px solid var(--m)}
-#view-tq .tqa1 .q{font-size:13px;font-weight:700;color:#4B5563}
-#view-tq .tqa1 .an{font-size:34px;font-weight:900;letter-spacing:.5px;line-height:1.1;margin:6px 0 10px;color:var(--m)}
-#view-tq .tqa1 .ly{font-size:15px;color:#1F2937;line-height:1.5;max-width:760px}
-#view-tq .tqa1 .ly b{color:#111827}
-#view-tq .tqa1 .mt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:12px;font-size:12.5px;color:${MUT}}
-#view-tq .tqchip{font-weight:700;color:var(--m);background:#fff;border:1px solid var(--m);border-radius:999px;padding:2px 10px}
-#view-tq .tqnh{margin:0 24px 14px;border-radius:10px;padding:10px 14px;font-size:13.5px;color:#374151;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
-#view-tq .tqnh b{font-size:12px;font-weight:800;border-radius:9px;padding:2px 9px;color:#fff;white-space:nowrap}
-#view-tq .tqdk2{border-top:1px solid var(--border);padding:16px 24px 6px}
-#view-tq .tqdk2 .dkt{font-size:12px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:${MUT};margin-bottom:12px}
-#view-tq .tqdk2 .dk{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
-#view-tq .tqdk2 .ic{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;margin-top:1px}
-#view-tq .tqdk2 .ic.ok{background:#18A34B} #view-tq .tqdk2 .ic.no{background:#E5484D} #view-tq .tqdk2 .ic.tb{background:#9CA3AF}
-#view-tq .tqdk2 .dt{flex:1;min-width:0;max-width:620px}
-#view-tq .tqdk2 .dh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-#view-tq .tqdk2 .dh b{font-size:15px;color:#111827}
-#view-tq .tqdk2 .dh em{font-style:normal;font-size:12px;font-weight:800;border-radius:999px;padding:1px 9px}
-#view-tq .tqdk2 .dh em.ok{color:#128A3E;background:#E8F6ED} #view-tq .tqdk2 .dh em.no{color:#C0353A;background:#FDECEC} #view-tq .tqdk2 .dh em.tb{color:#4B5563;background:#F3F4F6}
-#view-tq .tqdk2 .mb{position:relative;height:8px;border-radius:4px;background:#EEF0F3;margin:9px 0 2px}
-#view-tq .tqdk2 .mb u{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
-#view-tq .tqdk2 .mb s{position:absolute;top:-4px;bottom:-4px;width:2px;background:#128A3E;border-radius:1px}
-#view-tq .tqdk2 .ph{font-size:13px;color:#4B5563;margin-top:5px;line-height:1.5}
-#view-tq .tqdk2 .ph b{color:#111827}
-#view-tq .tqdk2 .vm{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-size:13px;color:#4B5563;border-top:1px dashed var(--border);padding:11px 0 12px}
-#view-tq .tqdk2 .vm i{font-style:normal;color:#9CA3AF;font-size:12.5px}
-#view-tq .tqa .g{color:#128A3E} #view-tq .tqa .r{color:#C0353A} #view-tq .tqa .mu{color:#4B5563}
-#view-tq .tqftd{border-top:1px solid var(--border);padding:14px 24px 16px;background:#FAFBFC}
-#view-tq .tqftd .fh{display:flex;align-items:center;gap:8px;margin-bottom:6px}
-#view-tq .tqftd .fh b{font-size:14px;color:#111827}
-#view-tq .tqtag{font-size:11px;font-weight:700;color:#6B7280;background:#fff;border:1px solid var(--border);border-radius:999px;padding:1px 8px}
-#view-tq .tqftd .fd{font-size:13.5px;color:#374151;line-height:1.5}
-#view-tq .tqftd .fd b{color:#111827}
-#view-tq .tqftd .fn{font-size:12px;color:#9CA3AF;margin-top:6px;line-height:1.5}
-#view-tq .lgf,#tqModal .lgf{display:inline-block;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:10px solid #128A3E}
-#view-tq .lgf.x,#tqModal .lgf.x{border-bottom-color:#9CA3AF}
-#view-tq .tqkq{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-#view-tq .tqkq .o{border:1px solid var(--border);border-radius:10px;padding:10px 14px}
-#view-tq .tqkq .o.g{border-color:#9FD9B4;background:#F3FBF6}
-#view-tq .tqkq .o span{display:block;font-size:12.5px;color:#4B5563}
-#view-tq .tqkq .o b{display:block;font-size:24px;font-weight:800;color:#111827;margin:2px 0;font-variant-numeric:tabular-nums}
+#view-tq .tqdb{display:grid;grid-template-columns:minmax(380px,5fr) 7fr;background:#fff;border:1px solid var(--border);border-radius:14px;margin-bottom:16px;box-shadow:0 1px 3px rgba(16,24,40,.05);overflow:hidden}
+#view-tq .tqL{padding:22px 24px 18px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:14px;min-width:0}
+#view-tq .tqL .q{font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:${MUT}}
+#view-tq .tqL .an{font-size:32px;font-weight:900;letter-spacing:.3px;line-height:1.05;color:var(--m);margin-top:-8px}
+#view-tq .tqL .ly{font-size:14px;color:#374151;line-height:1.5}
+#view-tq .tqL .ly b{color:#111827}
+#view-tq .tq3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+#view-tq .tq3 div{text-align:center}
+#view-tq .tq3 u{display:block;height:6px;border-radius:3px;background:#EEF0F3;text-decoration:none}
+#view-tq .tq3 span{display:block;font-size:11px;font-weight:600;color:#9CA3AF;margin-top:6px;white-space:nowrap}
+#view-tq .tq3 .on span{color:#111827;font-weight:800}
+#view-tq .tqL .mt{font-size:12px;color:${MUT};margin-top:-6px}
+#view-tq .tqL .mt b{color:#374151;font-weight:700}
+#view-tq .tqnh{border-radius:9px;padding:8px 12px;font-size:13px;color:#374151;line-height:1.45}
+#view-tq .tqnh b{font-size:11.5px;font-weight:800;border-radius:8px;padding:1px 8px;color:#fff;margin-right:6px;white-space:nowrap}
+#view-tq .tqL .sh{font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:${MUT};border-top:1px solid var(--border);padding-top:14px}
+#view-tq .tqg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:-4px}
+#view-tq .tqg .o{border:1px solid var(--border);border-radius:10px;padding:10px 11px 9px;min-width:0;display:flex;flex-direction:column}
+#view-tq .tqg .l{font-size:12px;font-weight:700;color:#374151;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#view-tq .tqg .v{font-size:22px;font-weight:800;line-height:1.15;margin:4px 0 1px;font-variant-numeric:tabular-nums}
+#view-tq .tqg .s{font-size:11px;color:#9CA3AF;line-height:1.3;min-height:14px}
+#view-tq .tqg .tr{position:relative;height:6px;border-radius:3px;background:#EEF0F3;margin:9px 0 8px}
+#view-tq .tqg .tr u{position:absolute;top:0;bottom:0;border-radius:3px}
+#view-tq .tqg .tr s{position:absolute;top:-3px;bottom:-3px;width:2px;background:#111827;border-radius:1px}
+#view-tq .tqg .sg{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin:9px 0 8px}
+#view-tq .tqg .sg u{display:block;height:6px;border-radius:3px;background:#EEF0F3;text-decoration:none}
+#view-tq .tqg .f{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;color:#6B7280;margin-top:auto}
+#view-tq .tqg .f em{font-style:normal;font-weight:800;white-space:nowrap}
+#view-tq .tqftd{margin-top:auto;display:flex;gap:10px;align-items:baseline;font-size:12.5px;color:#4B5563;line-height:1.5;background:#F8FAFB;border-radius:9px;padding:9px 12px}
+#view-tq .tqftd>b{flex:none;font-size:11px;font-weight:800;color:#374151;letter-spacing:.3px}
+#view-tq .tqftd b.g{color:#128A3E} #view-tq .tqftd b.mu{color:#374151}
+#view-tq .tqR{padding:20px 22px 16px;min-width:0;display:flex;flex-direction:column}
+#view-tq .tqR .tqc{height:330px}
+#view-tq .tqkq{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;border-top:1px solid var(--border);padding-top:12px;margin-top:10px}
+#view-tq .tqkq .o{display:flex;align-items:baseline;gap:8px;font-size:12.5px;color:#4B5563}
+#view-tq .tqkq .o b{font-size:20px;font-weight:800;color:#111827;font-variant-numeric:tabular-nums}
 #view-tq .tqkq .o.g b{color:#128A3E}
-#view-tq .tqkq .o b small{font-size:13px;font-weight:600;color:#6B7280;margin-left:2px}
-#view-tq .tqkq .o em{font-style:normal;font-size:12.5px;color:#6B7280}
-#view-tq .tqkq .ghi{grid-column:1/-1;font-size:11.5px;color:#9CA3AF}
-@media(max-width:700px){#view-tq .tqa1{padding:18px 16px 14px}#view-tq .tqa1 .an{font-size:27px}#view-tq .tqa1 .ly{font-size:14px}#view-tq .tqnh{margin:0 16px 12px}
-  #view-tq .tqdk2{padding:14px 16px 4px}#view-tq .tqftd{padding:12px 16px 14px}#view-tq .tqkq .o b{font-size:20px}#view-tq .tqkq .o{padding:9px 11px}}`;
+#view-tq .tqkq .o i{font-style:normal;font-size:12px;color:#9CA3AF}
+#view-tq .tqkq .ghi{flex-basis:100%;font-size:11px;color:#9CA3AF}
+#view-tq .lgf,#tqModal .lgf{display:inline-block;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:9px solid #128A3E}
+#view-tq .lgf.x,#tqModal .lgf.x{border-bottom-color:#9CA3AF}
+@media(max-width:1100px){#view-tq .tqdb{grid-template-columns:1fr}#view-tq .tqL{border-right:0;border-bottom:1px solid var(--border)}}
+@media(max-width:600px){#view-tq .tqL{padding:18px 14px 14px}#view-tq .tqR{padding:16px 12px 14px}#view-tq .tqL .an{font-size:27px}#view-tq .tqg{gap:6px}#view-tq .tqg .o{padding:9px 8px 8px}
+  #view-tq .tqg .v{font-size:18px}#view-tq .tqg .l{font-size:11px}#view-tq .tqg .f{flex-direction:column;align-items:flex-start;gap:1px}#view-tq .tqR .tqc{height:260px}#view-tq .tqkq .o b{font-size:17px}}`;
     document.head.appendChild(s);
   }
 
@@ -231,11 +227,6 @@
   const NH = [null,
     { ten: 'Lực bán cạn dần', mau: '#1F6FB2', nen: '#EAF2FA', mt: 'Bán tháo đã lan rộng, vùng đáy đang hình thành — có thể giải ngân từng phần nhỏ.' },
     { ten: 'Rủi ro đang tăng', mau: '#B45309', nen: '#FEF3E2', mt: 'Xu hướng còn tốt nhưng áp lực bên ngoài lớn dần — không mua đuổi, giữ kỷ luật chốt lời.' } ];
-  const ICO = {
-    ok: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
-    no: '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
-    tb: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M6 12h12"/></svg>' };
-
   /* ---- FTD trên VN-Index (cùng luật research/ftd/ftd.mjs, T = 1,25%) — tính trong trình duyệt từ dchart ---- */
   let FTD = null;
   function ftdTinh(D){
@@ -275,66 +266,71 @@
     return o;
   }
   function ftdDong(f){
-    if (!f) return '<span class="mu">Đang tải VN-Index…</span>';
+    if (!f) return '<span>Đang tải VN-Index…</span>';
     const L = f.ds[f.ds.length - 1];
-    if (f.st === 'TANG' && L) return `<b class="g">Có</b> — phiên xác nhận nhịp hồi ngày <b>${ngay(L.d)}</b> (VN-Index +${vn(L.ch, 2)}%, phiên thứ ${L.day} kể từ đáy), đến nay vẫn giữ.`;
+    if (f.st === 'TANG' && L) return `<b class="g">Đang có</b> · xác nhận nhịp hồi ngày ${ngay(L.d)} (VN-Index +${vn(L.ch, 2)}%), vẫn giữ.`;
     let s = '';
-    if (L && L.het) s = L.hong ? `Tín hiệu gần nhất ngày <b>${ngay(L.d)}</b> đã <b class="r">hỏng</b> ngày ${ngay(L.het)} (VN-Index thủng đáy cũ). `
-                       : L.ly === 'thung' ? `Tín hiệu gần nhất ngày <b>${ngay(L.d)}</b> đã hết hiệu lực ngày ${ngay(L.het)} (VN-Index thủng đáy cũ). `
-                                          : `Tín hiệu gần nhất ngày <b>${ngay(L.d)}</b> đã hết hiệu lực ngày ${ngay(L.het)} (bán ra dồn dập). `;
-    s += f.day > 0 ? `Đang hồi phiên thứ <b>${f.day}</b> — chưa có phiên xác nhận.` : 'Chưa có nỗ lực hồi mới.';
-    return `<b class="mu">Chưa có</b> — ${s}`;
+    if (L && L.het) s = `tín hiệu ${ngay(L.d)} ${L.hong ? 'đã hỏng' : 'hết hiệu lực'} ngày ${ngay(L.het)}${L.ly === 'thung' ? ' (thủng đáy cũ)' : ''} · `;
+    s += f.day > 0 ? `đang hồi phiên thứ ${f.day}, chưa có phiên xác nhận.` : 'chưa có nỗ lực hồi mới.';
+    return `<b class="mu">Chưa có</b> · ${s}`;
   }
 
   function trangThai(T, X){
     const tt = T.tt; if (!tt || !tt.ht) return '';
-    const {kL, nL, ma50, gt20, can} = X;
+    const {kL, nL, ma50} = X;
     const h = tt.ht, S = TS[h.st] || TS[0], nh = NH[h.nhan], c = h.c || {};
     let phien = 0; for (let k = tt.S.length - 1; k >= 0 && tt.S[k][0] >= h.tu; k--) phien++;
-    const pct = Math.round(nL[2] * 100), giaLen = nL[1] > ma50[kL], lech = (nL[1] / ma50[kL] - 1) * 100;
+    const pct = Math.round(nL[2] * 100), lech = (nL[1] / ma50[kL] - 1) * 100, giaLen = lech > 0;
     const tienOk = pct >= 120, vm = c.d_vimo ? 2 : c.b_vimo ? 0 : 1;
-    const w = Math.max(2, Math.min(100, pct / 1.6));
-    const dk = (ok, ten, mo, phu) => `<div class="dk"><span class="ic ${ok === 1 ? 'ok' : ok === 0 ? 'no' : 'tb'}">${ICO[ok === 1 ? 'ok' : ok === 0 ? 'no' : 'tb']}</span>
-      <div class="dt"><div class="dh"><b>${ten}</b><em class="${ok === 1 ? 'ok' : ok === 0 ? 'no' : 'tb'}">${mo}</em></div>${phu}</div></div>`;
-    const tieuDk = h.st === 1 ? 'Vì sao mua được' : h.st === 2 ? 'Vì sao đứng ngoài' : 'Cần đủ 2 điều kiện để chuyển sang MUA ĐƯỢC';
-    return `<div class="tqa">
-  <div class="tqa1" style="--m:${S.mau};--n:${S.nen}">
+    const XA = '#18A34B', DO = '#E5484D', XAM = '#9CA3AF';
+    // thang 3 nấc: Đứng ngoài — Chưa nên mua mới — Mua được
+    const thu = [2, 0, 1], ten3 = ['Đứng ngoài', 'Chưa nên mua mới', 'Mua được'], mau3 = ['#E5484D', '#6B7280', '#18A34B'];
+    const thang3 = `<div class="tq3">${thu.map((v, i) => `<div class="${v === h.st ? 'on' : ''}"><u style="${v === h.st ? `background:${mau3[i]}` : ''}"></u><span>${ten3[i]}</span></div>`).join('')}</div>`;
+    // ô 1: dòng tiền (thanh 0–200%, vạch 120%)
+    const cT = tienOk ? XA : pct < 80 ? DO : '#4B5563';
+    const o1 = `<div class="o"><div class="l">Dòng tiền</div><div class="v" style="color:${cT}">${pct}%</div><div class="s">so với mức bình thường</div>
+      <div class="tr"><u style="left:0;width:${Math.max(2, Math.min(100, pct / 2))}%;background:${cT}"></u><s style="left:60%"></s></div>
+      <div class="f"><span>Cần ≥ 120%</span><em style="color:${tienOk ? XA : DO}">${tienOk ? 'Đạt' : 'Chưa đạt'}</em></div></div>`;
+    // ô 2: xu hướng giá (lệch so với TB 50 phiên, thanh 2 phía ±15%)
+    const cG = giaLen ? XA : DO, wl = Math.min(50, Math.abs(lech) / 15 * 50);
+    const o2 = `<div class="o"><div class="l">Xu hướng giá</div><div class="v" style="color:${cG}">${lech > 0 ? '+' : '−'}${vn(Math.abs(lech), 1)}%</div><div class="s">so với TB 50 phiên</div>
+      <div class="tr"><u style="${giaLen ? 'left:50%' : `left:${50 - wl}%`};width:${Math.max(1, wl)}%;background:${cG}"></u><s style="left:50%"></s></div>
+      <div class="f"><span>Cần &gt; 0%</span><em style="color:${giaLen ? XA : DO}">${giaLen ? 'Đạt' : 'Chưa đạt'}</em></div></div>`;
+    // ô 3: rủi ro bên ngoài (3 nấc)
+    const cV = [XA, '#4B5563', DO][vm];
+    const o3 = `<div class="o"><div class="l">Rủi ro bên ngoài</div><div class="v" style="color:${cV}">${['Thấp', 'Vừa', 'Cao'][vm]}</div><div class="s">lãi suất, USD thế giới</div>
+      <div class="sg">${[0, 1, 2].map(i => `<u style="${i <= vm ? `background:${cV}` : ''}"></u>`).join('')}</div>
+      <div class="f"><span>${vm === 2 ? 'Cao + giá yếu → đứng ngoài' : 'Không cản'}</span></div></div>`;
+    return `<div class="tqL" style="--m:${S.mau}">
     <div class="q">Bây giờ có nên mua cổ phiếu mới?</div>
     <div class="an">${S.ten}</div>
     <div class="ly">${S.ly} <b>${S.ln}</b></div>
-    <div class="mt"><span class="tqchip">Trạng thái: ${S.st}</span><span>từ ${ngay(h.tu)} · ${phien} phiên</span><span>Cập nhật ${ngay(nL[0])}</span></div>
-  </div>
-  ${nh ? `<div class="tqnh" style="background:${nh.nen}"><b style="background:${nh.mau}">${nh.ten}</b><span>${nh.mt}</span></div>` : ''}
-  <div class="tqdk2"><div class="dkt">${tieuDk}</div>
-    ${dk(tienOk ? 1 : 0, '1. Tiền vào mạnh', tienOk ? 'Đạt' : pct < 80 ? 'Tiền đang rút' : 'Chưa đủ',
-      `<div class="mb"><u style="width:${w}%;background:${tienOk ? '#18A34B' : pct < 80 ? '#E5484D' : '#9CA3AF'}"></u><s style="left:${120/1.6}%"></s></div>
-       <div class="ph">Tiền giao dịch đang bằng <b>${pct}%</b> mức bình thường${tienOk ? '.' : ` — cần từ <b>120%</b> (khoảng ${vn(can/1000, 0)} nghìn tỷ/phiên, hiện ${vn(gt20/1000, 1)}).`}</div>`)}
-    ${dk(giaLen ? 1 : 0, '2. Giá đã quay đầu đi lên', giaLen ? 'Đạt' : 'Chưa',
-      `<div class="ph">Nhóm 150 cổ phiếu lớn đang <b>${giaLen ? 'trên' : 'dưới'}</b> đường trung bình 50 phiên ${vn(Math.abs(lech), 1)}%.</div>`)}
-    <div class="vm"><span>Rủi ro bên ngoài (lãi suất, USD thế giới):</span><b class="${['g', 'mu', 'r'][vm]}">${['Thấp', 'Trung bình', 'Cao'][vm]}</b>
-      <i>${h.st === 2 ? 'Đây là lý do đứng ngoài.' : 'Nếu cao kéo dài cùng giá yếu, trạng thái chuyển sang ĐỨNG NGOÀI.'}</i></div>
-  </div>
-  <div class="tqftd"><div class="fh"><b>Tín hiệu đáy kiểu O'Neil (FTD)</b><span class="tqtag">chỉ tham khảo</span></div>
-    <div class="fd" id="tqFtd">${ftdDong(FTD)}</div>
-    <div class="fn">Ở Việt Nam, khoảng 1/5 tín hiệu FTD hỏng trong 20 phiên và giá sau FTD không tốt hơn ngày thường — nên chỉ xem như một dấu hiệu, không thay cho câu trả lời ở trên.</div></div>
-</div>`;
+    ${thang3}
+    <div class="mt">Trạng thái <b>${S.st}</b> từ ${ngay(h.tu)} · ${phien} phiên · cập nhật ${ngay(nL[0])}</div>
+    ${nh ? `<div class="tqnh" style="background:${nh.nen}"><b style="background:${nh.mau}">${nh.ten}</b>${nh.mt}</div>` : ''}
+    <div class="sh">${h.st === 1 ? 'Các yếu tố đang giữ trạng thái MUA ĐƯỢC' : 'Để chuyển sang MUA ĐƯỢC cần đạt cả dòng tiền và xu hướng giá'}</div>
+    <div class="tqg">${o1}${o2}${o3}</div>
+    <div class="tqftd" title="Ở Việt Nam khoảng 1/5 tín hiệu FTD hỏng trong 20 phiên và giá sau FTD không tốt hơn ngày thường — chỉ tham khảo, không đổi trạng thái."><b>FTD O'NEIL</b><span id="tqFtd">${ftdDong(FTD)}</span></div>
+  </div>`;
   }
 
   function html(T, X){
     const ls = T.ls;
+    const trai = trangThai(T, X);
     return `
-${trangThai(T, X) || `<div class="tqh"><b>Toàn cảnh thị trường</b><span class="mini">cập nhật ${ngay(X.nL[0])}</span></div>`}
-
-<div class="card">
-  <div class="tqhd"><div><div class="tqt">Nếu chỉ mua trong vùng xanh</div>
-    <div class="tqs">Đường là chỉ số 150 cổ phiếu giao dịch nhiều nhất (01/2018 = 100): mỗi phiên lấy mức tăng/giảm trung bình của 150 mã, mã nào cũng tính ngang nhau. Nền xanh = MUA ĐƯỢC, nền đỏ = ĐỨNG NGOÀI, nền trắng = CHƯA NÊN MUA MỚI.</div></div>
-    <button class="tqzoom" data-z="gia" aria-label="Phóng to chart">⤢ Phóng to</button></div>
-  ${chuGiai()}
-  <div class="tqc" id="tqW1"><canvas id="tqC1" aria-label="Giá 150 cổ phiếu giao dịch nhiều nhất, nền màu theo trạng thái thị trường"></canvas></div>
-  <div class="tqkq">
-    <div class="o g"><span>Chỉ cầm cổ phiếu khi MUA ĐƯỢC</span><b>+10,7%<small>/năm</small></b><em>Sụt sâu nhất −16,8%</em></div>
-    <div class="o"><span>Cầm suốt, không quan tâm trạng thái</span><b>+6,2%<small>/năm</small></b><em>Sụt sâu nhất −45,3%</em></div>
-    <div class="ghi">Tính trên VN-Index từ 01/2018 đến 11/2026, không tính cổ tức và phí. Kết quả quá khứ không bảo đảm tương lai.</div>
+<div class="tqdb">
+  ${trai}
+  <div class="tqR">
+    <div class="tqhd"><div><div class="tqt">Trạng thái thị trường từ 2018</div>
+      <div class="tqs">Chỉ số 150 cổ phiếu giao dịch nhiều nhất (01/2018 = 100), nền màu theo trạng thái.</div></div>
+      <button class="tqzoom" data-z="gia" aria-label="Phóng to chart">⤢ Phóng to</button></div>
+    ${chuGiai()}
+    <div class="tqc" id="tqW1"><canvas id="tqC1" aria-label="Chỉ số 150 cổ phiếu giao dịch nhiều nhất, nền màu theo trạng thái thị trường"></canvas></div>
+    <div class="tqkq">
+      <div class="o g">Chỉ cầm khi MUA ĐƯỢC <b>+10,7%/năm</b><i>sụt tối đa −16,8%</i></div>
+      <div class="o">Cầm suốt <b>+6,2%/năm</b><i>sụt tối đa −45,3%</i></div>
+      <div class="ghi">VN-Index 01/2018 – 11/2026, không tính cổ tức và phí. Quá khứ không bảo đảm tương lai.</div>
+    </div>
   </div>
 </div>
 
@@ -346,8 +342,8 @@ ${trangThai(T, X) || `<div class="tqh"><b>Toàn cảnh thị trường</b><span 
   <div class="tqc" id="tqW3"><canvas id="tqC3" aria-label="Lãi suất tiết kiệm và cho vay theo tháng"></canvas></div>
 </div>
 
-<div class="ft">Tiền giao dịch = giá trị khớp lệnh bình quân 1 tháng so với bình quân 1 năm, toàn thị trường. Chỉ số 150 mã: mỗi đầu tháng chọn 150 mã có giá trị khớp lệnh bình quân lớn nhất tháng trước; mỗi phiên lấy trung bình % tăng/giảm của 150 mã (giá đã điều chỉnh cổ tức), cộng dồn từ 100 điểm ngày 02/01/2018. Giá đi lên = chỉ số này nằm trên đường trung bình 50 phiên.
-FTD (Follow-Through Day, W. O'Neil): sau khi VN-Index giảm ≥ 8%, phiên thứ 4 trở đi của nhịp hồi tăng ≥ 1,25% với khối lượng lớn hơn phiên trước.
+<div class="ft">Dòng tiền = giá trị khớp lệnh bình quân 1 tháng so với bình quân 1 năm, toàn thị trường. Chỉ số 150 mã: mỗi đầu tháng chọn 150 mã có giá trị khớp lệnh bình quân lớn nhất tháng trước; mỗi phiên lấy trung bình % tăng/giảm của 150 mã (giá đã điều chỉnh cổ tức), cộng dồn từ 100 điểm ngày 02/01/2018. Xu hướng giá = chỉ số này so với đường trung bình 50 phiên.
+FTD (Follow-Through Day, W. O'Neil): sau khi VN-Index giảm ≥ 8%, phiên thứ 4 trở đi của nhịp hồi tăng ≥ 1,25% với khối lượng lớn hơn phiên trước. Ở Việt Nam khoảng 1/5 FTD hỏng trong 20 phiên và giá sau FTD không tốt hơn ngày thường — chỉ tham khảo, không đổi trạng thái.
 Nguồn: VNDirect, NHNN. Quy tắc cố định, không dùng mô hình học máy. Chỉ mang tính tham khảo, không phải khuyến nghị đầu tư.</div>`;
   }
 
