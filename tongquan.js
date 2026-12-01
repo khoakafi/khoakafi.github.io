@@ -143,7 +143,55 @@
 #tqModal .lgp.lgx{color:#D93D42;border-color:#F4B4B6;background:#FFF5F5}
 @media(max-width:700px){#tqModal{padding:0}#tqModal .tqmp{border-radius:0;height:100%;padding:12px}#tqModal .tqmh{flex-wrap:wrap}}
 #view-tq .ft{font-size:11.5px;color:${MUT};line-height:1.6;margin:4px 2px 0}
-@media(max-width:900px){#view-tq .tqdks{grid-template-columns:1fr}#view-tq .tqhero h3{font-size:20px}#view-tq .tqc{height:250px}#view-tq .tqhero{padding:18px 16px}}`;
+@media(max-width:900px){#view-tq .tqdks{grid-template-columns:1fr}#view-tq .tqhero h3{font-size:20px}#view-tq .tqc{height:250px}#view-tq .tqhero{padding:18px 16px}}
+#view-tq .tqa{background:#fff;border:1px solid var(--border);border-radius:14px;margin-bottom:16px;box-shadow:0 1px 3px rgba(16,24,40,.05);overflow:hidden}
+#view-tq .tqa1{padding:22px 24px 18px;background:linear-gradient(180deg,var(--n),#fff);border-top:4px solid var(--m)}
+#view-tq .tqa1 .q{font-size:13px;font-weight:700;color:#4B5563}
+#view-tq .tqa1 .an{font-size:34px;font-weight:900;letter-spacing:.5px;line-height:1.1;margin:6px 0 10px;color:var(--m)}
+#view-tq .tqa1 .ly{font-size:15px;color:#1F2937;line-height:1.5;max-width:760px}
+#view-tq .tqa1 .ly b{color:#111827}
+#view-tq .tqa1 .mt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:12px;font-size:12.5px;color:${MUT}}
+#view-tq .tqchip{font-weight:700;color:var(--m);background:#fff;border:1px solid var(--m);border-radius:999px;padding:2px 10px}
+#view-tq .tqnh{margin:0 24px 14px;border-radius:10px;padding:10px 14px;font-size:13.5px;color:#374151;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+#view-tq .tqnh b{font-size:12px;font-weight:800;border-radius:9px;padding:2px 9px;color:#fff;white-space:nowrap}
+#view-tq .tqdk2{border-top:1px solid var(--border);padding:16px 24px 6px}
+#view-tq .tqdk2 .dkt{font-size:12px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:${MUT};margin-bottom:12px}
+#view-tq .tqdk2 .dk{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+#view-tq .tqdk2 .ic{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;margin-top:1px}
+#view-tq .tqdk2 .ic.ok{background:#18A34B} #view-tq .tqdk2 .ic.no{background:#E5484D} #view-tq .tqdk2 .ic.tb{background:#9CA3AF}
+#view-tq .tqdk2 .dt{flex:1;min-width:0;max-width:620px}
+#view-tq .tqdk2 .dh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#view-tq .tqdk2 .dh b{font-size:15px;color:#111827}
+#view-tq .tqdk2 .dh em{font-style:normal;font-size:12px;font-weight:800;border-radius:999px;padding:1px 9px}
+#view-tq .tqdk2 .dh em.ok{color:#128A3E;background:#E8F6ED} #view-tq .tqdk2 .dh em.no{color:#C0353A;background:#FDECEC} #view-tq .tqdk2 .dh em.tb{color:#4B5563;background:#F3F4F6}
+#view-tq .tqdk2 .mb{position:relative;height:8px;border-radius:4px;background:#EEF0F3;margin:9px 0 2px}
+#view-tq .tqdk2 .mb u{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+#view-tq .tqdk2 .mb s{position:absolute;top:-4px;bottom:-4px;width:2px;background:#128A3E;border-radius:1px}
+#view-tq .tqdk2 .ph{font-size:13px;color:#4B5563;margin-top:5px;line-height:1.5}
+#view-tq .tqdk2 .ph b{color:#111827}
+#view-tq .tqdk2 .vm{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-size:13px;color:#4B5563;border-top:1px dashed var(--border);padding:11px 0 12px}
+#view-tq .tqdk2 .vm i{font-style:normal;color:#9CA3AF;font-size:12.5px}
+#view-tq .tqa .g{color:#128A3E} #view-tq .tqa .r{color:#C0353A} #view-tq .tqa .mu{color:#4B5563}
+#view-tq .tqftd{border-top:1px solid var(--border);padding:14px 24px 16px;background:#FAFBFC}
+#view-tq .tqftd .fh{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+#view-tq .tqftd .fh b{font-size:14px;color:#111827}
+#view-tq .tqtag{font-size:11px;font-weight:700;color:#6B7280;background:#fff;border:1px solid var(--border);border-radius:999px;padding:1px 8px}
+#view-tq .tqftd .fd{font-size:13.5px;color:#374151;line-height:1.5}
+#view-tq .tqftd .fd b{color:#111827}
+#view-tq .tqftd .fn{font-size:12px;color:#9CA3AF;margin-top:6px;line-height:1.5}
+#view-tq .lgf,#tqModal .lgf{display:inline-block;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:10px solid #128A3E}
+#view-tq .lgf.x,#tqModal .lgf.x{border-bottom-color:#9CA3AF}
+#view-tq .tqkq{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+#view-tq .tqkq .o{border:1px solid var(--border);border-radius:10px;padding:10px 14px}
+#view-tq .tqkq .o.g{border-color:#9FD9B4;background:#F3FBF6}
+#view-tq .tqkq .o span{display:block;font-size:12.5px;color:#4B5563}
+#view-tq .tqkq .o b{display:block;font-size:24px;font-weight:800;color:#111827;margin:2px 0;font-variant-numeric:tabular-nums}
+#view-tq .tqkq .o.g b{color:#128A3E}
+#view-tq .tqkq .o b small{font-size:13px;font-weight:600;color:#6B7280;margin-left:2px}
+#view-tq .tqkq .o em{font-style:normal;font-size:12.5px;color:#6B7280}
+#view-tq .tqkq .ghi{grid-column:1/-1;font-size:11.5px;color:#9CA3AF}
+@media(max-width:700px){#view-tq .tqa1{padding:18px 16px 14px}#view-tq .tqa1 .an{font-size:27px}#view-tq .tqa1 .ly{font-size:14px}#view-tq .tqnh{margin:0 16px 12px}
+  #view-tq .tqdk2{padding:14px 16px 4px}#view-tq .tqftd{padding:12px 16px 14px}#view-tq .tqkq .o b{font-size:20px}#view-tq .tqkq .o{padding:9px 11px}}`;
     document.head.appendChild(s);
   }
 
@@ -170,71 +218,124 @@
     return {N, kL, nL, ma50, gt20, can, k0, eps:dot, st};
   }
 
-  /* ---- trạng thái thị trường: 3 trạng thái + 1 nhãn phụ (máy phát hành tính, không hiện điều kiện) ---- */
+  /* ---- 01/12/2026 làm lại (anh Khoa: "đọc không hiểu"): trả lời thẳng "bây giờ mua mới được không?" ----
+     Trạng thái do máy phát hành tính (TQ.tt), web chỉ đổi cách nói: Tích cực = MUA ĐƯỢC, Quan sát = CHƯA NÊN MUA MỚI, Thận trọng = ĐỨNG NGOÀI.
+     FTD (O'Neil) chỉ để tham khảo — kafi-core research/ftd/KET-QUA.md: ở VN không dự báo được đáy, KHÔNG đổi trạng thái. */
   const TS = [
-    { ten: 'QUAN SÁT', mau: '#6B7280', nen: '#F3F4F6', mt: 'Chưa rõ xu hướng.', hd: 'Đứng ngoài quan sát, chờ tín hiệu.',
-      ico: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>' },
-    { ten: 'TÍCH CỰC', mau: '#18A34B', nen: '#E8F6ED', mt: 'Dòng tiền xác nhận xu hướng tăng.', hd: 'Nắm giữ, đi theo xu hướng.',
-      ico: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>' },
-    { ten: 'THẬN TRỌNG', mau: '#E5484D', nen: '#FDECEC', mt: 'Áp lực vĩ mô lớn, rủi ro điều chỉnh cao.', hd: 'Hạn chế giải ngân, ưu tiên bảo toàn vốn.',
-      ico: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 10v4"/><path d="M12 17.5v.01"/></svg>' } ];
+    { ten: 'CHƯA NÊN MUA MỚI', st: 'Quan sát', mau: '#4B5563', nen: '#F3F4F6', ln: 'Giữ tỷ trọng thấp, chỉ mua thăm dò.',
+      ly: 'Thị trường chưa có xu hướng rõ: tiền chưa vào đủ mạnh hoặc giá chưa quay đầu đi lên.' },
+    { ten: 'MUA ĐƯỢC', st: 'Tích cực', mau: '#128A3E', nen: '#E8F6ED', ln: 'Giải ngân theo xu hướng, ưu tiên cổ phiếu dẫn dắt.',
+      ly: 'Tiền đang vào mạnh và giá đã đi lên — giai đoạn thuận lợi nhất để nắm giữ cổ phiếu.' },
+    { ten: 'ĐỨNG NGOÀI', st: 'Thận trọng', mau: '#D93D42', nen: '#FDECEC', ln: 'Hạ tỷ trọng, ưu tiên giữ tiền.',
+      ly: 'Áp lực từ lãi suất, USD thế giới lớn — rủi ro điều chỉnh cao.' } ];
   const NH = [null,
-    { ten: 'Lực bán cạn dần', mau: '#1F6FB2', nen: '#EAF2FA', mt: 'Bán tháo đã lan rộng, vùng đáy đang hình thành — có thể bắt đầu giải ngân từng phần.' },
-    { ten: 'Rủi ro đang tăng', mau: '#D97706', nen: '#FEF3E2', mt: 'Xu hướng còn tốt nhưng áp lực bên ngoài lớn dần — không mua đuổi, giữ kỷ luật chốt lời.' } ];
+    { ten: 'Lực bán cạn dần', mau: '#1F6FB2', nen: '#EAF2FA', mt: 'Bán tháo đã lan rộng, vùng đáy đang hình thành — có thể giải ngân từng phần nhỏ.' },
+    { ten: 'Rủi ro đang tăng', mau: '#B45309', nen: '#FEF3E2', mt: 'Xu hướng còn tốt nhưng áp lực bên ngoài lớn dần — không mua đuổi, giữ kỷ luật chốt lời.' } ];
+  const ICO = {
+    ok: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    no: '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+    tb: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M6 12h12"/></svg>' };
+
+  /* ---- FTD trên VN-Index (cùng luật research/ftd/ftd.mjs, T = 1,25%) — tính trong trình duyệt từ dchart ---- */
+  let FTD = null;
+  function ftdTinh(D){
+    const N = D.length, pct = (a, b) => (b / a - 1) * 100, T = 1.25;
+    let st = 'DC', peak = D[0].c, lowI = 0, day = 0, rallyLowI = null, dist = [], ds = [], cur = null;
+    for (let i = 1; i < N; i++){
+      const x = D[i], p = D[i-1], ch = pct(p.c, x.c), kl = x.v > p.v;
+      if (st === 'TANG'){
+        peak = Math.max(peak, x.c);
+        if (ch <= -0.2 && kl) dist.push(i); dist = dist.filter(k => i - k < 25);
+        const thung = rallyLowI != null && x.l < D[rallyLowI].l;
+        if (dist.length >= 6 || thung || pct(peak, x.c) <= -12) {
+          cur.het = x.d; cur.ly = thung ? 'thung' : 'pp'; cur.hong = thung && i - cur.i <= 20;
+          st = 'DC'; lowI = i; day = 0; dist = []; }
+      } else {
+        if (x.l <= D[lowI].l) { lowI = i; day = 0; }
+        else if (day === 0 && x.c > p.c) day = 1;
+        else if (day > 0) day++;
+        if (day >= 4 && ch >= T && kl) { cur = {d:x.d, i, day, ch}; ds.push(cur); st = 'TANG'; rallyLowI = lowI; peak = x.c; dist = []; }
+      }
+    }
+    return {ds, st, day, cuoi: D[N-1].d, n: N};
+  }
+  async function taiFtd(){
+    const K = 'kn_tq_ftd1';
+    try { const c = JSON.parse(sessionStorage.getItem(K) || 'null'); if (c && c.n > 1000) return c; } catch(e){}
+    const to = Math.floor(Date.now() / 1000) + 86400, from = 1501545600;   // 01/08/2017 — VNDirect có VN-Index từ đây
+    const r = await fetch(`https://dchart-api.vndirect.com.vn/dchart/history?symbol=VNINDEX&resolution=D&from=${from}&to=${to}`).then(x => x.json());
+    if (!r || !r.t || r.t.length < 1000) throw new Error('thiếu dữ liệu VN-Index');
+    const iso = t => new Date((t + 7*3600) * 1000).toISOString().slice(0, 10);
+    let D = r.t.map((t, i) => ({d: iso(t), h: r.h[i], l: r.l[i], c: r.c[i], v: r.v[i]})).filter(x => x.c > 0);
+    // phiên đang chạy (trước 15:00 giờ VN) chưa đủ khối lượng -> bỏ
+    const vn7 = new Date(Date.now() + 7*3600e3), homNay = vn7.toISOString().slice(0, 10), phut = vn7.getUTCHours() * 60 + vn7.getUTCMinutes();
+    if (D.length && D[D.length-1].d === homNay && phut < 15*60) D = D.slice(0, -1);
+    const o = ftdTinh(D);
+    try { sessionStorage.setItem(K, JSON.stringify(o)); } catch(e){}
+    return o;
+  }
+  function ftdDong(f){
+    if (!f) return '<span class="mu">Đang tải VN-Index…</span>';
+    const L = f.ds[f.ds.length - 1];
+    if (f.st === 'TANG' && L) return `<b class="g">Có</b> — phiên xác nhận nhịp hồi ngày <b>${ngay(L.d)}</b> (VN-Index +${vn(L.ch, 2)}%, phiên thứ ${L.day} kể từ đáy), đến nay vẫn giữ.`;
+    let s = '';
+    if (L && L.het) s = L.hong ? `Tín hiệu gần nhất ngày <b>${ngay(L.d)}</b> đã <b class="r">hỏng</b> ngày ${ngay(L.het)} (VN-Index thủng đáy cũ). `
+                       : L.ly === 'thung' ? `Tín hiệu gần nhất ngày <b>${ngay(L.d)}</b> đã hết hiệu lực ngày ${ngay(L.het)} (VN-Index thủng đáy cũ). `
+                                          : `Tín hiệu gần nhất ngày <b>${ngay(L.d)}</b> đã hết hiệu lực ngày ${ngay(L.het)} (bán ra dồn dập). `;
+    s += f.day > 0 ? `Đang hồi phiên thứ <b>${f.day}</b> — chưa có phiên xác nhận.` : 'Chưa có nỗ lực hồi mới.';
+    return `<b class="mu">Chưa có</b> — ${s}`;
+  }
+
   function trangThai(T, X){
     const tt = T.tt; if (!tt || !tt.ht) return '';
-    const {N, kL, nL, ma50, gt20, can} = X;
+    const {kL, nL, ma50, gt20, can} = X;
     const h = tt.ht, S = TS[h.st] || TS[0], nh = NH[h.nhan], c = h.c || {};
-    const pct = Math.round(nL[2] * 100), giaLen = nL[1] > ma50[kL];
     let phien = 0; for (let k = tt.S.length - 1; k >= 0 && tt.S[k][0] >= h.tu; k--) phien++;
-    // ô 1: dòng tiền (thanh 0–200%, vạch 120%)
-    const mTien = pct >= 120 ? ['Vào mạnh', '#128A3E', '#E8F6ED'] : pct < 80 ? ['Đang rút', '#D93D42', '#FDECEC'] : ['Bình thường', '#4B5563', '#F3F4F6'];
-    const w = Math.max(2, Math.min(100, pct / 2));
-    // ô 2: lực bán (3 nấc) — theo số dấu hiệu đáy, không hiện điều kiện
-    const lb = h.nhan === 1 || h.ch >= 3 ? 2 : h.ch === 2 ? 1 : 0;
-    const mBan = [['Còn mạnh', '#4B5563', '#F3F4F6'], ['Đang yếu dần', '#B45309', '#FEF3E2'], ['Đã cạn dần', '#1F6FB2', '#EAF2FA']][lb];
-    // ô 3: áp lực vĩ mô (3 nấc)
-    const vm = c.d_vimo ? 2 : c.b_vimo ? 0 : 1;
-    const mVm = [['Thấp', '#128A3E', '#E8F6ED'], ['Trung bình', '#4B5563', '#F3F4F6'], ['Cao', '#D93D42', '#FDECEC']][vm];
-    const nac = (lv, ten, mau) => `<div class="mt3">${ten.map((_, i) => `<u style="${i <= lv ? `background:${mau}` : ''}"></u>`).join('')}${ten.map((t, i) => `<em class="${i === lv ? 'on' : ''}">${t}</em>`).join('')}</div>`;
-    const chip = m => `<i style="color:${m[1]};background:${m[2]}">${m[0]}</i>`;
-    return `<div class="tqst">
-  <div class="tp" style="background:linear-gradient(180deg,${S.nen},#fff)"><div class="ico" style="background:${S.mau}">${S.ico}</div>
-    <div class="tx"><div class="ey">Toàn cảnh thị trường</div><div class="ten" style="color:${S.mau}">${S.ten}</div>
-      <div class="nd"><span>Nhận định</span><div>${S.mt}</div><span>Hành động</span><div>${S.hd}</div></div></div>
-    <div class="mt"><div class="cn">Cập nhật <b>${ngay(nL[0])}</b></div><div class="tu" title="Trạng thái hiện tại bắt đầu từ ngày này">Từ ${ngay(h.tu)} · ${phien} phiên</div></div></div>
-  ${nh ? `<div class="nh" style="background:${nh.nen}"><b style="background:${nh.mau}">${nh.ten}</b><span>${nh.mt}</span></div>` : ''}
-  <div class="tl">
-    <div><div class="h"><b>Dòng tiền</b>${chip(mTien)}</div>
-      <div class="bar"><u style="width:${w}%;background:${mTien[1]}"></u><s style="left:60%"></s></div>
-      <div class="bl"><span style="left:0">0%</span><span style="left:60%;transform:translateX(-50%);color:#128A3E;font-weight:700">120%</span><span style="right:0">200%</span></div>
-      <div class="gc">Tiền giao dịch bằng <b>${pct}%</b> mức bình thường. ${pct >= 120 ? '' : `Cần khoảng <b>${vn(can/1000, 0)} nghìn tỷ</b>/phiên (hiện ${vn(gt20/1000, 1)}).`} Giá ${giaLen ? 'đã quay đầu đi lên.' : 'chưa quay đầu đi lên.'}</div></div>
-    <div><div class="h"><b>Lực bán</b>${chip(mBan)}</div>${nac(lb, ['Còn mạnh', 'Yếu dần', 'Cạn dần'], mBan[1])}
-      <div class="gc">${['Chưa có dấu hiệu bán tháo lan rộng — chưa phải vùng đáy.', 'Bán tháo bắt đầu lan rộng — theo dõi vùng đáy.', 'Bán tháo đã lan rộng — vùng đáy đang hình thành.'][lb]}</div></div>
-    <div><div class="h"><b>Áp lực vĩ mô</b>${chip(mVm)}</div>${nac(vm, ['Thấp', 'Trung bình', 'Cao'], mVm[1])}
-      <div class="gc">${['Lãi suất, USD thế giới đang hạ nhiệt — hỗ trợ thị trường.', 'Lãi suất, USD thế giới ổn định.', 'Lãi suất, USD thế giới tăng nhanh — áp lực lên thị trường.'][vm]}</div></div>
+    const pct = Math.round(nL[2] * 100), giaLen = nL[1] > ma50[kL], lech = (nL[1] / ma50[kL] - 1) * 100;
+    const tienOk = pct >= 120, vm = c.d_vimo ? 2 : c.b_vimo ? 0 : 1;
+    const w = Math.max(2, Math.min(100, pct / 1.6));
+    const dk = (ok, ten, mo, phu) => `<div class="dk"><span class="ic ${ok === 1 ? 'ok' : ok === 0 ? 'no' : 'tb'}">${ICO[ok === 1 ? 'ok' : ok === 0 ? 'no' : 'tb']}</span>
+      <div class="dt"><div class="dh"><b>${ten}</b><em class="${ok === 1 ? 'ok' : ok === 0 ? 'no' : 'tb'}">${mo}</em></div>${phu}</div></div>`;
+    const tieuDk = h.st === 1 ? 'Vì sao mua được' : h.st === 2 ? 'Vì sao đứng ngoài' : 'Cần đủ 2 điều kiện để chuyển sang MUA ĐƯỢC';
+    return `<div class="tqa">
+  <div class="tqa1" style="--m:${S.mau};--n:${S.nen}">
+    <div class="q">Bây giờ có nên mua cổ phiếu mới?</div>
+    <div class="an">${S.ten}</div>
+    <div class="ly">${S.ly} <b>${S.ln}</b></div>
+    <div class="mt"><span class="tqchip">Trạng thái: ${S.st}</span><span>từ ${ngay(h.tu)} · ${phien} phiên</span><span>Cập nhật ${ngay(nL[0])}</span></div>
   </div>
+  ${nh ? `<div class="tqnh" style="background:${nh.nen}"><b style="background:${nh.mau}">${nh.ten}</b><span>${nh.mt}</span></div>` : ''}
+  <div class="tqdk2"><div class="dkt">${tieuDk}</div>
+    ${dk(tienOk ? 1 : 0, '1. Tiền vào mạnh', tienOk ? 'Đạt' : pct < 80 ? 'Tiền đang rút' : 'Chưa đủ',
+      `<div class="mb"><u style="width:${w}%;background:${tienOk ? '#18A34B' : pct < 80 ? '#E5484D' : '#9CA3AF'}"></u><s style="left:${120/1.6}%"></s></div>
+       <div class="ph">Tiền giao dịch đang bằng <b>${pct}%</b> mức bình thường${tienOk ? '.' : ` — cần từ <b>120%</b> (khoảng ${vn(can/1000, 0)} nghìn tỷ/phiên, hiện ${vn(gt20/1000, 1)}).`}</div>`)}
+    ${dk(giaLen ? 1 : 0, '2. Giá đã quay đầu đi lên', giaLen ? 'Đạt' : 'Chưa',
+      `<div class="ph">Nhóm 150 cổ phiếu lớn đang <b>${giaLen ? 'trên' : 'dưới'}</b> đường trung bình 50 phiên ${vn(Math.abs(lech), 1)}%.</div>`)}
+    <div class="vm"><span>Rủi ro bên ngoài (lãi suất, USD thế giới):</span><b class="${['g', 'mu', 'r'][vm]}">${['Thấp', 'Trung bình', 'Cao'][vm]}</b>
+      <i>${h.st === 2 ? 'Đây là lý do đứng ngoài.' : 'Nếu cao kéo dài cùng giá yếu, trạng thái chuyển sang ĐỨNG NGOÀI.'}</i></div>
+  </div>
+  <div class="tqftd"><div class="fh"><b>Tín hiệu đáy kiểu O'Neil (FTD)</b><span class="tqtag">chỉ tham khảo</span></div>
+    <div class="fd" id="tqFtd">${ftdDong(FTD)}</div>
+    <div class="fn">Ở Việt Nam, khoảng 1/5 tín hiệu FTD hỏng trong 20 phiên và giá sau FTD không tốt hơn ngày thường — nên chỉ xem như một dấu hiệu, không thay cho câu trả lời ở trên.</div></div>
 </div>`;
   }
 
   function html(T, X){
-    const {N, kL, nL, ma50, gt20, can, k0, eps} = X;
-    const pct = Math.round(nL[2] * 100), dk1 = nL[2] >= 1.2, dk2 = nL[1] > ma50[kL];
-    const ls = T.ls, lsN = ls.m.length - 1;
-    // thanh 3 vùng: 0% .. 200%
-    const vt = v => Math.max(1, Math.min(99, v / 200 * 100));
-    const tieuDe = dk1 && dk2 ? 'Tiền đang vào mạnh — sóng đã bắt đầu' : nL[3] === 'D' ? 'Tiền đang rút khỏi thị trường — chờ tiền quay lại' : 'Tiền chưa vào đủ mạnh — tiếp tục chờ';
+    const ls = T.ls;
     return `
-${trangThai(T, X) || `<div class="tqh"><b>Toàn cảnh thị trường</b><span class="mini">cập nhật ${ngay(nL[0])}</span></div>`}
+${trangThai(T, X) || `<div class="tqh"><b>Toàn cảnh thị trường</b><span class="mini">cập nhật ${ngay(X.nL[0])}</span></div>`}
 
 <div class="card">
-  <div class="tqhd"><div><div class="tqt">Trạng thái thị trường qua các năm</div>
-    <div class="tqs">Giá 150 cổ phiếu giao dịch nhiều nhất từ 2018. Nền màu là trạng thái thị trường; chấm xanh là lúc chuyển sang Tích cực, ô số là mức tăng tới đỉnh sau đó.</div></div>
-    <button class="tqzoom" data-z="gia" aria-label="Phóng to chart giá và dòng tiền">⤢ Phóng to</button></div>
+  <div class="tqhd"><div><div class="tqt">Nếu chỉ mua trong vùng xanh</div>
+    <div class="tqs">Đường là giá 150 cổ phiếu giao dịch nhiều nhất. Nền xanh = MUA ĐƯỢC, nền đỏ = ĐỨNG NGOÀI, nền trắng = CHƯA NÊN MUA MỚI.</div></div>
+    <button class="tqzoom" data-z="gia" aria-label="Phóng to chart">⤢ Phóng to</button></div>
   ${chuGiai()}
-  <div class="tqc" id="tqW1"><canvas id="tqC1" aria-label="Giá 150 cổ phiếu giao dịch nhiều nhất, tô màu theo trạng thái dòng tiền"></canvas></div>
-  <div class="tqt tqt2">Tiền giao dịch so với mức bình thường của năm <span class="tqvh"><i style="border-color:#18A34B"></i>120%: tiền vào mạnh <i style="border-color:#E5484D"></i>80%: tiền rút</span></div>
-  <div class="tqc sm" id="tqW2"><canvas id="tqC2" aria-label="Thanh khoản so với mức bình thường của năm, %"></canvas></div>
+  <div class="tqc" id="tqW1"><canvas id="tqC1" aria-label="Giá 150 cổ phiếu giao dịch nhiều nhất, nền màu theo trạng thái thị trường"></canvas></div>
+  <div class="tqkq">
+    <div class="o g"><span>Chỉ cầm cổ phiếu khi MUA ĐƯỢC</span><b>+10,7%<small>/năm</small></b><em>Sụt sâu nhất −16,8%</em></div>
+    <div class="o"><span>Cầm suốt, không quan tâm trạng thái</span><b>+6,2%<small>/năm</small></b><em>Sụt sâu nhất −45,3%</em></div>
+    <div class="ghi">Tính trên VN-Index từ 01/2018 đến 11/2026, không tính cổ tức và phí. Kết quả quá khứ không bảo đảm tương lai.</div>
+  </div>
 </div>
 
 <div class="card">
@@ -246,22 +347,20 @@ ${trangThai(T, X) || `<div class="tqh"><b>Toàn cảnh thị trường</b><span 
 </div>
 
 <div class="ft">Tiền giao dịch = giá trị khớp lệnh bình quân 1 tháng so với bình quân 1 năm, toàn thị trường. Giá đi lên = nhóm 150 cổ phiếu giao dịch nhiều nhất nằm trên đường trung bình 50 phiên.
-Nguồn: VNDirect, NHNN. Quy tắc cố định, không dùng mô hình học máy. Kết quả quá khứ không bảo đảm tương lai; chỉ mang tính tham khảo, không phải khuyến nghị đầu tư.</div>`;
+FTD (Follow-Through Day, W. O'Neil): sau khi VN-Index giảm ≥ 8%, phiên thứ 4 trở đi của nhịp hồi tăng ≥ 1,25% với khối lượng lớn hơn phiên trước.
+Nguồn: VNDirect, NHNN. Quy tắc cố định, không dùng mô hình học máy. Chỉ mang tính tham khảo, không phải khuyến nghị đầu tư.</div>`;
   }
 
-  /* ---- màu theo trạng thái (dùng CHUNG cho cả đường giá và đường dòng tiền nên hai chart luôn khớp màu) ---- */
-  const MAU = {A:'#18A34B', B:'#E08A00', C:'#A3AAB5', D:'#E5484D'};
-  const TENM = {A:'Tiền vào mạnh + giá lên', B:'Tiền vào mạnh nhưng giá giảm — rung lắc hoặc phân phối, chờ xác nhận', C:'Bình thường', D:'Tiền rút'};
-  const NEN = ['rgba(0,0,0,0)', 'rgba(24,163,75,.13)', 'rgba(229,72,77,.12)'], TENST = ['Quan sát', 'Tích cực', 'Thận trọng'], MST = ['#6B7280', '#128A3E', '#D93D42'];
+  const NEN = ['rgba(0,0,0,0)', 'rgba(24,163,75,.14)', 'rgba(229,72,77,.12)'], TENST = ['Chưa nên mua mới', 'Mua được', 'Đứng ngoài'], MST = ['#6B7280', '#128A3E', '#D93D42'];
   const DUONG = '#334155';
   function chuGiai(){
     return `<div class="tqleg tqleg2">
-      <span><i class="nen" style="background:${NEN[1]};border-color:rgba(24,163,75,.35)"></i>Tích cực</span>
-      <span><i class="nen" style="background:#fff"></i>Quan sát</span>
-      <span><i class="nen" style="background:${NEN[2]};border-color:rgba(229,72,77,.35)"></i>Thận trọng</span>
+      <span><i class="nen" style="background:${NEN[1]};border-color:rgba(24,163,75,.35)"></i>Mua được</span>
+      <span><i class="nen" style="background:#fff"></i>Chưa nên mua mới</span>
+      <span><i class="nen" style="background:${NEN[2]};border-color:rgba(229,72,77,.35)"></i>Đứng ngoài</span>
       <span class="sep"></span>
-      <span><b class="lgc"></b>chuyển sang Tích cực</span>
-      <span><b class="lgp">+31%</b>tăng tới đỉnh sau đó</span></div>`;
+      <span><b class="lgf"></b>FTD giữ được</span>
+      <span><b class="lgf x"></b>FTD hỏng</span></div>`;
   }
   // nền màu theo trạng thái (vẽ trước đường giá)
   const nenTT = (X, i0) => ({id:'tqNen', beforeDatasetsDraw(ch){ const {ctx:g, chartArea:a, scales:{x}} = ch, st = X.st, n = X.N.length - i0; if (!st) return;
@@ -291,45 +390,20 @@ Nguồn: VNDirect, NHNN. Quy tắc cố định, không dùng mô hình học m�
   }
   const coBan = {responsive:true, maintainAspectRatio:false, animation:false, events:[], plugins:{legend:{display:false}, tooltip:{enabled:false}}};
 
-  // chart giá: đường tô màu theo trạng thái + chấm điểm mua + ô kết quả
+  // chart giá: nền theo trạng thái + tam giác FTD (xanh giữ được, xám hỏng) + chấm hôm nay
+  function ftdMoc(X){ if (!FTD) return []; const idx = {}; X.N.forEach((r, k) => { idx[r[0]] = k; });
+    return FTD.ds.map(f => ({k: idx[f.d], f})).filter(o => o.k != null); }
   function veGia(cv, X, i0){
-    const {N, kL, nL, eps} = X, R = N.slice(i0), lab = R.map(r => r[0]);
-    const nhan = {id:'tqNhan', afterDatasetsDraw(ch){ const {ctx:g, chartArea:c, scales:{x, y}} = ch, nho = ch.width < 560, dat = [];
-      eps.filter(e => e.a >= i0).forEach(e => { const px = x.getPixelForValue(e.a - i0), py = y.getPixelForValue(N[e.a][1]);
-        const tot = e.pk >= 5, t = tot ? '+' + vn(e.pk, 0) + '%' : (e.kq > 0 ? '+' : '') + vn(e.kq, 0) + '%';
-        cham(g, px, py, MAU.A);
-        if (e.dang || (nho && e.pk < 30)) return;
-        g.save(); g.font = '800 11.5px ' + FONT; const w = g.measureText(t).width + 16; g.restore();
-        let ty = Math.max(c.top + 12, py - 34);
-        while (dat.some(d => Math.abs(d.x - px) < (d.w + w) / 2 + 4 && Math.abs(d.y - ty) < 23)) ty -= 24;
-        if (ty < c.top + 10) { ty = py + 34; while (dat.some(d => Math.abs(d.x - px) < (d.w + w) / 2 + 4 && Math.abs(d.y - ty) < 23)) ty += 24; }
-        dat.push({x:px, y:ty, w});
-        g.save(); g.strokeStyle = tot ? 'rgba(24,163,75,.7)' : 'rgba(107,114,128,.6)'; g.lineWidth = 1.2; g.setLineDash([2,2]);
-        g.beginPath(); g.moveTo(px, py); g.lineTo(px, ty + (ty < py ? 10 : -10)); g.stroke(); g.restore();
-        pill(g, t, px, ty, '#fff', tot ? '#128A3E' : '#6B7280', tot ? '#9FD9B4' : '#D1D5DB'); });
+    const {N, kL, nL} = X, R = N.slice(i0), lab = R.map(r => r[0]);
+    const nhan = {id:'tqNhan', afterDatasetsDraw(ch){ const {ctx:g, scales:{x, y}} = ch, nho = ch.width < 560;
+      ftdMoc(X).filter(o => o.k >= i0).forEach(({k, f}) => { const px = x.getPixelForValue(k - i0), py = y.getPixelForValue(N[k][1]) + 9;
+        g.save(); g.fillStyle = f.hong ? '#9CA3AF' : '#128A3E'; g.strokeStyle = '#fff'; g.lineWidth = 1.5;
+        g.beginPath(); g.moveTo(px, py - 5); g.lineTo(px + 5, py + 4); g.lineTo(px - 5, py + 4); g.closePath(); g.fill(); g.stroke(); g.restore(); });
       const px = x.getPixelForValue(kL - i0), py = y.getPixelForValue(nL[1]); cham(g, px, py, '#111827');
-      const tn = nho ? 'Hôm nay' : 'Hôm nay · ' + TENST[X.st[kL]].toLowerCase(); pill(g, tn, px - (nho ? 24 : 60), py + 24, '#111827', '#fff'); }};
+      const tn = nho ? 'Hôm nay' : 'Hôm nay · ' + TENST[X.st[kL]].toLowerCase(); pill(g, tn, px - (nho ? 24 : 70), py - 24, '#111827', '#fff'); }};
     return new Chart(cv, {type:'line', plugins:[nenTT(X, i0), nhan],
       data:{labels:lab, datasets:[{data:R.map(r => r[1]), borderWidth:2, pointRadius:0, tension:.2, borderCapStyle:'round', borderColor:DUONG}]},
-      options:{...coBan, layout:{padding:{top:30, right:4}}, scales:{x:trucX(nhanX(lab)), y:trucY(v => vn(v, 0))}}});
-  }
-  // chart dòng tiền (%): cùng màu trạng thái; vạch 120% / 80%
-  const mauTien = v => v >= 120 ? MAU.A : v < 80 ? MAU.D : '#9CA3AF';
-  function veTien(cv, X, i0){
-    const {N, kL, nL, eps} = X, R = N.slice(i0), lab = R.map(r => r[0]);
-    const vach = {id:'tqVach', beforeDatasetsDraw(ch){ const {ctx:g, chartArea:c, scales:{y}} = ch; g.save(); g.setLineDash([5,4]); g.lineWidth = 1.2; g.font = '700 11px ' + FONT;
-        [[120, MAU.A, 'Tiền vào mạnh 120%', -6], [80, MAU.D, 'Tiền rút 80%', 14]].forEach(([v, cl, t, dy]) => { const yy = y.getPixelForValue(v);
-          g.strokeStyle = cl; g.globalAlpha = .7; g.beginPath(); g.moveTo(c.left, yy); g.lineTo(c.right, yy); g.stroke(); g.globalAlpha = 1;
-          }); g.restore(); },
-      afterDatasetsDraw(ch){ const {ctx:g, scales:{x, y}} = ch, v = Math.round(nL[2] * 100), px = x.getPixelForValue(kL - i0), py = y.getPixelForValue(v);
-        eps.filter(e => e.a >= i0).forEach(e => cham(g, x.getPixelForValue(e.a - i0), y.getPixelForValue(Math.round(N[e.a][2] * 100)), MAU.A));
-        const cl = mauTien(nL[2] * 100); cham(g, px, py, cl); pill(g, v + '%', px - 28, py - 18, cl, '#fff'); }};
-    const vs = R.map(r => r[2] * 100), hi = Math.max(140, ...vs), lo = Math.min(60, ...vs), buoc = hi - lo > 150 ? 50 : 20;
-    const mx = Math.ceil(hi / buoc) * buoc, mn = Math.max(0, Math.floor(lo / buoc) * buoc);
-    return new Chart(cv, {type:'line', plugins:[vach],
-      data:{labels:lab, datasets:[{data:R.map(r => Math.round(r[2] * 100)), borderWidth:2, pointRadius:0, tension:.25, borderCapStyle:'round',
-        borderColor:MAU.C, segment:{borderColor:c => mauTien(R[c.p1DataIndex][2] * 100)}}]},
-      options:{...coBan, layout:{padding:{top:8, right:4}}, scales:{x:trucX(nhanX(lab)), y:(() => { const t = trucY(v => v + '%'); t.ticks.stepSize = buoc; return {...t, min:mn, max:mx}; })()}}});
+      options:{...coBan, layout:{padding:{top:30, right:4, bottom:6}}, scales:{x:trucX(nhanX(lab)), y:trucY(v => vn(v, 0))}}});
   }
   // chart lãi suất theo tháng
   function veLs(cv, T){
@@ -372,12 +446,14 @@ Nguồn: VNDirect, NHNN. Quy tắc cố định, không dùng mô hình học m�
     });
   }
   function hopGia(X, i0){ const N = X.N;
-    return i => { const r = N[i0 + i]; return `<div class="d">${ngay(r[0])}</div>
+    return i => { const r = N[i0 + i], st = X.st[i0 + i], f = FTD && FTD.ds.find(o => o.d === r[0]);
+      return `<div class="d">${ngay(r[0])}</div>
       <div class="r"><span>Giá 150 cổ phiếu</span><b>${vn(r[1], 1)}</b></div>
       <div class="r"><span>Tiền giao dịch / bình thường</span><b>${Math.round(r[2] * 100)}%</b></div>
-      <div class="s" style="color:${MST[X.st[i0 + i]]}"><i style="background:${MST[X.st[i0 + i]]}"></i>${TENST[X.st[i0 + i]]}</div>`; }; }
-  function ganGia(X, i0, c1, w1, c2, w2){ const N = X.N;
-    conTro([{chart:c1, wrap:w1, y:i => N[i0 + i][1], mau:i => MST[X.st[i0 + i]]}, {chart:c2, wrap:w2, y:i => Math.round(N[i0 + i][2] * 100), mau:i => mauTien(N[i0 + i][2] * 100)}], hopGia(X, i0)); }
+      ${f ? `<div class="r"><span>FTD (VN-Index +${vn(f.ch, 2)}%)</span><b>${f.hong ? 'hỏng ' + ngay(f.het) : 'giữ được'}</b></div>` : ''}
+      <div class="s" style="color:${st ? MST[st] : '#E5E7EB'}"><i style="background:${MST[st]}"></i>${TENST[st]}</div>`; }; }
+  function ganGia(X, i0, c1, w1){ const N = X.N;
+    conTro([{chart:c1, wrap:w1, y:i => N[i0 + i][1], mau:i => MST[X.st[i0 + i]]}], hopGia(X, i0)); }
   function ganLs(T, c3, w3){ const ls = T.ls;
     conTro([{chart:c3, wrap:w3, y:i => ls.lend[i], mau:() => LEND}], i => `<div class="d">Tháng ${thang(ls.m[i])}</div>
       <div class="r"><span><i style="background:${LEND}"></i>Lãi cho vay</span><b>${vn(ls.lend[i], 1)}%</b></div>
@@ -386,10 +462,11 @@ Nguồn: VNDirect, NHNN. Quy tắc cố định, không dùng mô hình học m�
   function veChart(T, X){
     if (typeof Chart === 'undefined') return;
     charts.forEach(c => { try { c.destroy(); } catch(e){} }); charts = [];
-    const w1 = document.getElementById('tqW1'), w2 = document.getElementById('tqW2'), w3 = document.getElementById('tqW3');
-    const c1 = veGia(document.getElementById('tqC1'), X, 0), c2 = veTien(document.getElementById('tqC2'), X, 0), c3 = veLs(document.getElementById('tqC3'), T);
-    ganGia(X, 0, c1, w1, c2, w2); ganLs(T, c3, w3);
-    charts = [c1, c2, c3];
+    const w1 = document.getElementById('tqW1'), w3 = document.getElementById('tqW3');
+    const n = X.N.length, i0 = 0;
+    const c1 = veGia(document.getElementById('tqC1'), X, i0), c3 = veLs(document.getElementById('tqC3'), T);
+    ganGia(X, i0, c1, w1); ganLs(T, c3, w3);
+    charts = [c1, c3];
     document.querySelectorAll('#view-tq .tqzoom').forEach(b => b.onclick = () => phongTo(b.dataset.z, T, X));
   }
 
@@ -407,8 +484,7 @@ Nguồn: VNDirect, NHNN. Quy tắc cố định, không dùng mô hình học m�
       ${gia ? `<div class="tqkh">${KH.map(([t, n]) => `<button data-n="${n}">${t}</button>`).join('')}</div>` : ''}
       <button class="tqx" aria-label="Đóng">✕</button></div>
       ${gia ? chuGiai() : khoiLs(T.ls)}
-      <div class="tqmb">${gia ? '<div class="tqc" id="tqMW1" style="height:58%"><canvas id="tqMC1"></canvas></div><div class="tqc" id="tqMW2" style="height:34%;margin-top:10px"><canvas id="tqMC2"></canvas></div>'
-        : '<div class="tqc" id="tqMW1" style="height:100%"><canvas id="tqMC1"></canvas></div>'}</div></div>`;
+      <div class="tqmb"><div class="tqc" id="tqMW1" style="height:100%"><canvas id="tqMC1"></canvas></div></div></div>`;
     const tb = document.querySelector('.topbar'), nb = document.getElementById('nameBar');
     const tren = tb && tb.offsetParent ? Math.max(0, tb.getBoundingClientRect().bottom) : 0;
     const duoi = nb && getComputedStyle(nb).display !== 'none' ? nb.getBoundingClientRect().height : 0;
@@ -418,12 +494,21 @@ Nguồn: VNDirect, NHNN. Quy tắc cố định, không dùng mô hình học m�
     const ve = n => { mcharts.forEach(c => { try { c.destroy(); } catch(e){} }); mcharts = [];
       m.querySelectorAll('.tqvx,.tqdot,.tqbox').forEach(x => x.remove());
       if (gia) { const i0 = n ? Math.max(0, X.N.length - n) : 0;
-        const a = veGia(document.getElementById('tqMC1'), X, i0), b = veTien(document.getElementById('tqMC2'), X, i0);
-        mcharts = [a, b]; ganGia(X, i0, a, document.getElementById('tqMW1'), b, document.getElementById('tqMW2'));
+        const a = veGia(document.getElementById('tqMC1'), X, i0);
+        mcharts = [a]; ganGia(X, i0, a, document.getElementById('tqMW1'));
         m.querySelectorAll('.tqkh button').forEach(x => x.classList.toggle('on', +x.dataset.n === n)); }
       else { const a = veLs(document.getElementById('tqMC1'), T); mcharts = [a]; ganLs(T, a, document.getElementById('tqMW1')); } };
     m.querySelectorAll('.tqkh button').forEach(x => x.onclick = () => ve(+x.dataset.n));
     requestAnimationFrame(() => ve(gia ? 750 : 0));
+  }
+  // FTD: tải sau khi vẽ; hỏng thì ghi một dòng, không ảnh hưởng phần còn lại
+  let ftdDangTai = false;
+  function napFtd(){
+    if (FTD || ftdDangTai) return; ftdDangTai = true;
+    taiFtd().then(f => { FTD = f; const e = document.getElementById('tqFtd'); if (e) e.innerHTML = ftdDong(f);
+        charts.concat(mcharts).forEach(c => { try { c.update('none'); } catch(err){} }); })
+      .catch(() => { const e = document.getElementById('tqFtd'); if (e) e.innerHTML = '<span class="mu">Chưa tải được VN-Index — thử tải lại trang.</span>'; })
+      .finally(() => { ftdDangTai = false; });
   }
 
   function render(){
@@ -432,7 +517,7 @@ Nguồn: VNDirect, NHNN. Quy tắc cố định, không dùng mô hình học m�
     if (!T || !T.N || T.N.length < 300) { el.innerHTML = '<div class="card"><b>Toàn cảnh thị trường</b><div class="mini" style="margin-top:6px">Chưa tải được dữ liệu — thử tải lại trang.</div></div>'; return; }
     css();
     const X = tinh(T);
-    if (!ve) { el.innerHTML = html(T, X); veChart(T, X); ve = true; }
+    if (!ve) { el.innerHTML = html(T, X); veChart(T, X); ve = true; napFtd(); }
     else charts.forEach(c => { try { c.resize(); } catch(e){} });
   }
   function hien(){
