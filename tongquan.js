@@ -354,9 +354,7 @@ Nguồn: VNDirect, NHNN. Quy tắc cố định, không dùng mô hình học m�
       <span><i class="nen" style="background:${NEN[1]};border-color:rgba(24,163,75,.35)"></i>Mua được</span>
       <span><i class="nen" style="background:#fff"></i>Chưa nên mua mới</span>
       <span><i class="nen" style="background:${NEN[2]};border-color:rgba(229,72,77,.35)"></i>Đứng ngoài</span>
-      <span class="sep"></span>
-      <span><b class="lgf"></b>FTD giữ được</span>
-      <span><b class="lgf x"></b>FTD hỏng</span></div>`;
+</div>`;
   }
   // nền màu theo trạng thái (vẽ trước đường giá)
   const nenTT = (X, i0) => ({id:'tqNen', beforeDatasetsDraw(ch){ const {ctx:g, chartArea:a, scales:{x}} = ch, st = X.st, n = X.N.length - i0; if (!st) return;
@@ -387,14 +385,9 @@ Nguồn: VNDirect, NHNN. Quy tắc cố định, không dùng mô hình học m�
   const coBan = {responsive:true, maintainAspectRatio:false, animation:false, events:[], plugins:{legend:{display:false}, tooltip:{enabled:false}}};
 
   // chart giá: nền theo trạng thái + tam giác FTD (xanh giữ được, xám hỏng) + chấm hôm nay
-  function ftdMoc(X){ if (!FTD) return []; const idx = {}; X.N.forEach((r, k) => { idx[r[0]] = k; });
-    return FTD.ds.map(f => ({k: idx[f.d], f})).filter(o => o.k != null); }
   function veGia(cv, X, i0){
     const {N, kL, nL} = X, R = N.slice(i0), lab = R.map(r => r[0]);
     const nhan = {id:'tqNhan', afterDatasetsDraw(ch){ const {ctx:g, scales:{x, y}} = ch, nho = ch.width < 560;
-      ftdMoc(X).filter(o => o.k >= i0).forEach(({k, f}) => { const px = x.getPixelForValue(k - i0), py = y.getPixelForValue(N[k][1]) + 9;
-        g.save(); g.fillStyle = f.hong ? '#9CA3AF' : '#128A3E'; g.strokeStyle = '#fff'; g.lineWidth = 1.5;
-        g.beginPath(); g.moveTo(px, py - 5); g.lineTo(px + 5, py + 4); g.lineTo(px - 5, py + 4); g.closePath(); g.fill(); g.stroke(); g.restore(); });
       const px = x.getPixelForValue(kL - i0), py = y.getPixelForValue(nL[1]); cham(g, px, py, '#111827');
       const tn = nho ? 'Hôm nay' : 'Hôm nay · ' + TENST[X.st[kL]].toLowerCase(); pill(g, tn, px - (nho ? 24 : 70), py - 24, '#111827', '#fff'); }};
     return new Chart(cv, {type:'line', plugins:[nenTT(X, i0), nhan],

@@ -173,7 +173,7 @@ Chạy thử: `tong-quan.yml` tick `thu` → file ở nhánh `tongquan-thu` củ
 **Làm lại giao diện 01/12/2026** (anh Khoa: "đọc không hiểu"; bản 2 cùng ngày: "gom trên một mặt phẳng", bỏ dấu ✗ → một khung 2 cột `.tqdb`: trái câu trả lời + thang 3 nấc + 3 ô số Dòng tiền / Xu hướng giá / Rủi ro bên ngoài + dòng FTD, phải chart): đầu tab trả lời thẳng "Bây giờ có nên mua cổ phiếu mới?" — Tích cực = **MUA ĐƯỢC**,
 Quan sát = **CHƯA NÊN MUA MỚI**, Thận trọng = **ĐỨNG NGOÀI** (logic trạng thái không đổi, chỉ đổi cách nói); 2 điều kiện ✓/✗ (tiền ≥ 120%, rổ > MA50) + một dòng rủi ro
 bên ngoài; dòng **FTD O'Neil** chỉ tham khảo (tính trong trình duyệt từ dchart VNINDEX, cùng luật kafi-core `research/ftd/ftd.mjs` T = 1,25%, bỏ phiên đang chạy
-trước 15:00, cache `kn_tq_ftd1`); một chart rổ 150 mã nền màu + tam giác FTD (xanh giữ được, xám hỏng ≤ 20 phiên); ô kết quả "chỉ cầm khi MUA ĐƯỢC" +10,7%/năm,
+trước 15:00, cache `kn_tq_ftd1`); một chart rổ 150 mã nền màu (02/12 bỏ tam giác FTD trên chart — anh Khoa: "nhiều mũi tên càng loạn"; FTD chỉ còn dòng chữ); ô kết quả "chỉ cầm khi MUA ĐƯỢC" +10,7%/năm,
 sụt −16,8% vs cầm suốt +6,2% / −45,3% (VN-Index 01/2018–11/2026, log `ftd.yml` 01/12). Bỏ chart dòng tiền thứ hai và ô "+x%". Test: scratchpad `tq.js`.
 **29/10/2026: FRED từ chối runner GitHub** (curl 92 / node `fetch failed`) → `tong-quan.yml` hỏng cả 28/10. `trang-thai.mjs` `taiFred` nay thử FRED trước, hỏng thì
   DGS10 ← Bộ Tài chính Mỹ (CSV lợi suất theo năm, cột `10 Yr`), DTWEXBGS ← Fed H.10 (Nominal Broad, `JRXWTFB_N.B`); chạy thử khớp 2.198/2.198 phiên.
