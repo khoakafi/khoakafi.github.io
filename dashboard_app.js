@@ -1072,7 +1072,9 @@ async function bstarLoadPrices(onlyOpen){
   }
   /* 2) Can tai: lan dau = ma chua co; nhip 2 phut = deal dang mo + moi ma con thieu */
   const can = [...need].filter(s => !BSTAR.px[s] || (onlyOpen && mo.has(s)));
-  const to = NOW()+86400, from = to - 86400*330;
+  /* 02/12/2026: truoc chi lay 330 ngay -> sang thang 12 mat gia 01/12 nam truoc..dau nam: deal mua dau nam + vi the chuyen tu nam truoc bi bo,
+     hero tu 6xx% rot con 490%. Lay toi thieu tu 15/11 nam truoc. */
+  const to = NOW()+86400, from = Math.min(to - 86400*330, Date.UTC(new Date().getFullYear()-1, 10, 15)/1000);
   const [ra, vni] = await Promise.all([
     bstarTaiNhom(can, from, to, 8),
     bstarTaiNhom(['VNINDEX'], from, to, 1)     // VN-Index luon nap lai: khong thi duong so sanh dung im ca phien

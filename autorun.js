@@ -71,7 +71,7 @@
     var need={}; dealsB(SIGS).forEach(function(d){ if(d.bdate>=(y+'-01-01')||d.bdate>=moc) need[d.t]=1; });
     ((C&&C.carry)||[]).forEach(function(c){ need[c.t]=1; });
     var syms=Object.keys(need).sort(); syms.push('VNINDEX');
-    var to=Math.floor(Date.now()/1000)+86400, from=to-86400*330;
+    var to=Math.floor(Date.now()/1000)+86400, from=Math.min(to-86400*330, Date.UTC(y-1,10,15)/1000);   // 02/12/2026: 330 ngay khong con toi 01/12 nam truoc
     var px={}, hong=[];
     for (var i=0;i<syms.length;i+=4){
       await Promise.all(syms.slice(i,i+4).map(async function(s){
