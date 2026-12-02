@@ -473,6 +473,9 @@ bù nếu tín hiệu đã phát hành mà file chưa có / hỏng. Kiểm tra t
 Client: `bstarLoadPrices` ưu tiên `window.BSTAR_LIVE.px` nếu `lastd` ≥ phiên trước → `ready` + vẽ ngay. File cũ
 bị bỏ qua, trang tự tải như trước. `sw.js` xếp `bstar_live.js` vào nhóm dữ liệu; thẻ script không có `?v=`.
 Cả hai máy phát hành đều nướng `bstar_live.js` (Chrome: `autorun.js`; runner: `run.mjs` bước 4) và **không bao giờ commit file sinh từ dữ liệu giả**.
+**Lỗi 02/12/2026 (hero 490% thay vì 618%):** web (`bstarLoadPrices`), `autorun.js` và `run.mjs` chỉ tải dchart 330 ngày → từ cuối tháng 11
+mất giá cuối năm trước + đầu năm: deal mua đầu năm (PLX, GVR 06/01) và vị thế chuyển năm bị bỏ, số tụt mà không báo "đang tải". Nay `from` = min(330 ngày,
+15/11 năm trước). Kiểm: scratchpad `hero4.js` (giá ghép từ các bản `bstar_live.js` cũ) → 618,3%.
 
 ## Cách anh Khoa thích làm việc
 
