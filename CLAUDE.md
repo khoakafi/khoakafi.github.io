@@ -228,6 +228,17 @@ Dữ liệu mới dùng lại được: nhánh `he-moi-data` (1.934 mã gồm m�
   **Nhưng không cần đổi tỷ trọng 35/25/15:** C hơn ở cả 3 mức (6/6 ô, ô nhỏ), song giữ trần 35% thì thêm C chỉ đưa sổ +847% → +886%;
   phần tăng lớn (+1.181%) chỉ có khi đẩy nhóm tốt nhất lên 45% = thêm rủi ro (KET-QUA.md mục 4b).
 
+## Tín hiệu "bắt đáy" (03/12/2026) — KHÔNG ĐẠT, không lên web
+
+Anh Khoa: khách phàn nàn B★ ít điểm mua, thấy Finbox mạnh tín hiệu bắt đáy (Finbox không công bố cách tính). kafi-core nhánh `claude/happy-maxwell-sg52le`:
+`research/he-moi/GIA-THUYET-BAT-DAY.md`, `KET-QUA-BAT-DAY.md`, `dactrung3.py`. Chỉ dùng giai đoạn học 2014–2023, **chưa mở 2024–26** cho họ luật này.
+- Connors (trên MA200, RSI 2 phiên ≤ 10, bán khi > MA5 từ T+3): −0,65% / −0,82%/lệnh (2014–20 / 2021–23), mua bừa −0,41% / −0,66%. RSI14 ≤ 30: −1,0% / −1,4%.
+- Cổ phiếu giảm ≥ 10% trong 3 phiên hoặc đóng sàn: 20 phiên sau còn −3 đến −8% (gộp). Ở VN giảm mạnh thường giảm tiếp; T+2,5 không bán kịp nhịp hồi.
+- Thị trường bán tháo (mã trên MA20 < 10%): +4,8%/20 phiên ở 2014–20 nhưng +1,0% ở 2021–23 (2022) → không vững.
+- **B thường / B! đang ẩn: đừng hiện lại** — B thường 2024–26: 78 deal, −1,3%/deal, thắng 17%.
+- B★ 2021–11/2026: 25/71 tháng không deal (dài nhất 7 tháng, 2022); tháng không deal VNINDEX −0,3%/tháng, tháng ≥ 3 deal +4,2%/tháng.
+- Nguồn điểm mua khác đã kiểm định: mức cơ bản TÍCH CỰC (3–6 tháng). Muốn làm danh sách/tab riêng thì hỏi anh Khoa.
+
 ## Phân tích cơ bản chuyên sâu (15/10/2026)
 
 `phantich.js` (file riêng, `?v=`): khối dưới "Tài chính — 12 quý" ở tab Chi tiết mã (web + app). dashboard_app.js bọc trong IIFE nên
