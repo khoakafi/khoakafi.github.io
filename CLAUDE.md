@@ -505,6 +505,10 @@ cao 2 hàng, viền xanh; lưới 1 + 9 cột). `lbPhan` và 4 điểm khung tro
 + CTF KOS TAL KSF VTZ MZG HHP MST CDC VVS TDP NAF TIG VFS KLB HNG F88 — anh Khoa duyệt cả 22 mã 03/12: "loại ra thì chuẩn rồi"; BAF, SBT, GEE, HHS, NVB, VAB, BVB, DXS, TVN anh xác nhận KHÔNG phải bo cung, giữ) không bao giờ hiện, kể cả trong cột VN30 (SSB).
 **Bỏ luôn việc tự thêm mã lạ theo ICB** (`LB_ICB` đã xoá): mã bo cung vẫn có GTGD lớn, lọc bằng thanh khoản không ra; VN100/HNX30 cũng lọt KOS, VPI, VC3. Mã mới muốn vào bảng phải
 thêm tay vào `LB_GOC`; tự động chỉ còn ẩn/hiện theo ngưỡng thanh khoản. **Không thêm vào `BO_CUNG`** — tập đó còn loại deal khỏi sổ B★, đổi là đổi số hero. Còn 148 mã.
+**Chữ đè nhau trên Mac của anh Khoa (03/12 23h):** font Inter thật rộng hơn font dự phòng trên máy test → tên ngành đè lên điểm ở đầu cột. Nay đầu cột 2 dòng
+(`dau(ten, phu, so)`: tên một dòng có cắt "…", dòng dưới "TB 364 ▲55"). **Test bố cục phải thử thêm font rộng**: `W=1440 RONG=1 node lb.js` (ép DejaVu Sans).
+Hai dòng chip tiêu điểm (`#lbFocus`) bỏ → thành 2 ô cùng kiểu ở cột thứ hai: **BỨT LÊN** (hàng 1) và **TIỀN VÀO** (hàng 2), mỗi ô 6 mã (`.lbDb`); lưới 2 + 9 cột.
+Ba cột đặc biệt chỉ tính mã đang có trong bảng (trước đó chip lấy cả mã đã loại còn sót trong cache: KLB, CTF, NAF). Số "N mã" ở góc phải tính lại lúc vẽ.
 
 ## Tab Khối ngoại (12/11/2026, anh Khoa: "như FireAnt nhưng nhìn ra insight, đa chiều, sang")
 

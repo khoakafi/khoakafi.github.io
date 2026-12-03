@@ -649,23 +649,23 @@ try{var _el=document.getElementById('watchStrip');
     const st = document.createElement('style'); st.id = 'lbCss';
     st.textContent = '.wrap,.topbar-in{max-width:min(1920px,99vw)!important}'
       + '@media(min-width:1001px){#dFlex>div:first-child{margin-right:-14px}#dPanel{position:relative;z-index:2}}'
-      + '#lbGrid{display:grid;grid-template-columns:minmax(0,1.15fr) repeat(9,minmax(0,1fr));gap:8px 6px;align-items:start;padding:6px 0 8px}'
+      + '#lbGrid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1.12fr) repeat(9,minmax(0,1fr));gap:8px 6px;align-items:start;padding:8px 0 8px}'
       + '#lbGrid .lbCol{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:5px 4px;min-width:0}'
-      + '#lbGrid .lbHd{font-weight:700;font-size:10.5px;line-height:1.15;color:var(--text);padding-bottom:4px;margin-bottom:5px;border-bottom:2px solid var(--green);min-height:16px;display:flex;align-items:center}'
-      + '#lbGrid .lbR{display:flex;justify-content:space-between;gap:3px;padding:2px 6px;margin-bottom:1.5px;border-radius:3px;cursor:pointer;font-size:11.5px;line-height:1.45}'
-      + '#lbGrid .lbR b{font-weight:700}'
-      + '#lbGrid .lbTopC{grid-row:span 2;border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}#lbGrid .lbTopC .lbHd{color:var(--green-dark)}#lbGrid .lbTopC .lbR{padding-top:3px;padding-bottom:3px}'
+      + '#lbGrid .lbHd{display:flex;gap:5px;align-items:center;padding-bottom:4px;margin-bottom:5px;border-bottom:2px solid var(--green);color:var(--text)}'
+      + '#lbGrid .lbHd>u{flex:none;text-decoration:none;width:16px;height:16px;border-radius:50%;background:var(--green);color:#fff;font-size:9.5px;font-weight:700;display:grid;place-items:center}'
+      + '#lbGrid .lbHd>div{flex:1;min-width:0}#lbGrid .lbHd span{display:block;font-weight:700;font-size:10px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+      + '#lbGrid .lbHd small{display:block;font-size:9.5px;line-height:1.25;color:#6B7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}#lbGrid .lbHd small b{color:var(--text);font-size:10.5px}#lbGrid .lbHd small em{font-style:normal;font-weight:700}'
+      + '#lbGrid .lbR{display:flex;justify-content:space-between;align-items:baseline;gap:3px;padding:2px 6px;margin-bottom:1.5px;border-radius:3px;cursor:pointer;font-size:11.5px;line-height:1.45;white-space:nowrap;overflow:hidden}'
+      + '#lbGrid .lbR b{font-weight:700}#lbGrid .lbR span{font-variant-numeric:tabular-nums}'
       + '#lbGrid .lbR b u{display:inline-block;width:15px;text-decoration:none;font-size:9px;font-weight:600;opacity:.7}'
-      + '#lbGrid .lbHd{gap:5px;align-items:center}#lbGrid .lbHd span{flex:1;min-width:0}#lbGrid .lbHd u{flex:none;text-decoration:none;width:16px;height:16px;border-radius:50%;background:var(--green);color:#fff;font-size:9.5px;display:grid;place-items:center}'
-      + '#lbGrid .lbHd b{flex:none;font-size:11.5px;font-variant-numeric:tabular-nums}#lbGrid .lbHd em{flex:none;font-style:normal;font-size:9.5px;font-weight:700}'
-      + '.lbLen{color:#128A3E}.lbXuong{color:#D93D42}#lbGrid .lbR i{font-style:normal;font-size:8px;margin-left:auto;color:inherit;opacity:.85}#lbGrid .lbR i+span{margin-left:0}#lbGrid .lbR span{font-variant-numeric:tabular-nums}'
+      + '#lbGrid .lbR i{font-style:normal;font-size:8px;margin-left:auto;color:inherit;opacity:.85}#lbGrid .lbR i+span{margin-left:0}'
+      + '#lbGrid .lbR em{font-style:normal;font-size:10px;font-weight:700;margin-left:auto;font-variant-numeric:tabular-nums;opacity:.9}#lbGrid .lbR em+span{margin-left:0;min-width:24px;text-align:right}'
+      + '.lbLen{color:#128A3E}.lbXuong{color:#D93D42}'
       + '#lbGrid .lbThem{font-size:10px;color:var(--muted,#6B7280);text-align:center;padding:2px 0 0;cursor:pointer;user-select:none}#lbGrid .lbThem:hover{color:var(--green-dark)}'
-      + '#lbFocus{padding:8px 0 2px}.lbFx{display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px;margin-bottom:6px}'
-      + '.lbFxT{flex:none;width:210px;font-size:12px;font-weight:700;color:var(--text);line-height:1.2}.lbFxT small{display:block;font-size:10px;font-weight:500;color:#6B7280}'
-      + '.lbChip{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:6px;overflow:hidden;cursor:pointer;font-size:11.5px;background:#fff}'
-      + '.lbChip b{padding:2px 7px;font-weight:700;font-variant-numeric:tabular-nums}.lbChip i{font-style:normal;font-weight:700;padding:2px 7px;color:#128A3E;font-variant-numeric:tabular-nums}'
-      + '@media(max-width:700px){.lbFxT{width:100%}}'
-      + '@media(max-width:1150px){#lbGrid .lbTopC{grid-row:auto}#lbGrid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(118px,1fr);overflow-x:auto}#lbGrid .lbHd{font-size:9.5px;min-height:23px}#lbGrid .lbR{font-size:10.5px}}';
+      + '#lbGrid .lbTopC{grid-column:1;grid-row:1 / span 2;border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}#lbGrid .lbTopC .lbR{padding-top:3px;padding-bottom:3px}'
+      + '#lbGrid .lbDb{grid-column:2}#lbGrid .lbDb.h1{grid-row:1}#lbGrid .lbDb.h2{grid-row:2}#lbGrid .lbTopC .lbHd span,#lbGrid .lbDb .lbHd span{color:var(--green-dark)}#lbGrid .lbDb{background:#F6FBF8}'
+      + '#lbGrid .lbTrong{font-size:10.5px;color:#9CA3AF;padding:4px 4px}'
+      + '@media(max-width:1150px){#lbGrid .lbTopC,#lbGrid .lbDb{grid-column:auto;grid-row:auto}#lbGrid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(124px,1fr);overflow-x:auto}}';
     document.head.appendChild(st);
   }
   if (!document.getElementById('view-leader')) {
@@ -843,37 +843,32 @@ function lbRender(){
   const thu = g => g.name === 'VN30' ? 3 : g.name === 'KHÁC' ? 2 : g.xep ? 0 : 1;
   nhom.sort((a, b) => thu(a) - thu(b) || b.avg - a.avg);
   const mui = d => d == null || Math.abs(d) < 30 ? '' : `<i class="${d > 0 ? 'lbLen' : 'lbXuong'}" title="${d > 0 ? '+' : ''}${d} điểm trong 5 phiên">${d > 0 ? '▲' : '▼'}</i>`;
-  // cot dau: 15 ma diem cao nhat toan bang (anh Khoa 03/12: "them 1 cot Top co phieu manh nhat ben canh nhom nganh")
-  const top = [...new Set(Object.values(NH).flat())].filter(t => lbScores[t] != null).map(t => ({ t, sm: lbScores[t], d5: (lbX[t] || [])[0] })).sort((a, b) => b.sm - a.sm).slice(0, 15);
-  const cotTop = `<div class="lbCol lbTopC"><div class="lbHd"><span>TOP MẠNH NHẤT</span></div>` + top.map((r, i) => { const b = lbBand(r.sm), brd = b.bg === '#FFFFFF' ? ';box-shadow:inset 0 0 0 1px var(--border)' : '';
-    return `<div class="lbR" onclick="openDetail('${r.t}')" style="background:${b.bg};color:${b.fg}${brd}"><b><u>${i + 1}</u>${r.t}</b>${mui(r.d5)}<span>${r.sm}</span></div>`; }).join('') + `</div>`;
+  /* Ba cot dac biet ben trai, cung kieu o mau voi cot nganh (anh Khoa 03/12: "them cot Top"; roi "2 dong tieu diem nhin ki" -> dua thanh cot):
+     TOP MANH NHAT (15 ma, cao 2 hang) | BUT LEN (hang 1) / TIEN VAO (hang 2). Chi tinh ma dang co trong bang (khong lay ma da loai con sot trong cache). */
+  const o = r => { const b = lbBand(r.sm); return `background:${b.bg};color:${b.fg}${b.bg === '#FFFFFF' ? ';box-shadow:inset 0 0 0 1px var(--border)' : ''}`; };
+  const tat = [...new Set(Object.values(NH).flat())].filter(t => lbScores[t] != null).map(t => { const x = lbX[t] || []; return { t, sm: lbScores[t], d5: x[0], kl: x[1], r5: x[2] }; });
+  const top = tat.slice().sort((a, b) => b.sm - a.sm).slice(0, 15);
+  const len = tat.filter(r => r.d5 != null && r.d5 >= 30 && r.sm >= 400).sort((a, b) => b.d5 - a.d5).slice(0, LB_TOP);
+  const tien = tat.filter(r => r.kl != null && r.kl >= 1.3 && r.r5 != null && r.r5 > 0).sort((a, b) => b.kl - a.kl).slice(0, LB_TOP);
+  const dau = (ten, phu, so) => `<div class="lbHd">${so ? `<u>${so}</u>` : ''}<div><span>${ten}</span><small>${phu}</small></div></div>`;
+  const trong = '<div class="lbTrong">Chưa có mã nào đạt.</div>';
+  const cotTop = `<div class="lbCol lbTopC">${dau('TOP MẠNH NHẤT', '15 mã điểm cao nhất')}` + top.map((r, i) =>
+    `<div class="lbR" onclick="openDetail('${r.t}')" style="${o(r)}"><b><u>${i + 1}</u>${r.t}</b>${mui(r.d5)}<span>${r.sm}</span></div>`).join('') + `</div>`;
+  const cotLen = `<div class="lbCol lbDb h1" title="Điểm tăng nhiều nhất trong 5 phiên; chỉ lấy mã đang từ 400 điểm, tăng từ 30 điểm">${dau('BỨT LÊN', 'điểm tăng 5 phiên')}` + (len.map(r =>
+    `<div class="lbR" onclick="openDetail('${r.t}')" style="${o(r)}"><b>${r.t}</b><em>+${r.d5}</em><span>${r.sm}</span></div>`).join('') || trong) + `</div>`;
+  const cotTien = `<div class="lbCol lbDb h2" title="Khối lượng bình quân 5 phiên gần nhất so với 20 phiên trước đó; chỉ lấy mã từ 1,3 lần và giá 5 phiên tăng">${dau('TIỀN VÀO', 'KL 5 phiên / 20 phiên')}` + (tien.map(r =>
+    `<div class="lbR" onclick="openDetail('${r.t}')" style="${o(r)}"><b>${r.t}</b><em>×${r.kl.toFixed(1).replace('.', ',')}</em><span>${r.sm}</span></div>`).join('') || trong) + `</div>`;
   let rk = 0;
-  grid.innerHTML = cotTop + nhom.map(g => {
+  grid.innerHTML = cotTop + cotLen + cotTien + nhom.map(g => {
     const mo = !!lbMo[g.name], hien = mo ? g.rows : g.rows.slice(0, LB_TOP), con = g.rows.length - LB_TOP;
-    const body = hien.map(r => {
-      const b = lbBand(r.sm);
-      const brd = b.bg === '#FFFFFF' ? ';box-shadow:inset 0 0 0 1px var(--border)' : '';
-      return `<div class="lbR" onclick="openDetail('${r.t}')" style="background:${b.bg};color:${b.fg}${brd}"><b>${r.t}</b>${mui(r.d5)}<span>${r.sm}</span></div>`;
-    }).join('');
-    const dl = g.d5 == null || Math.abs(g.d5) < 5 ? '' : `<em class="${g.d5 > 0 ? 'lbLen' : 'lbXuong'}">${g.d5 > 0 ? '▲' : '▼'}${Math.abs(Math.round(g.d5))}</em>`;
-    return `<div class="lbCol"><div class="lbHd">${g.xep ? `<u>${++rk}</u>` : ''}<span>${g.name}</span><b>${Math.round(g.avg)}</b>${dl}</div>${body}`
+    const body = hien.map(r => `<div class="lbR" onclick="openDetail('${r.t}')" style="${o(r)}"><b>${r.t}</b>${mui(r.d5)}<span>${r.sm}</span></div>`).join('');
+    const dl = g.d5 == null || Math.abs(g.d5) < 5 ? '' : ` <em class="${g.d5 > 0 ? 'lbLen' : 'lbXuong'}">${g.d5 > 0 ? '▲' : '▼'}${Math.abs(Math.round(g.d5))}</em>`;
+    return `<div class="lbCol">${dau(g.name, `TB <b>${Math.round(g.avg)}</b>${dl}`, g.xep ? ++rk : 0)}${body}`
       + (con > 0 ? `<div class="lbThem" data-n="${g.name}">${mo ? 'Thu gọn' : '+' + con + ' mã'}</div>` : '') + `</div>`;
   }).join('');
   grid.querySelectorAll('.lbThem').forEach(e => { e.onclick = () => { lbMo[e.dataset.n] = !lbMo[e.dataset.n]; lbRender(); }; });
-  // Tieu diem: ma dang cai thien suc manh / tien vao tang
-  const fx = document.getElementById('lbFocus');
-  if (fx) {
-    const tat = Object.keys(lbScores).map(t => ({ t, sm: lbScores[t], d5: (lbX[t] || [])[0], kl: (lbX[t] || [])[1], r5: (lbX[t] || [])[2] }));
-    const chip = (r, phu) => { const b = lbBand(r.sm), brd = b.bg === '#FFFFFF' ? ';box-shadow:inset 0 0 0 1px var(--border)' : '';
-      return `<span class="lbChip" onclick="openDetail('${r.t}')"><b style="background:${b.bg};color:${b.fg}${brd}">${r.t} ${r.sm}</b><i>${phu}</i></span>`; };
-    const len = tat.filter(r => r.d5 != null && r.d5 >= 30 && r.sm >= 400).sort((a, b) => b.d5 - a.d5).slice(0, 8);
-    const tien = tat.filter(r => r.kl != null && r.kl >= 1.3 && r.r5 != null && r.r5 > 0).sort((a, b) => b.kl - a.kl).slice(0, 8);
-    const trong = '<span class="mini">Chưa có mã nào đạt.</span>';
-    fx.innerHTML = Object.keys(lbX).length ? `<div class="lbFx"><span class="lbFxT" title="Điểm sức mạnh tăng ≥ 30 trong 5 phiên, hiện từ 400 điểm trở lên">Sức mạnh cải thiện nhanh nhất<small>điểm tăng trong 5 phiên</small></span>${len.map(r => chip(r, '+' + r.d5)).join('') || trong}</div>
-      <div class="lbFx"><span class="lbFxT" title="Khối lượng bình quân 5 phiên gần nhất so với 20 phiên trước đó, giá 5 phiên tăng">Tiền vào tăng mạnh nhất<small>khối lượng 5 phiên / 20 phiên trước</small></span>${tien.map(r => chip(r, '×' + String(r.kl.toFixed(1)).replace('.', ','))).join('') || trong}</div>` : '';
-  }
   const st = document.getElementById('lbStatus');
-  if (st) st.textContent = lbStamp;
+  if (st) st.textContent = lbStamp.replace(/\d+ mã$/, tat.length + ' mã');
 }
 
 async function lbLoad(){
@@ -925,9 +920,8 @@ inits.leader = function(){
           const brd = b.bg==='#FFFFFF' ? ';box-shadow:inset 0 0 0 1px var(--border)' : '';
           return `<span style="border-radius:4px;padding:2px 8px;font-size:10.5px;font-weight:700;background:${b.bg};color:${b.fg}${brd}">${b.rng} ${b.label}</span>`;
         }).join('')}
-        <span class="mini" style="margin-left:auto;font-style:italic">Ngành mạnh nhất xếp trước · mỗi ngành ${LB_TOP} mã mạnh nhất · ▲▼ điểm đổi từ 30 trong 5 phiên · bấm mã để xem chi tiết</span>
+        <span class="mini" style="margin-left:auto;font-style:italic">Ngành mạnh nhất xếp trước · ▲▼ điểm đổi từ 30 trong 5 phiên · bấm mã để xem chi tiết</span>
       </div>
-      <div id="lbFocus"></div>
       <div id="lbGrid"></div>
     </div>`;
   }
