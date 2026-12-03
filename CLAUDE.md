@@ -510,6 +510,10 @@ thêm tay vào `LB_GOC`; tự động chỉ còn ẩn/hiện theo ngưỡng than
 Hai dòng chip tiêu điểm (`#lbFocus`) bỏ → thành 2 ô cùng kiểu ở cột thứ hai: **BỨT LÊN** (hàng 1) và **TIỀN VÀO** (hàng 2), mỗi ô 6 mã (`.lbDb`); lưới 2 + 9 cột.
 Ba cột đặc biệt chỉ tính mã đang có trong bảng (trước đó chip lấy cả mã đã loại còn sót trong cache: KLB, CTF, NAF). Số "N mã" ở góc phải tính lại lúc vẽ.
 
+**Hai cột "Bứt lên" / "Tiền vào" KHÔNG phải tín hiệu mua T+ (03/12/2026, kafi-core `research/tplus-lb/KET-QUA.md`):** mua mở cửa phiên sau, bán T+2: Bứt lên −0,18% so với
+mặt bằng (t −3,5, âm cả 2018–21 lẫn 2022–), Tiền vào ≈ 0, Top ≥ 550 ≈ 0, chưa trừ phí. Trạng thái Toàn cảnh quan trọng hơn chọn mã: mọi mã T+5 +0,91% khi Tích cực, −0,07% khi không.
+Đừng ghi hai cột này là "điểm mua"; chỉ là danh sách theo dõi.
+
 ## Tab Khối ngoại (12/11/2026, anh Khoa: "như FireAnt nhưng nhìn ra insight, đa chiều, sang")
 
 `khoingoai.js` (`?v=`, tab cạnh Toàn cảnh, link `#khoi-ngoai`) + `khoingoai_data.js` (`window.KNG`, nạp lười khi mở tab, sw.js nhóm dữ liệu).
