@@ -499,6 +499,8 @@ Cột xếp theo điểm TB ngành giảm dần, có số thứ hạng (nhóm < 
 (10 mã điểm cao nhất), **Đang bứt lên** (điểm ≥ 400, tăng ≥ 30 trong 5 phiên, top 10), **Ngành xếp theo sức mạnh** (mỗi ngành một dòng: hạng, điểm TB, đổi 5 phiên,
 số mã ≥ 500 / tổng, 4 mã mạnh nhất; bấm dòng mở cả ngành). Mỗi mã có 4 ô màu = điểm từng khung 20/50/100/200 phiên (`lbPhan`, ×4 rồi tô theo `LB_BANDS`): trái xanh phải nhạt
 = mới bứt lên. Dòng `#lbFocus`: số mã ≥ 500 và điểm TB so với 5 phiên trước. `x[mã]` thêm 4 điểm khung; cache `kn_lb4`. Điểm = Σ 4 khung (vị trí giá trong vùng cao–thấp 0–100 + MFI 0–100), tối đa 800.
+**Bản 3 bị anh Khoa bác ("nhìn sao sao, không đẹp bằng cái cũ") → quay về lưới cột của bản 2** và thêm cột đầu **TOP MẠNH NHẤT** (`.lbTopC`, 15 mã điểm cao nhất,
+cao 2 hàng, viền xanh; lưới 1 + 9 cột). `lbPhan` và 4 điểm khung trong `x` vẫn tính nhưng chưa hiển thị. Đừng đổi sang kiểu bảng danh sách nữa — anh thích ô màu theo cột ngành.
 
 ## Tab Khối ngoại (12/11/2026, anh Khoa: "như FireAnt nhưng nhìn ra insight, đa chiều, sang")
 

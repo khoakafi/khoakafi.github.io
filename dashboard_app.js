@@ -649,23 +649,23 @@ try{var _el=document.getElementById('watchStrip');
     const st = document.createElement('style'); st.id = 'lbCss';
     st.textContent = '.wrap,.topbar-in{max-width:min(1920px,99vw)!important}'
       + '@media(min-width:1001px){#dFlex>div:first-child{margin-right:-14px}#dPanel{position:relative;z-index:2}}'
-      + '#lbGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.12fr);gap:12px;align-items:start;padding:10px 0 4px}'
-      + '.lbP{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:10px 10px 8px;min-width:0}'
-      + '.lbPT{font-size:14px;font-weight:800;color:var(--text)}.lbPS{font-size:11px;color:#6B7280;margin:1px 0 7px;line-height:1.35}'
-      + '.lbT{display:grid;grid-template-columns:16px 40px minmax(0,1fr) 40px 46px 66px 34px;gap:6px;align-items:center;padding:3px 4px;border-radius:5px;font-size:12px;cursor:pointer;font-variant-numeric:tabular-nums}'
-      + '.lbT:hover{background:#F3F4F6}.lbT.hd{cursor:default;font-size:9.5px;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:.3px;padding-bottom:2px}.lbT.hd:hover{background:none}.lbT.hd span{white-space:nowrap}'
-      + '.lbT>u{text-decoration:none;color:#9CA3AF;font-size:10.5px;text-align:right}.lbT>b{font-weight:800;color:var(--text)}.lbT>s{text-decoration:none;color:#6B7280;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
-      + '.lbT>em{font-style:normal;font-weight:800;text-align:center;border-radius:4px;padding:1px 0}.lbT>i{font-style:normal;font-weight:700;text-align:right}.lbT>q{quotes:none;text-align:right;color:#9CA3AF;font-size:11px}.lbT>q.co{color:var(--text);font-weight:700}'
-      + '.lbT .lbK{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}.lbT .lbK i{display:block;height:13px;border-radius:2px}'
-      + '.lbLen{color:#128A3E}.lbXuong{color:#D93D42}'
-      + '.lbN{display:grid;grid-template-columns:18px 84px 34px 34px 40px minmax(0,1fr) 12px;gap:6px;align-items:center;padding:3px 4px;border-radius:5px;font-size:12px;cursor:pointer;font-variant-numeric:tabular-nums}'
-      + '.lbN:hover{background:#F3F4F6}.lbN>u{text-decoration:none;width:17px;height:17px;border-radius:50%;background:var(--green);color:#fff;font-size:9.5px;font-weight:700;display:grid;place-items:center}.lbN>u.k{background:none}'
-      + '.lbN>b{font-weight:700;font-size:11.5px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lbN>em{font-style:normal;font-weight:800;text-align:right}.lbN>i{font-style:normal;font-weight:700;font-size:10.5px}.lbN>s{text-decoration:none;color:#6B7280;font-size:10.5px;white-space:nowrap}'
-      + '.lbN>span{display:flex;flex-wrap:wrap;gap:3px;height:17px;overflow:hidden}.lbN>q{quotes:none;color:#9CA3AF;font-size:9px}.lbM{flex:none;border-radius:3px;padding:1px 5px;font-size:10.5px;font-weight:700;white-space:nowrap;cursor:pointer}'
-      + '.lbMo{display:flex;flex-wrap:wrap;gap:3px;padding:3px 4px 7px 28px}'
-      + '.lbTT{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;font-size:12.5px;color:#374151;padding-top:8px}.lbTT b{color:var(--text)}'
-      + '.lbCT{font-size:11px;color:#9CA3AF;line-height:1.5;padding-top:6px}'
-      + '@media(max-width:1150px){#lbGrid{grid-template-columns:1fr}}@media(max-width:480px){.lbT{grid-template-columns:14px 38px minmax(0,1fr) 38px 44px 58px}.lbT>q,.lbT.hd span:last-child{display:none}.lbN{grid-template-columns:18px 78px 32px 32px minmax(0,1fr) 12px}.lbN>s{display:none}}';
+      + '#lbGrid{display:grid;grid-template-columns:minmax(0,1.15fr) repeat(9,minmax(0,1fr));gap:8px 6px;align-items:start;padding:6px 0 8px}'
+      + '#lbGrid .lbCol{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:5px 4px;min-width:0}'
+      + '#lbGrid .lbHd{font-weight:700;font-size:10.5px;line-height:1.15;color:var(--text);padding-bottom:4px;margin-bottom:5px;border-bottom:2px solid var(--green);min-height:16px;display:flex;align-items:center}'
+      + '#lbGrid .lbR{display:flex;justify-content:space-between;gap:3px;padding:2px 6px;margin-bottom:1.5px;border-radius:3px;cursor:pointer;font-size:11.5px;line-height:1.45}'
+      + '#lbGrid .lbR b{font-weight:700}'
+      + '#lbGrid .lbTopC{grid-row:span 2;border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}#lbGrid .lbTopC .lbHd{color:var(--green-dark)}#lbGrid .lbTopC .lbR{padding-top:3px;padding-bottom:3px}'
+      + '#lbGrid .lbR b u{display:inline-block;width:15px;text-decoration:none;font-size:9px;font-weight:600;opacity:.7}'
+      + '#lbGrid .lbHd{gap:5px;align-items:center}#lbGrid .lbHd span{flex:1;min-width:0}#lbGrid .lbHd u{flex:none;text-decoration:none;width:16px;height:16px;border-radius:50%;background:var(--green);color:#fff;font-size:9.5px;display:grid;place-items:center}'
+      + '#lbGrid .lbHd b{flex:none;font-size:11.5px;font-variant-numeric:tabular-nums}#lbGrid .lbHd em{flex:none;font-style:normal;font-size:9.5px;font-weight:700}'
+      + '.lbLen{color:#128A3E}.lbXuong{color:#D93D42}#lbGrid .lbR i{font-style:normal;font-size:8px;margin-left:auto;color:inherit;opacity:.85}#lbGrid .lbR i+span{margin-left:0}#lbGrid .lbR span{font-variant-numeric:tabular-nums}'
+      + '#lbGrid .lbThem{font-size:10px;color:var(--muted,#6B7280);text-align:center;padding:2px 0 0;cursor:pointer;user-select:none}#lbGrid .lbThem:hover{color:var(--green-dark)}'
+      + '#lbFocus{padding:8px 0 2px}.lbFx{display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px;margin-bottom:6px}'
+      + '.lbFxT{flex:none;width:210px;font-size:12px;font-weight:700;color:var(--text);line-height:1.2}.lbFxT small{display:block;font-size:10px;font-weight:500;color:#6B7280}'
+      + '.lbChip{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:6px;overflow:hidden;cursor:pointer;font-size:11.5px;background:#fff}'
+      + '.lbChip b{padding:2px 7px;font-weight:700;font-variant-numeric:tabular-nums}.lbChip i{font-style:normal;font-weight:700;padding:2px 7px;color:#128A3E;font-variant-numeric:tabular-nums}'
+      + '@media(max-width:700px){.lbFxT{width:100%}}'
+      + '@media(max-width:1150px){#lbGrid .lbTopC{grid-row:auto}#lbGrid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(118px,1fr);overflow-x:auto}#lbGrid .lbHd{font-size:9.5px;min-height:23px}#lbGrid .lbR{font-size:10.5px}}';
     document.head.appendChild(st);
   }
   if (!document.getElementById('view-leader')) {
@@ -741,6 +741,7 @@ const LB_ICB = { 'Ngân hàng':'NGÂN HÀNG', 'Dịch vụ tài chính':'CHỨNG
   'Sản xuất thực phẩm':'THỰC PHẨM', 'Đồ uống':'THỰC PHẨM', 'Giao thông công nghiệp':'VẬN TẢI', 'Du lịch & Giải trí':'HÀNG KHÔNG',
   'Phần mềm & Dịch vụ máy tính':'CÔNG NGHỆ', 'Viễn thông cố định':'CÔNG NGHỆ', 'Viễn thông di động':'CÔNG NGHỆ',
   'Bảo hiểm phi nhân thọ':'BẢO HIỂM', 'Bảo hiểm nhân thọ':'BẢO HIỂM' };
+const LB_TOP = 6;            // moi nganh hien 6 ma manh nhat, con lai bam "+n ma"
 const LB_SECTORS = {};       // nhom dang dung (app-shell.js doc cung doi tuong nay)
 function lbNhom(){
   const up = new Set(LB_UPCOM), da = new Set(), o = {};
@@ -832,48 +833,49 @@ function lbTinhDiem(sang){
   });
   return { d, x };
 }
-/* 03/12/2026 (3) anh Khoa: "tap trung tim ra cac ma an tuong nhat — gon, dung insight". Ba khung tren mot man hinh:
-   (1) Manh nhat thi truong = diem cao nhat; (2) Dang but len = diem tang nhieu nhat 5 phien; (3) Nganh xep hang, bam de mo ca nganh.
-   4 o mau cua moi ma = diem tung khung 20/50/100/200 phien (cung thang mau voi tong diem): ngan han xanh ma dai han nhat = moi but len. */
 function lbRender(){
-  const box = document.getElementById('lbGrid');
-  if (!box || !lbScores) return;
-  const NH = lbNhom(), secOf = {};
-  Object.entries(NH).forEach(([n, l]) => { if (n !== 'VN30') l.forEach(t => { if (!secOf[t]) secOf[t] = n; }); });
-  const ten = n => n === 'BĐS' || n === 'BĐS KCN' || n === 'VN30' ? n : n[0] + n.slice(1).toLowerCase();
-  const tat = Object.keys(lbScores).filter(t => secOf[t]).map(t => { const x = lbX[t] || []; return { t, sm: lbScores[t], d5: x[0], kl: x[1], r5: x[2], p: x.slice(3, 7), ng: secOf[t] }; });
-  const nen = v => { const b = lbBand(v); return `background:${b.bg};color:${b.fg}${b.bg === '#FFFFFF' ? ';box-shadow:inset 0 0 0 1px var(--border)' : ''}`; };
-  const doi = d => d == null ? '' : `<i class="${d > 0 ? 'lbLen' : d < 0 ? 'lbXuong' : ''}">${d > 0 ? '+' : d < 0 ? '−' : ''}${Math.abs(d)}</i>`;
-  const khung = p => p && p.length === 4 ? `<span class="lbK" title="Điểm từng khung 20 · 50 · 100 · 200 phiên: ${p.join(' · ')} (mỗi khung tối đa 200)">${p.map(v => `<i style="${nen(v * 4)}"></i>`).join('')}</span>` : '<span></span>';
-  const hang = (r, i) => `<div class="lbT" onclick="openDetail('${r.t}')"><u>${i + 1}</u><b>${r.t}</b><s>${ten(r.ng)}</s><em style="${nen(r.sm)}">${r.sm}</em>${doi(r.d5) || '<i></i>'}${khung(r.p)}`
-    + `<q class="${r.kl >= 1.3 && r.r5 > 0 ? 'co' : ''}">${r.kl != null ? '×' + r.kl.toFixed(1).replace('.', ',') : ''}</q></div>`;
-  const dau = '<div class="lbT hd"><u></u><span>Mã</span><span>Ngành</span><span style="text-align:center">Điểm</span><span style="text-align:right">5 phiên</span><span title="Điểm từng khung thời gian, từ ngắn (trái) đến dài (phải)">20·50·100·200</span><span style="text-align:right" title="Khối lượng bình quân 5 phiên so với 20 phiên trước đó">KL</span></div>';
-  const manh = tat.slice().sort((a, b) => b.sm - a.sm).slice(0, 10);
-  const len = tat.filter(r => r.d5 != null && r.d5 >= 30 && r.sm >= 400).sort((a, b) => b.d5 - a.d5).slice(0, 10);
-  // nganh
+  const grid = document.getElementById('lbGrid');
+  if (!grid || !lbScores) return;
+  const NH = lbNhom();
   const nhom = Object.entries(NH).map(([name, syms]) => {
     const rows = syms.map(sy => lbScores[sy] == null ? null : { t: sy, sm: lbScores[sy], d5: (lbX[sy] || [])[0] }).filter(Boolean).sort((a, b) => b.sm - a.sm);
     const co = rows.filter(r => r.d5 != null);
     return { name, rows, avg: rows.length ? rows.reduce((s, r) => s + r.sm, 0) / rows.length : 0, d5: co.length ? co.reduce((s, r) => s + r.d5, 0) / co.length : null,
-             kha: rows.filter(r => r.sm >= 500).length, xep: !/^(KHÁC|VN30)$/.test(name) && rows.length >= 4 };
+             xep: !/^(KHÁC|VN30)$/.test(name) && rows.length >= 4 };
   }).filter(g => g.rows.length);
+  // nganh manh nhat len truoc; nhom qua it ma, "KHAC" va VN30 xep cuoi, khong danh so
   const thu = g => g.name === 'VN30' ? 3 : g.name === 'KHÁC' ? 2 : g.xep ? 0 : 1;
   nhom.sort((a, b) => thu(a) - thu(b) || b.avg - a.avg);
+  const mui = d => d == null || Math.abs(d) < 30 ? '' : `<i class="${d > 0 ? 'lbLen' : 'lbXuong'}" title="${d > 0 ? '+' : ''}${d} điểm trong 5 phiên">${d > 0 ? '▲' : '▼'}</i>`;
+  // cot dau: 15 ma diem cao nhat toan bang (anh Khoa 03/12: "them 1 cot Top co phieu manh nhat ben canh nhom nganh")
+  const top = [...new Set(Object.values(NH).flat())].filter(t => lbScores[t] != null).map(t => ({ t, sm: lbScores[t], d5: (lbX[t] || [])[0] })).sort((a, b) => b.sm - a.sm).slice(0, 15);
+  const cotTop = `<div class="lbCol lbTopC"><div class="lbHd"><span>TOP MẠNH NHẤT</span></div>` + top.map((r, i) => { const b = lbBand(r.sm), brd = b.bg === '#FFFFFF' ? ';box-shadow:inset 0 0 0 1px var(--border)' : '';
+    return `<div class="lbR" onclick="openDetail('${r.t}')" style="background:${b.bg};color:${b.fg}${brd}"><b><u>${i + 1}</u>${r.t}</b>${mui(r.d5)}<span>${r.sm}</span></div>`; }).join('') + `</div>`;
   let rk = 0;
-  const mini = r => `<span class="lbM" style="${nen(r.sm)}" onclick="event.stopPropagation();openDetail('${r.t}')">${r.t} ${r.sm}</span>`;
-  const nganh = nhom.map(g => { const mo = !!lbMo[g.name], d = g.d5 == null ? null : Math.round(g.d5);
-    return `<div class="lbN" data-n="${g.name}">${g.xep ? `<u>${++rk}</u>` : '<u class="k"></u>'}<b>${ten(g.name)}</b><em>${Math.round(g.avg)}</em>${d == null || Math.abs(d) < 5 ? '<i></i>' : doi(d)}`
-      + `<s title="Số mã từ 500 điểm (Khá) trở lên / số mã của ngành">${g.kha}/${g.rows.length}</s><span>${mo ? '' : g.rows.slice(0, 4).map(mini).join('')}</span><q>${mo ? '▲' : '▼'}</q></div>`
-      + (mo ? `<div class="lbMo">${g.rows.map(mini).join('')}</div>` : ''); }).join('');
-  box.innerHTML = `<div class="lbP"><div class="lbPT">Mạnh nhất thị trường</div><div class="lbPS">10 mã điểm cao nhất: giá sát đỉnh và tiền vào đều ở cả 4 khung thời gian.</div>${dau}${manh.map(hang).join('')}</div>
-    <div class="lbP"><div class="lbPT">Đang bứt lên</div><div class="lbPS">Điểm tăng nhiều nhất trong 5 phiên (đang từ 400 điểm, tăng từ 30 điểm).</div>${dau}${len.map(hang).join('') || '<div class="mini" style="padding:8px 4px">Chưa có mã nào đạt.</div>'}</div>
-    <div class="lbP"><div class="lbPT">Ngành xếp theo sức mạnh</div><div class="lbPS">Điểm trung bình ngành · thay đổi 5 phiên · số mã từ Khá trở lên · 4 mã mạnh nhất. Bấm để mở cả ngành.</div>${nganh}</div>`;
-  box.querySelectorAll('.lbN').forEach(e => { e.onclick = () => { lbMo[e.dataset.n] = !lbMo[e.dataset.n]; lbRender(); }; });
-  // dong tong ket thi truong
+  grid.innerHTML = cotTop + nhom.map(g => {
+    const mo = !!lbMo[g.name], hien = mo ? g.rows : g.rows.slice(0, LB_TOP), con = g.rows.length - LB_TOP;
+    const body = hien.map(r => {
+      const b = lbBand(r.sm);
+      const brd = b.bg === '#FFFFFF' ? ';box-shadow:inset 0 0 0 1px var(--border)' : '';
+      return `<div class="lbR" onclick="openDetail('${r.t}')" style="background:${b.bg};color:${b.fg}${brd}"><b>${r.t}</b>${mui(r.d5)}<span>${r.sm}</span></div>`;
+    }).join('');
+    const dl = g.d5 == null || Math.abs(g.d5) < 5 ? '' : `<em class="${g.d5 > 0 ? 'lbLen' : 'lbXuong'}">${g.d5 > 0 ? '▲' : '▼'}${Math.abs(Math.round(g.d5))}</em>`;
+    return `<div class="lbCol"><div class="lbHd">${g.xep ? `<u>${++rk}</u>` : ''}<span>${g.name}</span><b>${Math.round(g.avg)}</b>${dl}</div>${body}`
+      + (con > 0 ? `<div class="lbThem" data-n="${g.name}">${mo ? 'Thu gọn' : '+' + con + ' mã'}</div>` : '') + `</div>`;
+  }).join('');
+  grid.querySelectorAll('.lbThem').forEach(e => { e.onclick = () => { lbMo[e.dataset.n] = !lbMo[e.dataset.n]; lbRender(); }; });
+  // Tieu diem: ma dang cai thien suc manh / tien vao tang
   const fx = document.getElementById('lbFocus');
-  if (fx) { const n = tat.length, kha = tat.filter(r => r.sm >= 500).length, co5 = tat.filter(r => r.d5 != null), kha5 = co5.filter(r => r.sm - r.d5 >= 500).length;
-    const tb = n ? Math.round(tat.reduce((s, r) => s + r.sm, 0) / n) : 0, tb5 = co5.length ? Math.round(co5.reduce((s, r) => s + r.sm - r.d5, 0) / co5.length) : null;
-    fx.innerHTML = `<div class="lbTT"><span><b>${kha}/${n}</b> mã từ Khá trở lên (≥ 500 điểm)${co5.length ? ` — 5 phiên trước: <b>${kha5}</b>` : ''}</span><span>Điểm trung bình <b>${tb}</b>${tb5 != null ? ` — 5 phiên trước: <b>${tb5}</b>` : ''}</span></div>`; }
+  if (fx) {
+    const tat = Object.keys(lbScores).map(t => ({ t, sm: lbScores[t], d5: (lbX[t] || [])[0], kl: (lbX[t] || [])[1], r5: (lbX[t] || [])[2] }));
+    const chip = (r, phu) => { const b = lbBand(r.sm), brd = b.bg === '#FFFFFF' ? ';box-shadow:inset 0 0 0 1px var(--border)' : '';
+      return `<span class="lbChip" onclick="openDetail('${r.t}')"><b style="background:${b.bg};color:${b.fg}${brd}">${r.t} ${r.sm}</b><i>${phu}</i></span>`; };
+    const len = tat.filter(r => r.d5 != null && r.d5 >= 30 && r.sm >= 400).sort((a, b) => b.d5 - a.d5).slice(0, 8);
+    const tien = tat.filter(r => r.kl != null && r.kl >= 1.3 && r.r5 != null && r.r5 > 0).sort((a, b) => b.kl - a.kl).slice(0, 8);
+    const trong = '<span class="mini">Chưa có mã nào đạt.</span>';
+    fx.innerHTML = Object.keys(lbX).length ? `<div class="lbFx"><span class="lbFxT" title="Điểm sức mạnh tăng ≥ 30 trong 5 phiên, hiện từ 400 điểm trở lên">Sức mạnh cải thiện nhanh nhất<small>điểm tăng trong 5 phiên</small></span>${len.map(r => chip(r, '+' + r.d5)).join('') || trong}</div>
+      <div class="lbFx"><span class="lbFxT" title="Khối lượng bình quân 5 phiên gần nhất so với 20 phiên trước đó, giá 5 phiên tăng">Tiền vào tăng mạnh nhất<small>khối lượng 5 phiên / 20 phiên trước</small></span>${tien.map(r => chip(r, '×' + String(r.kl.toFixed(1)).replace('.', ','))).join('') || trong}</div>` : '';
+  }
   const st = document.getElementById('lbStatus');
   if (st) st.textContent = lbStamp;
 }
@@ -927,11 +929,10 @@ inits.leader = function(){
           const brd = b.bg==='#FFFFFF' ? ';box-shadow:inset 0 0 0 1px var(--border)' : '';
           return `<span style="border-radius:4px;padding:2px 8px;font-size:10.5px;font-weight:700;background:${b.bg};color:${b.fg}${brd}">${b.rng} ${b.label}</span>`;
         }).join('')}
-        <span class="mini" style="margin-left:auto;font-style:italic">Bấm vào mã để xem chi tiết</span>
+        <span class="mini" style="margin-left:auto;font-style:italic">Ngành mạnh nhất xếp trước · mỗi ngành ${LB_TOP} mã mạnh nhất · ▲▼ điểm đổi từ 30 trong 5 phiên · bấm mã để xem chi tiết</span>
       </div>
       <div id="lbFocus"></div>
       <div id="lbGrid"></div>
-      <div class="lbCT">Điểm (tối đa 800) = tổng 4 khung 20 · 50 · 100 · 200 phiên; mỗi khung = vị trí giá trong vùng cao–thấp của khung đó (0–100) + tỷ lệ tiền vào so với tiền ra (0–100). 4 ô màu = điểm từng khung, ngắn hạn bên trái: bên trái xanh, bên phải còn nhạt là mã mới bứt lên; cả 4 ô đậm là mã mạnh bền. KL = khối lượng 5 phiên so với 20 phiên trước đó (đậm khi ≥ 1,3 lần và giá tăng).</div>
     </div>`;
   }
   /* Diem so chi doi theo PHIEN (11h35 het phien sang va 15h05 sau phien, gio VN), T7/CN khong doi.
