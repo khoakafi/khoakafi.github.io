@@ -502,7 +502,7 @@ số mã ≥ 500 / tổng, 4 mã mạnh nhất; bấm dòng mở cả ngành). M
 **Bản 3 bị anh Khoa bác ("nhìn sao sao, không đẹp bằng cái cũ") → quay về lưới cột của bản 2** và thêm cột đầu **TOP MẠNH NHẤT** (`.lbTopC`, 15 mã điểm cao nhất,
 cao 2 hàng, viền xanh; lưới 1 + 9 cột). `lbPhan` và 4 điểm khung trong `x` vẫn tính nhưng chưa hiển thị. Đừng đổi sang kiểu bảng danh sách nữa — anh thích ô màu theo cột ngành.
 **Bỏ mã bo cung (03/12 tối, anh Khoa: "VC3, CTF… bản chất là mã bo cung — chỉ tập trung mã thị trường đánh cho an toàn"):** `LB_LOAI` (22 mã: 5 mã `BO_CUNG` của B★
-+ CTF KOS TAL KSF VTZ MZG HHP MST CDC VVS TDP NAF TIG VFS KLB HNG F88 — phần sau là em xếp theo nhận định, anh Khoa chưa duyệt từng mã) không bao giờ hiện, kể cả trong cột VN30 (SSB).
++ CTF KOS TAL KSF VTZ MZG HHP MST CDC VVS TDP NAF TIG VFS KLB HNG F88 — anh Khoa duyệt cả 22 mã 03/12: "loại ra thì chuẩn rồi"; BAF, SBT, GEE, HHS, NVB, VAB, BVB, DXS, TVN anh xác nhận KHÔNG phải bo cung, giữ) không bao giờ hiện, kể cả trong cột VN30 (SSB).
 **Bỏ luôn việc tự thêm mã lạ theo ICB** (`LB_ICB` đã xoá): mã bo cung vẫn có GTGD lớn, lọc bằng thanh khoản không ra; VN100/HNX30 cũng lọt KOS, VPI, VC3. Mã mới muốn vào bảng phải
 thêm tay vào `LB_GOC`; tự động chỉ còn ẩn/hiện theo ngưỡng thanh khoản. **Không thêm vào `BO_CUNG`** — tập đó còn loại deal khỏi sổ B★, đổi là đổi số hero. Còn 148 mã.
 
