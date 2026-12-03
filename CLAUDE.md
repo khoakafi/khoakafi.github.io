@@ -513,6 +513,9 @@ Ba cột đặc biệt chỉ tính mã đang có trong bảng (trước đó chi
 **Hai cột "Bứt lên" / "Tiền vào" KHÔNG phải tín hiệu mua T+ (03/12/2026, kafi-core `research/tplus-lb/KET-QUA.md`):** mua mở cửa phiên sau, bán T+2: Bứt lên −0,18% so với
 mặt bằng (t −3,5, âm cả 2018–21 lẫn 2022–), Tiền vào ≈ 0, Top ≥ 550 ≈ 0, chưa trừ phí. Trạng thái Toàn cảnh quan trọng hơn chọn mã: mọi mã T+5 +0,91% khi Tích cực, −0,07% khi không.
 Đừng ghi hai cột này là "điểm mua"; chỉ là danh sách theo dõi.
+**"Mua sức mạnh" phải đạt mức điểm (anh Khoa, cùng ngày; KET-QUA phần 2):** vượt mức X lần đầu, mua mở cửa hôm sau — dưới 600 không có gì; 600: T+20 +0,71% (t 2,8);
+650: T+10 +0,76% (t 3,1), T+20 +1,22%; 700: T+2 +1,32% nhưng chỉ 160 lần / 9 năm. Lợi thế ở T+10–T+20, không phải T+2, và **yếu đi từ 2022** (650: T+10 +0,26%, t 0,8).
+→ cột "Bứt lên" đổi thành **"MỚI RẤT KHỎE"** = điểm ≥ 600 hôm nay và < 600 năm phiên trước (thị trường yếu thì cột trống — đúng ý "chưa có sức mạnh để mua").
 
 ## Tab Khối ngoại (12/11/2026, anh Khoa: "như FireAnt nhưng nhìn ra insight, đa chiều, sang")
 

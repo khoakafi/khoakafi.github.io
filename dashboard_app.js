@@ -848,13 +848,15 @@ function lbRender(){
   const o = r => { const b = lbBand(r.sm); return `background:${b.bg};color:${b.fg}${b.bg === '#FFFFFF' ? ';box-shadow:inset 0 0 0 1px var(--border)' : ''}`; };
   const tat = [...new Set(Object.values(NH).flat())].filter(t => lbScores[t] != null).map(t => { const x = lbX[t] || []; return { t, sm: lbScores[t], d5: x[0], kl: x[1], r5: x[2] }; });
   const top = tat.slice().sort((a, b) => b.sm - a.sm).slice(0, 15);
-  const len = tat.filter(r => r.d5 != null && r.d5 >= 30 && r.sm >= 400).sort((a, b) => b.d5 - a.d5).slice(0, LB_TOP);
+  // 03/12 toi: "But len" (diem >= 400, +30) khong co loi the, mua duoi con am (kafi-core research/tplus-lb). Anh Khoa: "phai dat 1 muc nao do — mua suc manh"
+  // -> chi lay ma VUA LEN nhom Rat khoe: hom nay >= 600 va 5 phien truoc < 600 (kiem dinh: tu muc 600–650 moi co loi the, o T+10 / T+20).
+  const len = tat.filter(r => r.d5 != null && r.sm >= 600 && r.sm - r.d5 < 600).sort((a, b) => b.sm - a.sm).slice(0, LB_TOP);
   const tien = tat.filter(r => r.kl != null && r.kl >= 1.3 && r.r5 != null && r.r5 > 0).sort((a, b) => b.kl - a.kl).slice(0, LB_TOP);
   const dau = (ten, phu, so) => `<div class="lbHd">${so ? `<u>${so}</u>` : ''}<div><span>${ten}</span><small>${phu}</small></div></div>`;
   const trong = '<div class="lbTrong">Chưa có mã nào đạt.</div>';
   const cotTop = `<div class="lbCol lbTopC">${dau('TOP MẠNH NHẤT', '15 mã điểm cao nhất')}` + top.map((r, i) =>
     `<div class="lbR" onclick="openDetail('${r.t}')" style="${o(r)}"><b><u>${i + 1}</u>${r.t}</b>${mui(r.d5)}<span>${r.sm}</span></div>`).join('') + `</div>`;
-  const cotLen = `<div class="lbCol lbDb h1" title="Điểm tăng nhiều nhất trong 5 phiên; chỉ lấy mã đang từ 400 điểm, tăng từ 30 điểm">${dau('BỨT LÊN', 'điểm tăng 5 phiên')}` + (len.map(r =>
+  const cotLen = `<div class="lbCol lbDb h1" title="Mã vừa lên nhóm Rất khỏe: hôm nay từ 600 điểm, 5 phiên trước còn dưới 600. Số ở giữa = điểm tăng trong 5 phiên">${dau('MỚI RẤT KHỎE', 'vượt 600 trong 5 phiên')}` + (len.map(r =>
     `<div class="lbR" onclick="openDetail('${r.t}')" style="${o(r)}"><b>${r.t}</b><em>+${r.d5}</em><span>${r.sm}</span></div>`).join('') || trong) + `</div>`;
   const cotTien = `<div class="lbCol lbDb h2" title="Khối lượng bình quân 5 phiên gần nhất so với 20 phiên trước đó; chỉ lấy mã từ 1,3 lần và giá 5 phiên tăng">${dau('TIỀN VÀO', 'KL 5 phiên / 20 phiên')}` + (tien.map(r =>
     `<div class="lbR" onclick="openDetail('${r.t}')" style="${o(r)}"><b>${r.t}</b><em>×${r.kl.toFixed(1).replace('.', ',')}</em><span>${r.sm}</span></div>`).join('') || trong) + `</div>`;
