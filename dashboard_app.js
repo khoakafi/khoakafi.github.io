@@ -649,12 +649,12 @@ try{var _el=document.getElementById('watchStrip');
     const st = document.createElement('style'); st.id = 'lbCss';
     st.textContent = '.wrap,.topbar-in{max-width:min(1920px,99vw)!important}'
       + '@media(min-width:1001px){#dFlex>div:first-child{margin-right:-14px}#dPanel{position:relative;z-index:2}}'
-      + '#lbGrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;align-items:start;padding:6px 0 8px}'
+      + '#lbGrid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px 6px;align-items:start;padding:6px 0 8px}'
       + '#lbGrid .lbCol{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:5px 4px;min-width:0}'
-      + '#lbGrid .lbHd{font-weight:700;font-size:9px;line-height:1.15;color:var(--text);padding-bottom:4px;margin-bottom:5px;border-bottom:2px solid var(--green);min-height:23px;display:flex;align-items:flex-end}'
-      + '#lbGrid .lbR{display:flex;justify-content:space-between;gap:3px;padding:2px 4px;margin-bottom:1.5px;border-radius:3px;cursor:pointer;font-size:10.5px;line-height:1.4}'
+      + '#lbGrid .lbHd{font-weight:700;font-size:10.5px;line-height:1.15;color:var(--text);padding-bottom:4px;margin-bottom:5px;border-bottom:2px solid var(--green);min-height:16px;display:flex;align-items:flex-end}'
+      + '#lbGrid .lbR{display:flex;justify-content:space-between;gap:3px;padding:2px 6px;margin-bottom:1.5px;border-radius:3px;cursor:pointer;font-size:11.5px;line-height:1.45}'
       + '#lbGrid .lbR b{font-weight:700}'
-      + '@media(max-width:1150px){#lbGrid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(104px,1fr);overflow-x:auto}}';
+      + '@media(max-width:1150px){#lbGrid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(118px,1fr);overflow-x:auto}#lbGrid .lbHd{font-size:9.5px;min-height:23px}#lbGrid .lbR{font-size:10.5px}}';
     document.head.appendChild(st);
   }
   if (!document.getElementById('view-leader')) {
@@ -694,19 +694,30 @@ try{var _el=document.getElementById('watchStrip');
     + '<div id="footDisc" style="margin-top:7px;font-size:11px;font-style:italic">Số liệu hiệu suất từ mô phỏng lịch sử (backtest) đã gồm phí giao dịch; kết quả quá khứ không đảm bảo tương lai — thông tin chỉ mang tính tham khảo, không phải khuyến nghị đầu tư.</div>';
 })();
 
+/* Leader Board — sap xep lai 03/12/2026 (anh Khoa: "loai bot ma, thieu nhieu ma, phan loai nganh lai").
+   Luat chon ma: HOSE/HNX co GTGD TB20 >= 4 ty (thi truong dang o ~57% thanh khoan binh thuong) va du 200 phien; UPCoM chi lay ma
+   giao dich deu tren ~5 ty/phien (MSR, ACV, VGI, OIL, VEA, PHP, QNS, ABB, DDV, VGT, TVN, HNG, F88). Ma moi len san (DMX, LPS) de san,
+   du 200 phien tu hien. Bo nhom "MID" (gom tap) -> chia theo nganh; VN30 = ro hien hanh (VPS getlistckindex, 03/12/2026) — doi ky 01 va 07 hang nam.
+   Da loai (thanh khoan < 4 ty): ITC DTD ASM TDC L14 AGR VOS DXP VIP PLC PVC PVB LAS GIL SCS DRC VCS VPG. */
 const LB_SECTORS = {
-  "THÉP": ["HPG","HSG","VGS","NKG"],
-  "BĐS": ["DXG","CEO","DXS","DPG","NVL","VHM","VIC","NTL","NLG","DIG","HDC","ITC","TCH","PDR","DTD","KDH","ASM","TDC","L14","TIG"],
-  "CHỨNG KHOÁN": ["CTS","VND","SHS","VIX","SSI","MBS","ORS","FTS","BVS","AGR","HCM","VCI","BSI"],
-  "NGÂN HÀNG": ["SHB","MBB","STB","OCB","TCB","CTG","MSB","VPB","EIB","ACB","HDB","TPB","LPB","BID","VIB","VCB","NAB"],
-  "BĐS KCN": ["PHR","GVR","SZC","DPR","KBC","VGC","IDC","IJC","SIP"],
-  "CẢNG - VẬN TẢI": ["PVP","VOS","DXP","VIP","GMD","HAH","VSC"],
-  "ĐẦU TƯ CÔNG": ["CTI","VCG","HT1","PLC","CTD","HHV","FCN","KSB","CII","LCG","HUT"],
-  "DẦU KHÍ": ["PVC","GAS","PVS","PVB","PVT","OIL","PLX","PVD","BSR"],
-  "BÁN LẺ": ["DGW","MWG","PET","FRT","PNJ"],
-  "PHÂN BÓN - HÓA CHẤT": ["DDV","BFC","DCM","DPM","LAS","DGC","CSV"],
-  "MID": ["DBC","GEX","ANV","HDG","REE","GIL","TNG","NTP","MSH","BMP","HVN","CTR","QNS","TV2","SCS","VHC","VGI","DRC","EVF","VCS","PC1","VTP","ACV","VPG"],
-  "VN30": ["GAS","MBB","STB","TCB","CTG","MSN","MWG","HPG","VHM","VIC","VPB","SHB","ACB","VRE","BVH","SSI","BID","VIB","VCB","BCM","VNM","FPT","SAB"]
+  "NGÂN HÀNG": ["VCB","BID","CTG","TCB","VPB","MBB","ACB","HDB","STB","SHB","LPB","TPB","MSB","VIB","SSB","EIB","OCB","NAB","NVB","KLB","BVB","VAB","ABB"],
+  "CHỨNG KHOÁN": ["SSI","VIX","VND","VCI","HCM","SHS","TCX","VCK","VPX","MBS","CTS","ORS","BSI","FTS","BVS","DSE","VFS","LPS"],
+  "BĐS": ["VIC","VHM","VRE","KDH","NVL","TCH","DXG","VPI","CEO","DIG","PDR","NLG","HDC","KHG","VC3","KOS","TIG","TAL","DXS","NTL","KSF"],
+  "BĐS KCN - CAO SU": ["KBC","IDC","BCM","VGC","GVR","SZC","SIP","IJC","PHR","DPR","GEL"],
+  "XÂY DỰNG - VLXD": ["CTD","VCG","CII","HUT","HHV","DPG","FCN","CTI","LCG","MST","CDC","HT1","KSB","BMP","NTP"],
+  "THÉP - KHOÁNG SẢN": ["HPG","HSG","NKG","VGS","TVN","MSR"],
+  "DẦU KHÍ": ["GAS","BSR","PLX","PVD","PVS","PVT","OIL","PVP"],
+  "PHÂN BÓN - HÓA CHẤT": ["DGC","DCM","DPM","CSV","BFC","DDV","AAA"],
+  "ĐIỆN - NƯỚC": ["POW","REE","GEX","GEE","PC1","HDG","NT2","TV2","BWE"],
+  "BÁN LẺ": ["MWG","FRT","PNJ","DGW","PET","DMX"],
+  "THỰC PHẨM - NÔNG SẢN": ["VNM","MSN","MCH","SAB","QNS","SBT","DBC","BAF","HAG","HNG","PAN","VHC","ANV","NAF"],
+  "CẢNG - VẬN TẢI": ["GMD","VSC","HAH","PHP","VTP"],
+  "HÀNG KHÔNG - DU LỊCH": ["VJC","HVN","ACV","VPL"],
+  "CÔNG NGHỆ - VIỄN THÔNG": ["FPT","CMG","ELC","CTR","VGI"],
+  "DỆT MAY": ["TCM","TNG","MSH","VGT"],
+  "BẢO HIỂM - TÀI CHÍNH": ["BVH","EVF","F88"],
+  "KHÁC": ["VEA","DHC","MZG","HHP","TDP","VTZ","DCL","TLG","HHS","VVS","CTF"],
+  "VN30": ["ACB","BID","BSR","CTG","FPT","GAS","GVR","HDB","HPG","LPB","MBB","MCH","MSN","MWG","SAB","SHB","SSB","SSI","STB","TCB","TCX","VCB","VHM","VIB","VIC","VJC","VNM","VPB","VPL","VRE"]
 };
 const LB_BANDS = [
   {max:400,  label:'Yếu',       rng:'&lt;400',    bg:'#BFE6F7', fg:'#0F3D56'},
@@ -826,7 +837,7 @@ async function lbLoad(){
             + ' · ' + Object.keys(lbRaw).length + ' mã';
     lbScores = lbTinhDiem();
     lbKhoa = knKhoaPhien(KN_MOC_LB);
-    knGhiCache('kn_lb', lbKhoa, { d: lbScores, s: lbStamp });
+    knGhiCache('kn_lb2', lbKhoa, { d: lbScores, s: lbStamp });
     lbRaw = null;                       // 2,3MB gia thoi: da tinh xong diem thi tha ra
     lbRender();
   } catch(e){
@@ -859,7 +870,7 @@ inits.leader = function(){
      Co ban dung phien roi thi ve ngay, khong tai lai 2,3MB va khong quay vong tron. */
   const khoa = knKhoaPhien(KN_MOC_LB);
   if (lbKhoa !== khoa) {
-    const luu = knDocCache('kn_lb', khoa);
+    const luu = knDocCache('kn_lb2', khoa);
     if (luu && luu.d) { lbScores = luu.d; lbStamp = luu.s || ''; lbKhoa = khoa; }
   }
   if (lbScores && lbKhoa === khoa) lbRender();

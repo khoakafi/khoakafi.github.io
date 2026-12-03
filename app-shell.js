@@ -776,7 +776,7 @@
   function lbData(){
     var K = KN(); if (!K) return null;
     var sc = K.lbScores;
-    if (!sc){ var c = K.knDocCache('kn_lb', K.knKhoaPhien(K.KN_MOC_LB)); if (c && c.d) sc = c.d; }
+    if (!sc){ var c = K.knDocCache('kn_lb2', K.knKhoaPhien(K.KN_MOC_LB)); if (c && c.d) sc = c.d; }
     if (!sc) return null;
     var out = Object.keys(K.LB_SECTORS).map(function(n){
       var rows = K.LB_SECTORS[n].map(function(t){ return [t, sc[t]]; }).filter(function(x){ return x[1] != null; }).sort(function(a, b){ return b[1] - a[1]; });
@@ -798,11 +798,12 @@
         var stW = document.getElementById('lbStatus'); var tx = stW ? (stW.textContent || '') : '';
         if (/Chỉ tải được|Lỗi tải/.test(tx)) { note.innerHTML = tx.replace(/Thử lại\s*$/, '') + ' <a href="#" id="knLbLai">Thử lại</a>';
           var a = document.getElementById('knLbLai'); if (a) a.onclick = function(ev){ ev.preventDefault(); try { var K = KN(); K.lbLoad(); note.textContent = 'Đang tải lại…'; } catch(e){} }; }
-        else note.textContent = 'Đang tính điểm 133 mã (lần đầu trong phiên, khoảng 20–40 giây)…';
+        else { var soMa = 0; try { var KK = KN(), u = {}; Object.keys(KK.LB_SECTORS).forEach(function(n){ KK.LB_SECTORS[n].forEach(function(t){ u[t] = 1; }); }); soMa = Object.keys(u).length; } catch(e){}
+          note.textContent = 'Đang tính điểm ' + (soMa || '') + ' mã (lần đầu trong phiên, khoảng 20–40 giây)…'; }
       }
       return;
     }
-    var uniq = {}, secOf = {}; LB.forEach(function(s){ s.rows.forEach(function(r){ uniq[r[0]] = r[1]; if (!secOf[r[0]] || !/VN30|MID/.test(s.n)) secOf[r[0]] = s.n; }); });
+    var uniq = {}, secOf = {}; LB.forEach(function(s){ s.rows.forEach(function(r){ uniq[r[0]] = r[1]; if (!secOf[r[0]] || !/VN30|KHÁC/.test(s.n)) secOf[r[0]] = s.n; }); });
     var ALL = Object.keys(uniq).map(function(t){ return [t, uniq[t]]; }).sort(function(a, b){ return b[1] - a[1]; });
     var mkt = BANDS.map(function(b){ return ALL.filter(function(x){ return band(x[1]) === b; }).length; });
     var khaLen = mkt[2] + mkt[3] + mkt[4], khoeLen = mkt[3] + mkt[4], share = khaLen / (ALL.length || 1);

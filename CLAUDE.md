@@ -482,6 +482,14 @@ mất giá cuối năm trước + đầu năm: deal mua đầu năm (PLX, GVR 06
 Làm từng phần nhỏ, đẩy lên ngay, báo ngắn gọn. Ghét chờ lâu và ghét dừng giữa chừng để hỏi.
 Sai thì nói thẳng là sai, đừng vòng vo.
 
+## Leader Board — sắp xếp lại 03/12/2026 (anh Khoa: "loại bớt mã, thiếu nhiều mã, phân loại ngành lại")
+
+`LB_SECTORS` (dashboard_app.js): 17 nhóm ngành + VN30, 170 mã (trước 12 nhóm, 133 mã, có nhóm "MID" gom tạp và VN30 chỉ 23 mã). **Luật chọn mã:** HOSE/HNX có
+GTGD TB20 ≥ 4 tỷ (lúc thị trường ở ~57% thanh khoản bình thường) và đủ 200 phiên; UPCoM chỉ lấy mã đều trên ~5 tỷ/phiên (MSR, ACV, VGI, OIL, VEA, PHP, QNS, ABB,
+DDV, VGT, TVN, HNG, F88 — dò bằng `do-api2` `stock_prices?q=floor:UPCOM~date:D&sort=nmValue:desc`). Mã mới lên sàn (DMX, LPS) để sẵn, đủ 200 phiên tự hiện.
+VN30 lấy từ VPS `bgapidatafeed.vps.com.vn/getlistckindex/VN30` (đổi kỳ tháng 1 và tháng 7 — phải cập nhật tay). Rà lại: scratchpad `lb2.js` (in mã ≥ 4 tỷ theo ngành ICB
+kèm nhóm hiện tại). Lưới 9 cột × 2 hàng; cache đổi tên `kn_lb2` (đổi danh sách mã thì đổi tên cache, không là bảng thiếu mã mới đến hết phiên). App: `app-shell.js` đọc cùng danh sách.
+
 ## Tab Khối ngoại (12/11/2026, anh Khoa: "như FireAnt nhưng nhìn ra insight, đa chiều, sang")
 
 `khoingoai.js` (`?v=`, tab cạnh Toàn cảnh, link `#khoi-ngoai`) + `khoingoai_data.js` (`window.KNG`, nạp lười khi mở tab, sw.js nhóm dữ liệu).
