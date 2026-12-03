@@ -651,9 +651,18 @@ try{var _el=document.getElementById('watchStrip');
       + '@media(min-width:1001px){#dFlex>div:first-child{margin-right:-14px}#dPanel{position:relative;z-index:2}}'
       + '#lbGrid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px 6px;align-items:start;padding:6px 0 8px}'
       + '#lbGrid .lbCol{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:5px 4px;min-width:0}'
-      + '#lbGrid .lbHd{font-weight:700;font-size:10.5px;line-height:1.15;color:var(--text);padding-bottom:4px;margin-bottom:5px;border-bottom:2px solid var(--green);min-height:16px;display:flex;align-items:flex-end}'
+      + '#lbGrid .lbHd{font-weight:700;font-size:10.5px;line-height:1.15;color:var(--text);padding-bottom:4px;margin-bottom:5px;border-bottom:2px solid var(--green);min-height:16px;display:flex;align-items:center}'
       + '#lbGrid .lbR{display:flex;justify-content:space-between;gap:3px;padding:2px 6px;margin-bottom:1.5px;border-radius:3px;cursor:pointer;font-size:11.5px;line-height:1.45}'
       + '#lbGrid .lbR b{font-weight:700}'
+      + '#lbGrid .lbHd{gap:5px;align-items:center}#lbGrid .lbHd span{flex:1;min-width:0}#lbGrid .lbHd u{flex:none;text-decoration:none;width:16px;height:16px;border-radius:50%;background:var(--green);color:#fff;font-size:9.5px;display:grid;place-items:center}'
+      + '#lbGrid .lbHd b{flex:none;font-size:11.5px;font-variant-numeric:tabular-nums}#lbGrid .lbHd em{flex:none;font-style:normal;font-size:9.5px;font-weight:700}'
+      + '.lbLen{color:#128A3E}.lbXuong{color:#D93D42}#lbGrid .lbR i{font-style:normal;font-size:8px;margin-left:auto;color:inherit;opacity:.85}#lbGrid .lbR i+span{margin-left:0}#lbGrid .lbR span{font-variant-numeric:tabular-nums}'
+      + '#lbGrid .lbThem{font-size:10px;color:var(--muted,#6B7280);text-align:center;padding:2px 0 0;cursor:pointer;user-select:none}#lbGrid .lbThem:hover{color:var(--green-dark)}'
+      + '#lbFocus{padding:8px 0 2px}.lbFx{display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px;margin-bottom:6px}'
+      + '.lbFxT{flex:none;width:210px;font-size:12px;font-weight:700;color:var(--text);line-height:1.2}.lbFxT small{display:block;font-size:10px;font-weight:500;color:#6B7280}'
+      + '.lbChip{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:6px;overflow:hidden;cursor:pointer;font-size:11.5px;background:#fff}'
+      + '.lbChip b{padding:2px 7px;font-weight:700;font-variant-numeric:tabular-nums}.lbChip i{font-style:normal;font-weight:700;padding:2px 7px;color:#128A3E;font-variant-numeric:tabular-nums}'
+      + '@media(max-width:700px){.lbFxT{width:100%}}'
       + '@media(max-width:1150px){#lbGrid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(118px,1fr);overflow-x:auto}#lbGrid .lbHd{font-size:9.5px;min-height:23px}#lbGrid .lbR{font-size:10.5px}}';
     document.head.appendChild(st);
   }
@@ -699,26 +708,50 @@ try{var _el=document.getElementById('watchStrip');
    giao dich deu tren ~5 ty/phien (MSR, ACV, VGI, OIL, VEA, PHP, QNS, ABB, DDV, VGT, TVN, HNG, F88). Ma moi len san (DMX, LPS) de san,
    du 200 phien tu hien. Bo nhom "MID" (gom tap) -> chia theo nganh; VN30 = ro hien hanh (VPS getlistckindex, 03/12/2026) — doi ky 01 va 07 hang nam.
    Da loai (thanh khoan < 4 ty): ITC DTD ASM TDC L14 AGR VOS DXP VIP PLC PVC PVB LAS GIL SCS DRC VCS VPG. */
-const LB_SECTORS = {
+const LB_GOC = {
   "NGÂN HÀNG": ["VCB","BID","CTG","TCB","VPB","MBB","ACB","HDB","STB","SHB","LPB","TPB","MSB","VIB","SSB","EIB","OCB","NAB","NVB","KLB","BVB","VAB","ABB"],
   "CHỨNG KHOÁN": ["SSI","VIX","VND","VCI","HCM","SHS","TCX","VCK","VPX","MBS","CTS","ORS","BSI","FTS","BVS","DSE","VFS","LPS"],
   "BĐS": ["VIC","VHM","VRE","KDH","NVL","TCH","DXG","VPI","CEO","DIG","PDR","NLG","HDC","KHG","VC3","KOS","TIG","TAL","DXS","NTL","KSF"],
-  "BĐS KCN - CAO SU": ["KBC","IDC","BCM","VGC","GVR","SZC","SIP","IJC","PHR","DPR","GEL"],
-  "XÂY DỰNG - VLXD": ["CTD","VCG","CII","HUT","HHV","DPG","FCN","CTI","LCG","MST","CDC","HT1","KSB","BMP","NTP"],
-  "THÉP - KHOÁNG SẢN": ["HPG","HSG","NKG","VGS","TVN","MSR"],
+  "BĐS KCN": ["KBC","IDC","BCM","VGC","GVR","SZC","SIP","IJC","PHR","DPR","GEL"],
+  "XÂY DỰNG": ["CTD","VCG","CII","HUT","HHV","DPG","FCN","CTI","LCG","MST","CDC","HT1","KSB","BMP","NTP"],
+  "THÉP": ["HPG","HSG","NKG","VGS","TVN","MSR"],
   "DẦU KHÍ": ["GAS","BSR","PLX","PVD","PVS","PVT","OIL","PVP"],
-  "PHÂN BÓN - HÓA CHẤT": ["DGC","DCM","DPM","CSV","BFC","DDV","AAA"],
-  "ĐIỆN - NƯỚC": ["POW","REE","GEX","GEE","PC1","HDG","NT2","TV2","BWE"],
+  "HÓA CHẤT": ["DGC","DCM","DPM","CSV","BFC","DDV","AAA"],
+  "ĐIỆN": ["POW","REE","GEX","GEE","PC1","HDG","NT2","TV2","BWE"],
   "BÁN LẺ": ["MWG","FRT","PNJ","DGW","PET","DMX"],
-  "THỰC PHẨM - NÔNG SẢN": ["VNM","MSN","MCH","SAB","QNS","SBT","DBC","BAF","HAG","HNG","PAN","VHC","ANV","NAF"],
-  "CẢNG - VẬN TẢI": ["GMD","VSC","HAH","PHP","VTP"],
-  "HÀNG KHÔNG - DU LỊCH": ["VJC","HVN","ACV","VPL"],
-  "CÔNG NGHỆ - VIỄN THÔNG": ["FPT","CMG","ELC","CTR","VGI"],
+  "THỰC PHẨM": ["VNM","MSN","MCH","SAB","QNS","SBT","DBC","BAF","HAG","HNG","PAN","VHC","ANV","NAF"],
+  "VẬN TẢI": ["GMD","VSC","HAH","PHP","VTP"],
+  "HÀNG KHÔNG": ["VJC","HVN","ACV","VPL"],
+  "CÔNG NGHỆ": ["FPT","CMG","ELC","CTR","VGI"],
   "DỆT MAY": ["TCM","TNG","MSH","VGT"],
-  "BẢO HIỂM - TÀI CHÍNH": ["BVH","EVF","F88"],
-  "KHÁC": ["VEA","DHC","MZG","HHP","TDP","VTZ","DCL","TLG","HHS","VVS","CTF"],
-  "VN30": ["ACB","BID","BSR","CTG","FPT","GAS","GVR","HDB","HPG","LPB","MBB","MCH","MSN","MWG","SAB","SHB","SSB","SSI","STB","TCB","TCX","VCB","VHM","VIB","VIC","VJC","VNM","VPB","VPL","VRE"]
+  "BẢO HIỂM": ["BVH","EVF","F88"],
+  "KHÁC": ["VEA","DHC","MZG","HHP","TDP","VTZ","DCL","TLG","HHS","VVS","CTF"]
 };
+const LB_VN30 = ["ACB","BID","BSR","CTG","FPT","GAS","GVR","HDB","HPG","LPB","MBB","MCH","MSN","MWG","SAB","SHB","SSB","SSI","STB","TCB","TCX","VCB","VHM","VIB","VIC","VJC","VNM","VPB","VPL","VRE"];
+/* 03/12/2026 (2) anh Khoa: "moi ngay chay tu dong, dung nhieu qua, nganh tot nhat len truoc, tap trung ma dang cai thien — mot man hinh".
+   Danh sach ma TU CAP NHAT moi ngay tu bang gia (dashboard_data.js): ma trong LB_GOC rot duoi nguong thanh khoan thi tu an,
+   ma moi dat nguong ma chua phan loai tay thi tu vao nhom theo nganh ICB (SEC_MAP). UPCoM khong co trong bang gia -> giu theo danh sach tay. */
+const LB_UPCOM = ['MSR','ACV','VGI','OIL','VEA','PHP','QNS','ABB','DDV','VGT','TVN','HNG','F88'];
+const LB_NGUONG = 4000;      // GTGD TB20 toi thieu (trieu dong)
+const LB_TOP = 6;            // moi nganh hien 6 ma manh nhat, con lai bam "+n ma"
+const LB_ICB = { 'Ngân hàng':'NGÂN HÀNG', 'Dịch vụ tài chính':'CHỨNG KHOÁN', 'Dịch vụ Đầu tư Bất Động Sản':'BĐS', 'Xây dựng & Vật liệu':'XÂY DỰNG',
+  'Kim loại công nghiệp':'THÉP', 'Khai thác mỏ':'THÉP', 'Sản xuất dầu khí':'DẦU KHÍ', 'Dụng cụ, dịch vụ & Phân phối Dầu':'DẦU KHÍ',
+  'Hóa chất':'HÓA CHẤT', 'Điện lực':'ĐIỆN', 'Ga, nước & dịch vụ công cộng gia dụng':'ĐIỆN', 'Bán lẻ':'BÁN LẺ',
+  'Sản xuất thực phẩm':'THỰC PHẨM', 'Đồ uống':'THỰC PHẨM', 'Giao thông công nghiệp':'VẬN TẢI', 'Du lịch & Giải trí':'HÀNG KHÔNG',
+  'Phần mềm & Dịch vụ máy tính':'CÔNG NGHỆ', 'Viễn thông cố định':'CÔNG NGHỆ', 'Viễn thông di động':'CÔNG NGHỆ',
+  'Bảo hiểm phi nhân thọ':'BẢO HIỂM', 'Bảo hiểm nhân thọ':'BẢO HIỂM' };
+const LB_SECTORS = {};       // nhom dang dung (app-shell.js doc cung doi tuong nay)
+function lbNhom(){
+  const up = new Set(LB_UPCOM), da = new Set(), o = {};
+  Object.keys(LB_GOC).forEach(n => { o[n] = LB_GOC[n].filter(t => { da.add(t); const r = byT[t]; return up.has(t) || !!(r && r.val20 >= LB_NGUONG); }); });
+  ((SUM && SUM.rows) || []).forEach(r => { if (da.has(r.t) || !(r.val20 >= LB_NGUONG) || r.ma200 == null || !/^[A-Z0-9]{3}$/.test(r.t)) return;
+    o[LB_ICB[(SEC_MAP[r.t] || '').trim()] || 'KHÁC'].push(r.t); });
+  o['VN30'] = LB_VN30.slice();
+  Object.keys(LB_SECTORS).forEach(k => { delete LB_SECTORS[k]; }); Object.assign(LB_SECTORS, o);
+  return o;
+}
+const lbSyms = () => [...new Set(Object.values(lbNhom()).flat())];
+try { lbNhom(); } catch(e){}
 const LB_BANDS = [
   {max:400,  label:'Yếu',       rng:'&lt;400',    bg:'#BFE6F7', fg:'#0F3D56'},
   {max:500,  label:'Trung Bình',rng:'400-500',    bg:'#FFFFFF', fg:'#1F2937'},
@@ -758,8 +791,7 @@ function lbScore(c, L){
   return t;
 }
 
-let lbRaw = null, lbLoading = false, lbTimer = null, lbStamp = '', lbScores = null, lbKhoa = '';
-const LB_SYMS = [...new Set(Object.values(LB_SECTORS).flat())];
+let lbRaw = null, lbLoading = false, lbTimer = null, lbStamp = '', lbScores = null, lbKhoa = '', lbX = {}, lbSoMa = 0; const lbMo = {};
 const lbInSession = () => { const d=new Date(), w=d.getDay(), m=d.getHours()*60+d.getMinutes();
   return w>=1 && w<=5 && m>=9*60 && m<=15*60; };
 
@@ -768,7 +800,7 @@ async function lbFetchAll(onProg){
   /* Diem so chi nhin lai toi da 200 phien -> 360 ngay lich (~245 phien) la du xa,
      van con bien an toan cho nghi le. Truoc lay 500 ngay, nang hon ~30% khong can thiet. */
   const from = now - 86400*360, to = now + 86400;
-  const out = {}; let idx = 0, done = 0;
+  const out = {}; let idx = 0, done = 0; const LB_SYMS = lbSyms(); lbSoMa = LB_SYMS.length;
   await Promise.all(Array.from({length:8}, async () => {
     while (idx < LB_SYMS.length){
       const sy = LB_SYMS[idx++];
@@ -783,31 +815,59 @@ async function lbFetchAll(onProg){
 }
 
 /* Ve tu BANG DIEM (nho, vai KB) chu khong tu 2,3MB du lieu gia thoi -> luu
-   duoc vao localStorage, mo lai tab la hien ngay khong phai tai lai. */
-function lbTinhDiem(){
-  const o = {};
+   duoc vao localStorage, mo lai tab la hien ngay khong phai tai lai.
+   x[ma] = [diem doi so voi 5 phien truoc, KL TB 5 phien / TB 20 phien truoc do, % gia 5 phien]. Phien dang chay (sang) thi bo nen cuoi khi tinh KL. */
+function lbTinhDiem(sang){
+  const d = {}, x = {};
   Object.keys(lbRaw || {}).forEach(sy => {
     const c = lbRaw[sy]; if (!c || !c.length) return;
-    const v = lbScore(c, c.length - 1); if (v !== null) o[sy] = Math.round(v);
+    const L = c.length - 1, v = lbScore(c, L); if (v === null) return;
+    d[sy] = Math.round(v);
+    const v5 = lbScore(c, L - 5), K = sang ? L - 1 : L;
+    let a = 0, b = 0; for (let i = K - 4; i <= K; i++) a += c[i].v; for (let i = K - 24; i <= K - 5; i++) b += c[i].v;
+    x[sy] = [v5 === null ? null : Math.round(v - v5), b > 0 ? +((a / 5) / (b / 20)).toFixed(2) : null, c[L - 5].c > 0 ? +((c[L].c / c[L - 5].c - 1) * 100).toFixed(1) : null];
   });
-  return o;
+  return { d, x };
 }
 function lbRender(){
   const grid = document.getElementById('lbGrid');
   if (!grid || !lbScores) return;
-  grid.innerHTML = Object.entries(LB_SECTORS).map(([name, syms]) => {
-    const rows = syms.map(sy => {
-      const sm = lbScores[sy]; if (sm == null) return null;
-      return {t:sy, sm:sm};
-    }).filter(Boolean).sort((a,b)=>b.sm-a.sm);
-    if (!rows.length) return '';
-    const body = rows.map(r => {
+  const NH = lbNhom();
+  const nhom = Object.entries(NH).map(([name, syms]) => {
+    const rows = syms.map(sy => lbScores[sy] == null ? null : { t: sy, sm: lbScores[sy], d5: (lbX[sy] || [])[0] }).filter(Boolean).sort((a, b) => b.sm - a.sm);
+    const co = rows.filter(r => r.d5 != null);
+    return { name, rows, avg: rows.length ? rows.reduce((s, r) => s + r.sm, 0) / rows.length : 0, d5: co.length ? co.reduce((s, r) => s + r.d5, 0) / co.length : null,
+             xep: !/^(KHÁC|VN30)$/.test(name) && rows.length >= 4 };
+  }).filter(g => g.rows.length);
+  // nganh manh nhat len truoc; nhom qua it ma, "KHAC" va VN30 xep cuoi, khong danh so
+  const thu = g => g.name === 'VN30' ? 3 : g.name === 'KHÁC' ? 2 : g.xep ? 0 : 1;
+  nhom.sort((a, b) => thu(a) - thu(b) || b.avg - a.avg);
+  const mui = d => d == null || Math.abs(d) < 30 ? '' : `<i class="${d > 0 ? 'lbLen' : 'lbXuong'}" title="${d > 0 ? '+' : ''}${d} điểm trong 5 phiên">${d > 0 ? '▲' : '▼'}</i>`;
+  let rk = 0;
+  grid.innerHTML = nhom.map(g => {
+    const mo = !!lbMo[g.name], hien = mo ? g.rows : g.rows.slice(0, LB_TOP), con = g.rows.length - LB_TOP;
+    const body = hien.map(r => {
       const b = lbBand(r.sm);
       const brd = b.bg === '#FFFFFF' ? ';box-shadow:inset 0 0 0 1px var(--border)' : '';
-      return `<div class="lbR" onclick="openDetail('${r.t}')" style="background:${b.bg};color:${b.fg}${brd}"><b>${r.t}</b><span>${r.sm}</span></div>`;
+      return `<div class="lbR" onclick="openDetail('${r.t}')" style="background:${b.bg};color:${b.fg}${brd}"><b>${r.t}</b>${mui(r.d5)}<span>${r.sm}</span></div>`;
     }).join('');
-    return `<div class="lbCol"><div class="lbHd">${name}</div>${body}</div>`;
+    const dl = g.d5 == null || Math.abs(g.d5) < 5 ? '' : `<em class="${g.d5 > 0 ? 'lbLen' : 'lbXuong'}">${g.d5 > 0 ? '▲' : '▼'}${Math.abs(Math.round(g.d5))}</em>`;
+    return `<div class="lbCol"><div class="lbHd">${g.xep ? `<u>${++rk}</u>` : ''}<span>${g.name}</span><b>${Math.round(g.avg)}</b>${dl}</div>${body}`
+      + (con > 0 ? `<div class="lbThem" data-n="${g.name}">${mo ? 'Thu gọn' : '+' + con + ' mã'}</div>` : '') + `</div>`;
   }).join('');
+  grid.querySelectorAll('.lbThem').forEach(e => { e.onclick = () => { lbMo[e.dataset.n] = !lbMo[e.dataset.n]; lbRender(); }; });
+  // Tieu diem: ma dang cai thien suc manh / tien vao tang
+  const fx = document.getElementById('lbFocus');
+  if (fx) {
+    const tat = Object.keys(lbScores).map(t => ({ t, sm: lbScores[t], d5: (lbX[t] || [])[0], kl: (lbX[t] || [])[1], r5: (lbX[t] || [])[2] }));
+    const chip = (r, phu) => { const b = lbBand(r.sm), brd = b.bg === '#FFFFFF' ? ';box-shadow:inset 0 0 0 1px var(--border)' : '';
+      return `<span class="lbChip" onclick="openDetail('${r.t}')"><b style="background:${b.bg};color:${b.fg}${brd}">${r.t} ${r.sm}</b><i>${phu}</i></span>`; };
+    const len = tat.filter(r => r.d5 != null && r.d5 >= 30 && r.sm >= 400).sort((a, b) => b.d5 - a.d5).slice(0, 8);
+    const tien = tat.filter(r => r.kl != null && r.kl >= 1.3 && r.r5 != null && r.r5 > 0).sort((a, b) => b.kl - a.kl).slice(0, 8);
+    const trong = '<span class="mini">Chưa có mã nào đạt.</span>';
+    fx.innerHTML = Object.keys(lbX).length ? `<div class="lbFx"><span class="lbFxT" title="Điểm sức mạnh tăng ≥ 30 trong 5 phiên, hiện từ 400 điểm trở lên">Sức mạnh cải thiện nhanh nhất<small>điểm tăng trong 5 phiên</small></span>${len.map(r => chip(r, '+' + r.d5)).join('') || trong}</div>
+      <div class="lbFx"><span class="lbFxT" title="Khối lượng bình quân 5 phiên gần nhất so với 20 phiên trước đó, giá 5 phiên tăng">Tiền vào tăng mạnh nhất<small>khối lượng 5 phiên / 20 phiên trước</small></span>${tien.map(r => chip(r, '×' + String(r.kl.toFixed(1)).replace('.', ','))).join('') || trong}</div>` : '';
+  }
   const st = document.getElementById('lbStatus');
   if (st) st.textContent = lbStamp;
 }
@@ -822,9 +882,9 @@ async function lbLoad(){
     /* Tai hong mot phan (mang, API) -> KHONG tinh diem, KHONG ghi cache — ghi la ca phien "0 ma" / bang lech ma khong bao gi
        (cung ho loi voi So sanh truoc day). Bao ro va cho bam tai lai. */
     const soCo = Object.keys(lbRaw).length;
-    if (soCo < LB_SYMS.length * 0.8) {
+    if (soCo < lbSoMa * 0.8) {
       lbRaw = null;
-      if (st) st.innerHTML = 'Chỉ tải được ' + soCo + '/' + LB_SYMS.length + ' mã — chưa tính điểm. <a href="#" onclick="lbLoad();return false">Thử lại</a>';
+      if (st) st.innerHTML = 'Chỉ tải được ' + soCo + '/' + lbSoMa + ' mã — chưa tính điểm. <a href="#" onclick="lbLoad();return false">Thử lại</a>';
       lbLoading = false; return;
     }
     let ngay = '';
@@ -835,9 +895,9 @@ async function lbLoad(){
     const gioVN = new Date(Date.now() + 7*3600e3).toISOString().slice(11,16);
     lbStamp = (sang ? 'Phiên sáng ' : 'Kết phiên ') + ngay + ' · cập nhật ' + gioVN
             + ' · ' + Object.keys(lbRaw).length + ' mã';
-    lbScores = lbTinhDiem();
+    { const kq = lbTinhDiem(sang); lbScores = kq.d; lbX = kq.x; }
     lbKhoa = knKhoaPhien(KN_MOC_LB);
-    knGhiCache('kn_lb2', lbKhoa, { d: lbScores, s: lbStamp });
+    knGhiCache('kn_lb3', lbKhoa, { d: lbScores, x: lbX, s: lbStamp });
     lbRaw = null;                       // 2,3MB gia thoi: da tinh xong diem thi tha ra
     lbRender();
   } catch(e){
@@ -861,8 +921,9 @@ inits.leader = function(){
           const brd = b.bg==='#FFFFFF' ? ';box-shadow:inset 0 0 0 1px var(--border)' : '';
           return `<span style="border-radius:4px;padding:2px 8px;font-size:10.5px;font-weight:700;background:${b.bg};color:${b.fg}${brd}">${b.rng} ${b.label}</span>`;
         }).join('')}
-        <span class="mini" style="margin-left:auto;font-style:italic">Bấm vào mã để xem chi tiết</span>
+        <span class="mini" style="margin-left:auto;font-style:italic">Ngành mạnh nhất xếp trước · mỗi ngành ${LB_TOP} mã mạnh nhất · ▲▼ điểm đổi từ 30 trong 5 phiên · bấm mã để xem chi tiết</span>
       </div>
+      <div id="lbFocus"></div>
       <div id="lbGrid"></div>
     </div>`;
   }
@@ -870,8 +931,8 @@ inits.leader = function(){
      Co ban dung phien roi thi ve ngay, khong tai lai 2,3MB va khong quay vong tron. */
   const khoa = knKhoaPhien(KN_MOC_LB);
   if (lbKhoa !== khoa) {
-    const luu = knDocCache('kn_lb2', khoa);
-    if (luu && luu.d) { lbScores = luu.d; lbStamp = luu.s || ''; lbKhoa = khoa; }
+    const luu = knDocCache('kn_lb3', khoa);
+    if (luu && luu.d) { lbScores = luu.d; lbX = luu.x || {}; lbStamp = luu.s || ''; lbKhoa = khoa; }
   }
   if (lbScores && lbKhoa === khoa) lbRender();
   else if (!lbLoading) lbLoad();

@@ -489,6 +489,12 @@ GTGD TB20 ≥ 4 tỷ (lúc thị trường ở ~57% thanh khoản bình thườn
 DDV, VGT, TVN, HNG, F88 — dò bằng `do-api2` `stock_prices?q=floor:UPCOM~date:D&sort=nmValue:desc`). Mã mới lên sàn (DMX, LPS) để sẵn, đủ 200 phiên tự hiện.
 VN30 lấy từ VPS `bgapidatafeed.vps.com.vn/getlistckindex/VN30` (đổi kỳ tháng 1 và tháng 7 — phải cập nhật tay). Rà lại: scratchpad `lb2.js` (in mã ≥ 4 tỷ theo ngành ICB
 kèm nhóm hiện tại). Lưới 9 cột × 2 hàng; cache đổi tên `kn_lb2` (đổi danh sách mã thì đổi tên cache, không là bảng thiếu mã mới đến hết phiên). App: `app-shell.js` đọc cùng danh sách.
+**Bản 2 cùng ngày (anh Khoa: "tự động mỗi ngày, đừng nhiều quá, ngành tốt nhất lên trước, tập trung mã đang cải thiện, một màn hình"):**
+`LB_GOC` = phân loại tay (tên nhóm rút gọn: VẬN TẢI, HÀNG KHÔNG, THÉP, HÓA CHẤT, ĐIỆN…), `lbNhom()` dựng `LB_SECTORS` **mỗi lần vẽ** từ bảng giá: mã trong `LB_GOC`
+rớt dưới `LB_NGUONG` (4 tỷ) tự ẩn, mã mới đạt ngưỡng chưa phân loại tay tự vào nhóm theo ICB (`LB_ICB`, không khớp → KHÁC); UPCoM (`LB_UPCOM`) giữ theo danh sách tay.
+Cột xếp theo điểm TB ngành giảm dần, có số thứ hạng (nhóm < 4 mã, KHÁC, VN30 xếp cuối không đánh số); mỗi cột `LB_TOP` = 6 mã mạnh nhất, "+n mã" mở cả cột.
+`lbTinhDiem` trả thêm `x[mã] = [điểm đổi 5 phiên, KL TB5 ÷ TB20 trước đó, % giá 5 phiên]` → hai dòng tiêu điểm `#lbFocus`: "Sức mạnh cải thiện nhanh nhất"
+(điểm ≥ 400, tăng ≥ 30, top 8) và "Tiền vào tăng mạnh nhất" (KL ≥ 1,3 lần, giá 5 phiên tăng, top 8); ▲▼ trong ô = đổi từ 30 điểm. Cache `kn_lb3` ({d, x, s}). Test: scratchpad `lb.js`.
 
 ## Tab Khối ngoại (12/11/2026, anh Khoa: "như FireAnt nhưng nhìn ra insight, đa chiều, sang")
 

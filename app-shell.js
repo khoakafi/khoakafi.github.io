@@ -776,7 +776,7 @@
   function lbData(){
     var K = KN(); if (!K) return null;
     var sc = K.lbScores;
-    if (!sc){ var c = K.knDocCache('kn_lb2', K.knKhoaPhien(K.KN_MOC_LB)); if (c && c.d) sc = c.d; }
+    if (!sc){ var c = K.knDocCache('kn_lb3', K.knKhoaPhien(K.KN_MOC_LB)); if (c && c.d) sc = c.d; }
     if (!sc) return null;
     var out = Object.keys(K.LB_SECTORS).map(function(n){
       var rows = K.LB_SECTORS[n].map(function(t){ return [t, sc[t]]; }).filter(function(x){ return x[1] != null; }).sort(function(a, b){ return b[1] - a[1]; });
