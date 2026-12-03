@@ -495,6 +495,10 @@ rớt dưới `LB_NGUONG` (4 tỷ) tự ẩn, mã mới đạt ngưỡng chưa p
 Cột xếp theo điểm TB ngành giảm dần, có số thứ hạng (nhóm < 4 mã, KHÁC, VN30 xếp cuối không đánh số); mỗi cột `LB_TOP` = 6 mã mạnh nhất, "+n mã" mở cả cột.
 `lbTinhDiem` trả thêm `x[mã] = [điểm đổi 5 phiên, KL TB5 ÷ TB20 trước đó, % giá 5 phiên]` → hai dòng tiêu điểm `#lbFocus`: "Sức mạnh cải thiện nhanh nhất"
 (điểm ≥ 400, tăng ≥ 30, top 8) và "Tiền vào tăng mạnh nhất" (KL ≥ 1,3 lần, giá 5 phiên tăng, top 8); ▲▼ trong ô = đổi từ 30 điểm. Cache `kn_lb3` ({d, x, s}). Test: scratchpad `lb.js`.
+**Bản 3 cùng ngày (anh Khoa: "tập trung tìm ra các mã ấn tượng nhất, gọn, đúng insight"):** bỏ lưới cột theo ngành → 3 khung `#lbGrid`: **Mạnh nhất thị trường**
+(10 mã điểm cao nhất), **Đang bứt lên** (điểm ≥ 400, tăng ≥ 30 trong 5 phiên, top 10), **Ngành xếp theo sức mạnh** (mỗi ngành một dòng: hạng, điểm TB, đổi 5 phiên,
+số mã ≥ 500 / tổng, 4 mã mạnh nhất; bấm dòng mở cả ngành). Mỗi mã có 4 ô màu = điểm từng khung 20/50/100/200 phiên (`lbPhan`, ×4 rồi tô theo `LB_BANDS`): trái xanh phải nhạt
+= mới bứt lên. Dòng `#lbFocus`: số mã ≥ 500 và điểm TB so với 5 phiên trước. `x[mã]` thêm 4 điểm khung; cache `kn_lb4`. Điểm = Σ 4 khung (vị trí giá trong vùng cao–thấp 0–100 + MFI 0–100), tối đa 800.
 
 ## Tab Khối ngoại (12/11/2026, anh Khoa: "như FireAnt nhưng nhìn ra insight, đa chiều, sang")
 
