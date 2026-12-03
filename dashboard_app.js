@@ -713,42 +713,38 @@ try{var _el=document.getElementById('watchStrip');
 const LB_GOC = {
   "NGÂN HÀNG": ["VCB","BID","CTG","TCB","VPB","MBB","ACB","HDB","STB","SHB","LPB","TPB","MSB","VIB","SSB","EIB","OCB","NAB","NVB","KLB","BVB","VAB","ABB"],
   "CHỨNG KHOÁN": ["SSI","VIX","VND","VCI","HCM","SHS","TCX","VCK","VPX","MBS","CTS","ORS","BSI","FTS","BVS","DSE","VFS","LPS"],
-  "BĐS": ["VIC","VHM","VRE","KDH","NVL","TCH","DXG","VPI","CEO","DIG","PDR","NLG","HDC","KHG","VC3","KOS","TIG","TAL","DXS","NTL","KSF"],
+  "BĐS": ["VIC","VHM","VRE","SJS","KDH","NVL","TCH","DXG","VPI","CEO","DIG","PDR","NLG","HDC","KHG","VC3","KOS","TIG","TAL","DXS","NTL","KSF"],
   "BĐS KCN": ["KBC","IDC","BCM","VGC","GVR","SZC","SIP","IJC","PHR","DPR","GEL"],
   "XÂY DỰNG": ["CTD","VCG","CII","HUT","HHV","DPG","FCN","CTI","LCG","MST","CDC","HT1","KSB","BMP","NTP"],
   "THÉP": ["HPG","HSG","NKG","VGS","TVN","MSR"],
   "DẦU KHÍ": ["GAS","BSR","PLX","PVD","PVS","PVT","OIL","PVP"],
   "HÓA CHẤT": ["DGC","DCM","DPM","CSV","BFC","DDV","AAA"],
-  "ĐIỆN": ["POW","REE","GEX","GEE","PC1","HDG","NT2","TV2","BWE"],
+  "ĐIỆN": ["POW","REE","GEX","GEE","PC1","HDG","NT2","TV2","BWE","PPC"],
   "BÁN LẺ": ["MWG","FRT","PNJ","DGW","PET","DMX"],
-  "THỰC PHẨM": ["VNM","MSN","MCH","SAB","QNS","SBT","DBC","BAF","HAG","HNG","PAN","VHC","ANV","NAF"],
+  "THỰC PHẨM": ["VNM","MSN","MCH","SAB","QNS","SBT","KDC","DBC","BAF","HAG","HNG","PAN","VHC","ANV","NAF"],
   "VẬN TẢI": ["GMD","VSC","HAH","PHP","VTP"],
-  "HÀNG KHÔNG": ["VJC","HVN","ACV","VPL"],
+  "HÀNG KHÔNG": ["VJC","HVN","ACV","VPL","SCS"],
   "CÔNG NGHỆ": ["FPT","CMG","ELC","CTR","VGI"],
   "DỆT MAY": ["TCM","TNG","MSH","VGT"],
   "BẢO HIỂM": ["BVH","EVF","F88"],
-  "KHÁC": ["VEA","DHC","MZG","HHP","TDP","VTZ","DCL","TLG","HHS","VVS","CTF"]
+  "KHÁC": ["VEA","DHC","IMP","PTB","MZG","HHP","TDP","VTZ","DCL","TLG","HHS","VVS","CTF"]
 };
 const LB_VN30 = ["ACB","BID","BSR","CTG","FPT","GAS","GVR","HDB","HPG","LPB","MBB","MCH","MSN","MWG","SAB","SHB","SSB","SSI","STB","TCB","TCX","VCB","VHM","VIB","VIC","VJC","VNM","VPB","VPL","VRE"];
 /* 03/12/2026 (2) anh Khoa: "moi ngay chay tu dong, dung nhieu qua, nganh tot nhat len truoc, tap trung ma dang cai thien — mot man hinh".
-   Danh sach ma TU CAP NHAT moi ngay tu bang gia (dashboard_data.js): ma trong LB_GOC rot duoi nguong thanh khoan thi tu an,
-   ma moi dat nguong ma chua phan loai tay thi tu vao nhom theo nganh ICB (SEC_MAP). UPCoM khong co trong bang gia -> giu theo danh sach tay. */
-const LB_UPCOM = ['MSR','ACV','VGI','OIL','VEA','PHP','QNS','ABB','DDV','VGT','TVN','HNG','F88'];
+   Ma trong LB_GOC rot duoi nguong thanh khoan thi tu an, len lai thi tu hien (doc bang gia dashboard_data.js moi ngay). UPCoM khong co trong bang gia -> giu theo danh sach tay.
+   03/12/2026 (4) anh Khoa: "VC3, CTF... ban chat la ma bo cung, khong can — chi tap trung ma thi truong danh cho an toan".
+   -> KHONG tu them ma la chi vi thanh khoan cao (ma bo cung van co GTGD lon, loc bang so khong ra; VN100 / HNX30 cung lot KOS, VPI, VC3).
+      Ma moi muon vao bang phai them tay vao LB_GOC. LB_LOAI = ma bo cung / co dong co dac, khong hien du thanh khoan co cao
+      (5 ma dau = BO_CUNG cua he thong B*; con lai em xep theo nhan dinh, anh Khoa sua thi sua o day). */
+const LB_UPCOM = ['MSR','ACV','VGI','OIL','VEA','PHP','QNS','ABB','DDV','VGT','TVN'];
+const LB_LOAI = new Set(['DCL','VC3','SSB','KHG','VPI', 'CTF','KOS','TAL','KSF','VTZ','MZG','HHP','MST','CDC','VVS','TDP','NAF','TIG','VFS','KLB','HNG','F88']);
 const LB_NGUONG = 4000;      // GTGD TB20 toi thieu (trieu dong)
-const LB_ICB = { 'Ngân hàng':'NGÂN HÀNG', 'Dịch vụ tài chính':'CHỨNG KHOÁN', 'Dịch vụ Đầu tư Bất Động Sản':'BĐS', 'Xây dựng & Vật liệu':'XÂY DỰNG',
-  'Kim loại công nghiệp':'THÉP', 'Khai thác mỏ':'THÉP', 'Sản xuất dầu khí':'DẦU KHÍ', 'Dụng cụ, dịch vụ & Phân phối Dầu':'DẦU KHÍ',
-  'Hóa chất':'HÓA CHẤT', 'Điện lực':'ĐIỆN', 'Ga, nước & dịch vụ công cộng gia dụng':'ĐIỆN', 'Bán lẻ':'BÁN LẺ',
-  'Sản xuất thực phẩm':'THỰC PHẨM', 'Đồ uống':'THỰC PHẨM', 'Giao thông công nghiệp':'VẬN TẢI', 'Du lịch & Giải trí':'HÀNG KHÔNG',
-  'Phần mềm & Dịch vụ máy tính':'CÔNG NGHỆ', 'Viễn thông cố định':'CÔNG NGHỆ', 'Viễn thông di động':'CÔNG NGHỆ',
-  'Bảo hiểm phi nhân thọ':'BẢO HIỂM', 'Bảo hiểm nhân thọ':'BẢO HIỂM' };
 const LB_TOP = 6;            // moi nganh hien 6 ma manh nhat, con lai bam "+n ma"
 const LB_SECTORS = {};       // nhom dang dung (app-shell.js doc cung doi tuong nay)
 function lbNhom(){
-  const up = new Set(LB_UPCOM), da = new Set(), o = {};
-  Object.keys(LB_GOC).forEach(n => { o[n] = LB_GOC[n].filter(t => { da.add(t); const r = byT[t]; return up.has(t) || !!(r && r.val20 >= LB_NGUONG); }); });
-  ((SUM && SUM.rows) || []).forEach(r => { if (da.has(r.t) || !(r.val20 >= LB_NGUONG) || r.ma200 == null || !/^[A-Z0-9]{3}$/.test(r.t)) return;
-    o[LB_ICB[(SEC_MAP[r.t] || '').trim()] || 'KHÁC'].push(r.t); });
-  o['VN30'] = LB_VN30.slice();
+  const up = new Set(LB_UPCOM), o = {};
+  Object.keys(LB_GOC).forEach(n => { o[n] = LB_GOC[n].filter(t => { if (LB_LOAI.has(t)) return false; const r = byT[t]; return up.has(t) || !!(r && r.val20 >= LB_NGUONG); }); });
+  o['VN30'] = LB_VN30.filter(t => !LB_LOAI.has(t));
   Object.keys(LB_SECTORS).forEach(k => { delete LB_SECTORS[k]; }); Object.assign(LB_SECTORS, o);
   return o;
 }
