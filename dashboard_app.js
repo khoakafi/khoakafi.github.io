@@ -662,8 +662,8 @@ try{var _el=document.getElementById('watchStrip');
       + '#lbGrid .lbR em{font-style:normal;font-size:10px;font-weight:700;margin-left:auto;font-variant-numeric:tabular-nums;opacity:.9}#lbGrid .lbR em+span{margin-left:0;min-width:24px;text-align:right}'
       + '.lbLen{color:#128A3E}.lbXuong{color:#D93D42}'
       + '#lbGrid .lbThem{font-size:10px;color:var(--muted,#6B7280);text-align:center;padding:2px 0 0;cursor:pointer;user-select:none}#lbGrid .lbThem:hover{color:var(--green-dark)}'
-      + '#lbGrid .lbTopC{grid-column:1;grid-row:1 / span 2;border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}#lbGrid .lbTopC .lbR{padding-top:3px;padding-bottom:3px}'
-      + '#lbGrid .lbDb{grid-column:2}#lbGrid .lbDb.h1{grid-row:1}#lbGrid .lbDb.h2{grid-row:2}#lbGrid .lbTopC .lbHd span,#lbGrid .lbDb .lbHd span{color:var(--green-dark)}#lbGrid .lbDb{background:#F6FBF8}'
+      + '#lbGrid .lbTopC{grid-column:1;grid-row:1;border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}'
+      + '#lbGrid .lbDb.h1{grid-column:1;grid-row:2}#lbGrid .lbDb.h2{grid-column:2;grid-row:1}#lbGrid .lbTopC .lbHd span,#lbGrid .lbDb .lbHd span{color:var(--green-dark)}#lbGrid .lbDb{background:#F6FBF8}'
       + '#lbGrid .lbTrong{font-size:10.5px;color:#9CA3AF;padding:4px 4px}'
       + '@media(max-width:1150px){#lbGrid .lbTopC,#lbGrid .lbDb{grid-column:auto;grid-row:auto}#lbGrid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(124px,1fr);overflow-x:auto}}';
     document.head.appendChild(st);
@@ -860,8 +860,7 @@ function lbRender(daDo){
      TOP MANH NHAT (15 ma, cao 2 hang) | BUT LEN (hang 1) / TIEN VAO (hang 2). Chi tinh ma dang co trong bang (khong lay ma da loai con sot trong cache). */
   const o = r => { const b = lbBand(r.sm); return `background:${b.bg};color:${b.fg}${b.bg === '#FFFFFF' ? ';box-shadow:inset 0 0 0 1px var(--border)' : ''}`; };
   const tat = [...new Set(Object.values(NH).flat())].filter(t => lbScores[t] != null).map(t => { const x = lbX[t] || []; return { t, sm: lbScores[t], d5: x[0], kl: x[1], r5: x[2] }; });
-  const soTop = Math.floor(3.5 + 1.83 * LB_TOP);   // cot Top cao bang 2 hang nganh
-  const top = tat.slice().sort((a, b) => b.sm - a.sm).slice(0, soTop);
+  const top = tat.slice().sort((a, b) => b.sm - a.sm).slice(0, 10);   // anh Khoa 04/12: "Top manh nhat de top 10 thoi"
   // 03/12 toi: "But len" (diem >= 400, +30) khong co loi the, mua duoi con am (kafi-core research/tplus-lb). Anh Khoa: "phai dat 1 muc nao do — mua suc manh"
   // -> chi lay ma VUA LEN nhom Rat khoe: hom nay >= 600 va 5 phien truoc < 600 (kiem dinh: tu muc 600–650 moi co loi the, o T+10 / T+20).
   const len = tat.filter(r => r.d5 != null && r.sm >= 600 && r.sm - r.d5 < 600).sort((a, b) => b.sm - a.sm).slice(0, LB_TOP);
