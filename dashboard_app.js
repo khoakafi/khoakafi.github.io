@@ -739,7 +739,20 @@ const LB_VN30 = ["ACB","BID","BSR","CTG","FPT","GAS","GVR","HDB","HPG","LPB","MB
 const LB_UPCOM = ['MSR','ACV','VGI','OIL','VEA','PHP','QNS','ABB','DDV','VGT','TVN'];
 const LB_LOAI = new Set(['DCL','VC3','SSB','KHG','VPI', 'CTF','KOS','TAL','KSF','VTZ','MZG','HHP','MST','CDC','VVS','TDP','NAF','TIG','VFS','KLB','HNG','F88']);
 const LB_NGUONG = 4000;      // GTGD TB20 toi thieu (trieu dong)
-const LB_TOP = 6;            // moi nganh hien 6 ma manh nhat, con lai bam "+n ma"
+/* So dong moi nganh: toi thieu 6, tu tang cho bang DAY CHIEU CAO man hinh (anh Khoa 04/12: "nhin cut cut, sao khong de dai full trang").
+   lbSoDong() do tren DOM that sau khi ve: chieu cao con lai chia cho 2 hang nganh. Dien thoai (<= 1150px, vuot ngang) giu 6. */
+let LB_TOP = 6;
+function lbSoDong(grid){
+  try {
+    if ((window.innerWidth || 0) <= 1150) return 6;
+    const r = grid.querySelector('.lbCol:not(.lbTopC) .lbR'), hd = grid.querySelector('.lbCol:not(.lbTopC) .lbHd'); if (!r || !hd) return LB_TOP;
+    const nb = document.getElementById('nameBar'), duoi = nb && getComputedStyle(nb).display !== 'none' ? nb.offsetHeight : 0;
+    const tren = grid.getBoundingClientRect().top + (window.scrollY || 0);
+    const con = (window.innerHeight || 800) - tren - duoi - 34;          // 34 = le duoi cua the + khoang tho
+    const dong = r.offsetHeight + 1.5, coDinh = hd.offsetHeight + 5 + 18 + 12;   // dau cot + "+n ma" + le o
+    return Math.max(6, Math.min(16, Math.floor((con - 8 - 2 * coDinh) / (2 * dong))));
+  } catch(e){ return LB_TOP; }
+}
 const LB_SECTORS = {};       // nhom dang dung (app-shell.js doc cung doi tuong nay)
 function lbNhom(){
   const up = new Set(LB_UPCOM), o = {};
@@ -829,7 +842,7 @@ function lbTinhDiem(sang){
   });
   return { d, x };
 }
-function lbRender(){
+function lbRender(daDo){
   const grid = document.getElementById('lbGrid');
   if (!grid || !lbScores) return;
   const NH = lbNhom();
@@ -847,14 +860,15 @@ function lbRender(){
      TOP MANH NHAT (15 ma, cao 2 hang) | BUT LEN (hang 1) / TIEN VAO (hang 2). Chi tinh ma dang co trong bang (khong lay ma da loai con sot trong cache). */
   const o = r => { const b = lbBand(r.sm); return `background:${b.bg};color:${b.fg}${b.bg === '#FFFFFF' ? ';box-shadow:inset 0 0 0 1px var(--border)' : ''}`; };
   const tat = [...new Set(Object.values(NH).flat())].filter(t => lbScores[t] != null).map(t => { const x = lbX[t] || []; return { t, sm: lbScores[t], d5: x[0], kl: x[1], r5: x[2] }; });
-  const top = tat.slice().sort((a, b) => b.sm - a.sm).slice(0, 15);
+  const soTop = Math.floor(3.5 + 1.83 * LB_TOP);   // cot Top cao bang 2 hang nganh
+  const top = tat.slice().sort((a, b) => b.sm - a.sm).slice(0, soTop);
   // 03/12 toi: "But len" (diem >= 400, +30) khong co loi the, mua duoi con am (kafi-core research/tplus-lb). Anh Khoa: "phai dat 1 muc nao do — mua suc manh"
   // -> chi lay ma VUA LEN nhom Rat khoe: hom nay >= 600 va 5 phien truoc < 600 (kiem dinh: tu muc 600–650 moi co loi the, o T+10 / T+20).
   const len = tat.filter(r => r.d5 != null && r.sm >= 600 && r.sm - r.d5 < 600).sort((a, b) => b.sm - a.sm).slice(0, LB_TOP);
   const tien = tat.filter(r => r.kl != null && r.kl >= 1.3 && r.r5 != null && r.r5 > 0).sort((a, b) => b.kl - a.kl).slice(0, LB_TOP);
   const dau = (ten, phu, so) => `<div class="lbHd">${so ? `<u>${so}</u>` : ''}<div><span>${ten}</span><small>${phu}</small></div></div>`;
   const trong = '<div class="lbTrong">Chưa có mã nào đạt.</div>';
-  const cotTop = `<div class="lbCol lbTopC">${dau('TOP MẠNH NHẤT', '15 mã điểm cao nhất')}` + top.map((r, i) =>
+  const cotTop = `<div class="lbCol lbTopC">${dau('TOP MẠNH NHẤT', top.length + ' mã điểm cao nhất')}` + top.map((r, i) =>
     `<div class="lbR" onclick="openDetail('${r.t}')" style="${o(r)}"><b><u>${i + 1}</u>${r.t}</b>${mui(r.d5)}<span>${r.sm}</span></div>`).join('') + `</div>`;
   const cotLen = `<div class="lbCol lbDb h1" title="Mã vừa lên nhóm Rất khỏe: hôm nay từ 600 điểm, 5 phiên trước còn dưới 600. Số ở giữa = điểm tăng trong 5 phiên">${dau('MỚI RẤT KHỎE', 'vượt 600 trong 5 phiên')}` + (len.map(r =>
     `<div class="lbR" onclick="openDetail('${r.t}')" style="${o(r)}"><b>${r.t}</b><em>+${r.d5}</em><span>${r.sm}</span></div>`).join('') || trong) + `</div>`;
@@ -868,7 +882,11 @@ function lbRender(){
     return `<div class="lbCol">${dau(g.name, `TB <b>${Math.round(g.avg)}</b>${dl}`, g.xep ? ++rk : 0)}${body}`
       + (con > 0 ? `<div class="lbThem" data-n="${g.name}">${mo ? 'Thu gọn' : '+' + con + ' mã'}</div>` : '') + `</div>`;
   }).join('');
-  grid.querySelectorAll('.lbThem').forEach(e => { e.onclick = () => { lbMo[e.dataset.n] = !lbMo[e.dataset.n]; lbRender(); }; });
+  grid.querySelectorAll('.lbThem').forEach(e => { e.onclick = () => { lbMo[e.dataset.n] = !lbMo[e.dataset.n]; lbRender(true); }; });
+  // do chieu cao man hinh -> so dong moi nganh; doi thi ve lai dung 1 lan
+  if (!daDo) { const n = lbSoDong(grid); if (n !== LB_TOP) { LB_TOP = n; lbRender(true); return; } }
+  if (!window.__lbResize) { window.__lbResize = 1; let cho = null;
+    window.addEventListener('resize', () => { clearTimeout(cho); cho = setTimeout(() => { const v = document.getElementById('view-leader'); if (v && v.style.display !== 'none' && lbScores) lbRender(); }, 200); }); }
   const st = document.getElementById('lbStatus');
   if (st) st.textContent = lbStamp.replace(/\d+ mã$/, tat.length + ' mã');
 }

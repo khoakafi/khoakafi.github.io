@@ -509,6 +509,8 @@ thêm tay vào `LB_GOC`; tự động chỉ còn ẩn/hiện theo ngưỡng than
 (`dau(ten, phu, so)`: tên một dòng có cắt "…", dòng dưới "TB 364 ▲55"). **Test bố cục phải thử thêm font rộng**: `W=1440 RONG=1 node lb.js` (ép DejaVu Sans).
 Hai dòng chip tiêu điểm (`#lbFocus`) bỏ → thành 2 ô cùng kiểu ở cột thứ hai: **BỨT LÊN** (hàng 1) và **TIỀN VÀO** (hàng 2), mỗi ô 6 mã (`.lbDb`); lưới 2 + 9 cột.
 Ba cột đặc biệt chỉ tính mã đang có trong bảng (trước đó chip lấy cả mã đã loại còn sót trong cache: KLB, CTF, NAF). Số "N mã" ở góc phải tính lại lúc vẽ.
+**Bảng tự dài theo màn hình (04/12, anh Khoa: "nhìn cụt cụt, sao không để dài full trang"):** `LB_TOP` không còn cố định 6 — `lbSoDong(grid)` đo DOM sau khi vẽ
+(chiều cao còn lại ÷ 2 hàng ngành, 6–16 dòng), đổi thì vẽ lại một lần; cột Top = `3,5 + 1,83 × LB_TOP` mã; vẽ lại khi đổi cỡ cửa sổ. Điện thoại giữ 6. Test: `W=1440 HH=820 RONG=1 node lb.js`.
 
 **Hai cột "Bứt lên" / "Tiền vào" KHÔNG phải tín hiệu mua T+ (03/12/2026, kafi-core `research/tplus-lb/KET-QUA.md`):** mua mở cửa phiên sau, bán T+2: Bứt lên −0,18% so với
 mặt bằng (t −3,5, âm cả 2018–21 lẫn 2022–), Tiền vào ≈ 0, Top ≥ 550 ≈ 0, chưa trừ phí. Trạng thái Toàn cảnh quan trọng hơn chọn mã: mọi mã T+5 +0,91% khi Tích cực, −0,07% khi không.
