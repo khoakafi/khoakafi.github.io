@@ -1,0 +1,150 @@
+# Phản biện độc lập Họ 2 (pb_da.py)
+
+Phiên có dữ liệu: 2072 (2018-08-13 → 2026-12-04). Ngày đáo hạn: 99. Phiên sau đáo hạn: 99. Phiên liền sau lỗ dữ liệu: 3 (['2018-08-13', '2020-07-21', '2026-11-25']).
+Phiên thiếu nến (< 48): 15; thiếu nến 13:55/14:00/14:20: 0/1/1; thiếu 11:25/13:00: 3/0; không có ATC: 11.
+
+## G0 (tự viết): ATC hôm trước→đóng 9:25, vào mở 14:00, ra đóng 14:20
+
+Lệnh 1938 (mua 1122, bán 816)
+
+### phí 0.3
+- toan: n 1938 · điểm/lệnh -0.189 · tổng -366.7 · thô +0.111 · thắng 47.1% · sụt -528.1 · Sharpe -0.43 · bỏ5 -554.4 · p 0.245
+- hoc: n 1021 · điểm/lệnh -0.422 · tổng -430.6 · thô -0.122 · thắng 46.5% · sụt -484.7 · Sharpe -1.10 · bỏ5 -536.0 · p 0.723
+- kiem: n 913 · điểm/lệnh +0.068 · tổng +61.7 · thô +0.368 · thắng 47.8% · sụt -151.6 · Sharpe 0.14 · bỏ5 -124.5 · p 0.059
+
+### phí 0.5
+- toan: n 1938 · điểm/lệnh -0.389 · tổng -754.3 · thô +0.111 · thắng 44.4% · sụt -833.5 · Sharpe -0.89 · bỏ5 -941.0 · p 0.245
+- hoc: n 1021 · điểm/lệnh -0.622 · tổng -634.8 · thô -0.122 · thắng 43.1% · sụt -682.3 · Sharpe -1.62 · bỏ5 -739.2 · p 0.723
+- kiem: n 913 · điểm/lệnh -0.132 · tổng -120.9 · thô +0.368 · thắng 45.9% · sụt -234.1 · Sharpe -0.27 · bỏ5 -306.1 · p 0.059
+- theo năm: 2018 -46.9; 2019 -41.8; 2020 -36.0; 2021 -147.4; 2022 -362.7; 2023 -30.6; 2024 -107.8; 2025 +165.3; 2026 -146.4
+
+### phí 0.8
+- toan: n 1938 · điểm/lệnh -0.689 · tổng -1335.7 · thô +0.111 · thắng 42.1% · sụt -1389.7 · Sharpe -1.57 · bỏ5 -1520.9 · p 0.245
+- hoc: n 1021 · điểm/lệnh -0.922 · tổng -941.1 · thô -0.122 · thắng 40.3% · sụt -978.7 · Sharpe -2.40 · bỏ5 -1044.0 · p 0.723
+- kiem: n 913 · điểm/lệnh -0.432 · tổng -394.8 · thô +0.368 · thắng 44.1% · sụt -479.5 · Sharpe -0.88 · bỏ5 -578.5 · p 0.059
+- ngày đáo hạn: 96 lệnh, thô +1.051; còn lại +0.062
+- hoc: mua thô -0.265 (n 596), bán thô +0.079 (n 425); bỏ 10 lệnh thô tốt nhất: -0.312/lệnh
+- kiem: mua thô -0.154 (n 524), bán thô +1.070 (n 389); bỏ 10 lệnh thô tốt nhất: +0.046/lệnh
+- không đòi nến 13:55: 1938 lệnh (khác 0)
+
+## V1 (tự viết): mở 9:00→đóng 11:25, vào mở 13:00, ra đóng 14:20
+
+Lệnh 2044 (mua 1002, bán 1042)
+
+### phí 0.3
+- toan: n 2044 · điểm/lệnh +0.181 · tổng +369.1 · thô +0.481 · thắng 49.5% · sụt -425.8 · Sharpe 0.27 · bỏ5 +79.7 · p 0.023
+- hoc: n 1080 · điểm/lệnh +0.499 · tổng +538.9 · thô +0.799 · thắng 50.4% · sụt -130.1 · Sharpe 0.83 · bỏ5 +283.1 · p 0.003
+- kiem: n 960 · điểm/lệnh -0.170 · tổng -162.9 · thô +0.130 · thắng 48.4% · sụt -404.5 · Sharpe -0.24 · bỏ5 -416.7 · p 0.356
+
+### phí 0.5
+- toan: n 2044 · điểm/lệnh -0.019 · tổng -39.7 · thô +0.481 · thắng 48.4% · sụt -602.8 · Sharpe -0.03 · bỏ5 -328.1 · p 0.023
+- hoc: n 1080 · điểm/lệnh +0.299 · tổng +322.9 · thô +0.799 · thắng 49.2% · sụt -153.9 · Sharpe 0.50 · bỏ5 +68.1 · p 0.003
+- kiem: n 960 · điểm/lệnh -0.370 · tổng -354.9 · thô +0.130 · thắng 47.4% · sụt -563.7 · Sharpe -0.52 · bỏ5 -607.7 · p 0.356
+- theo năm: 2018 -15.2; 2019 +5.1; 2020 +61.1; 2021 +189.9; 2022 +82.0; 2023 -144.7; 2024 -47.7; 2025 -221.0; 2026 +50.8
+
+### phí 0.8
+- toan: n 2044 · điểm/lệnh -0.319 · tổng -652.9 · thô +0.481 · thắng 46.8% · sụt -871.2 · Sharpe -0.49 · bỏ5 -939.8 · p 0.023
+- hoc: n 1080 · điểm/lệnh -0.001 · tổng -1.1 · thô +0.799 · thắng 47.6% · sụt -189.6 · Sharpe -0.00 · bỏ5 -254.4 · p 0.003
+- kiem: n 960 · điểm/lệnh -0.670 · tổng -642.9 · thô +0.130 · thắng 45.7% · sụt -805.4 · Sharpe -0.94 · bỏ5 -894.2 · p 0.356
+- ngày đáo hạn: 99 lệnh, thô +1.217; còn lại +0.443
+- hoc: mua thô +0.455 (n 557), bán thô +1.165 (n 523); bỏ 10 lệnh thô tốt nhất: +0.400/lệnh
+- kiem: mua thô +0.759 (n 444), bán thô -0.411 (n 516); bỏ 10 lệnh thô tốt nhất: -0.311/lệnh
+
+# Độ nhạy cách hiểu (không chọn luật; chỉ xem kết luận có vững)
+
+## G0-a: đóng hôm trước = đóng nến 14:20 (không ATC)
+
+Lệnh 1953 (mua 1143, bán 810)
+
+### phí 0.5
+- toan: n 1953 · điểm/lệnh -0.484 · tổng -945.4 · thô +0.016 · thắng 44.1% · sụt -1128.0 · Sharpe -1.12 · bỏ5 -1125.1 · p 0.465
+- hoc: n 1033 · điểm/lệnh -0.685 · tổng -707.7 · thô -0.185 · thắng 42.7% · sụt -715.4 · Sharpe -1.80 · bỏ5 -810.8 · p 0.833
+- kiem: n 916 · điểm/lệnh -0.261 · tổng -239.1 · thô +0.239 · thắng 45.6% · sụt -435.5 · Sharpe -0.54 · bỏ5 -416.0 · p 0.169
+- theo năm: 2018 -115.7; 2019 -74.5; 2020 -53.4; 2021 -202.7; 2022 -261.4; 2023 -26.7; 2024 -333.9; 2025 +89.8; 2026 +33.1
+- ngày đáo hạn: 97 lệnh, thô +0.574; còn lại -0.013
+- hoc: mua thô -0.325 (n 622), bán thô +0.027 (n 411); bỏ 10 lệnh thô tốt nhất: -0.378/lệnh
+- kiem: mua thô -0.251 (n 519), bán thô +0.879 (n 397); bỏ 10 lệnh thô tốt nhất: -0.067/lệnh
+
+## G0-b: GIỮ phiên sau đáo hạn (sai: basis nhảy) — chỉ để thấy ảnh hưởng
+
+Lệnh 2037 (mua 1169, bán 868)
+
+### phí 0.5
+- toan: n 2037 · điểm/lệnh -0.407 · tổng -829.0 · thô +0.093 · thắng 44.5% · sụt -893.1 · Sharpe -0.96 · bỏ5 -1015.7 · p 0.248
+- hoc: n 1073 · điểm/lệnh -0.591 · tổng -634.1 · thô -0.091 · thắng 43.6% · sụt -682.2 · Sharpe -1.59 · bỏ5 -738.5 · p 0.687
+- kiem: n 960 · điểm/lệnh -0.204 · tổng -196.3 · thô +0.296 · thắng 45.5% · sụt -279.9 · Sharpe -0.43 · bỏ5 -381.5 · p 0.105
+- theo năm: 2018 -37.2; 2019 -50.0; 2020 -21.4; 2021 -173.1; 2022 -352.4; 2023 -43.6; 2024 -120.6; 2025 +114.9; 2026 -145.6
+- ngày đáo hạn: 96 lệnh, thô +1.051; còn lại +0.046
+- hoc: mua thô -0.276 (n 619), bán thô +0.161 (n 454); bỏ 10 lệnh thô tốt nhất: -0.271/lệnh
+- kiem: mua thô -0.191 (n 548), bán thô +0.943 (n 412); bỏ 10 lệnh thô tốt nhất: -0.012/lệnh
+
+## G0-c: lợi suất VN30 chỉ số (ATC hôm trước→9:30), giữ cả phiên sau đáo hạn, từ 05/2020
+
+Lệnh 1589 (mua 930, bán 659)
+
+### phí 0.5
+- toan: n 1589 · điểm/lệnh -0.511 · tổng -812.5 · thô -0.011 · thắng 44.1% · sụt -980.1 · Sharpe -0.97 · bỏ5 -996.4 · p 0.532
+- hoc: n 621 · điểm/lệnh -0.862 · tổng -535.5 · thô -0.362 · thắng 42.5% · sụt -564.3 · Sharpe -1.49 · bỏ5 -645.0 · p 0.911
+- kiem: n 964 · điểm/lệnh -0.304 · tổng -293.2 · thô +0.196 · thắng 44.9% · sụt -475.4 · Sharpe -0.64 · bỏ5 -470.1 · p 0.233
+- theo năm: 2018 +0.0; 2019 +0.0; 2020 -96.9; 2021 -189.7; 2022 -248.9; 2023 +15.4; 2024 -300.1; 2025 +48.4; 2026 -40.7
+- ngày đáo hạn: 75 lệnh, thô +0.667; còn lại -0.045
+- hoc: mua thô -0.561 (n 363), bán thô -0.083 (n 258); bỏ 10 lệnh thô tốt nhất: -0.699/lệnh
+- kiem: mua thô -0.269 (n 566), bán thô +0.856 (n 398); bỏ 10 lệnh thô tốt nhất: -0.102/lệnh
+
+## G0-d: lợi suất mở 9:00→đóng 9:25 (bỏ qua đêm)
+
+Lệnh 2031 (mua 1052, bán 979)
+
+### phí 0.5
+- toan: n 2031 · điểm/lệnh -0.317 · tổng -644.8 · thô +0.183 · thắng 46.6% · sụt -960.7 · Sharpe -0.74 · bỏ5 -822.2 · p 0.104
+- hoc: n 1074 · điểm/lệnh -0.353 · tổng -378.9 · thô +0.147 · thắng 46.5% · sụt -410.8 · Sharpe -0.95 · bỏ5 -475.7 · p 0.202
+- kiem: n 953 · điểm/lệnh -0.280 · tổng -267.3 · thô +0.220 · thắng 46.8% · sụt -586.2 · Sharpe -0.58 · bỏ5 -444.2 · p 0.200
+- theo năm: 2018 -9.5; 2019 -16.9; 2020 -111.0; 2021 -102.9; 2022 -138.6; 2023 -203.3; 2024 -136.8; 2025 +5.6; 2026 +68.6
+- ngày đáo hạn: 96 lệnh, thô +1.292; còn lại +0.127
+- hoc: mua thô -0.099 (n 585), bán thô +0.441 (n 489); bỏ 10 lệnh thô tốt nhất: -0.025/lệnh
+- kiem: mua thô -0.282 (n 465), bán thô +0.697 (n 488); bỏ 10 lệnh thô tốt nhất: -0.080/lệnh
+
+## V1-b: lợi suất mở 9:00→đóng 13:55, vào mở 14:00
+
+Lệnh 2052 (mua 1059, bán 993)
+
+### phí 0.5
+- toan: n 2052 · điểm/lệnh +0.245 · tổng +502.4 · thô +0.745 · thắng 50.8% · sụt -211.6 · Sharpe 0.58 · bỏ5 +328.8 · p 0.001
+- hoc: n 1083 · điểm/lệnh +0.207 · tổng +223.7 · thô +0.707 · thắng 50.1% · sụt -119.9 · Sharpe 0.56 · bỏ5 +105.4 · p 0.001
+- kiem: n 965 · điểm/lệnh +0.272 · tổng +262.3 · thô +0.772 · thắng 51.4% · sụt -211.6 · Sharpe 0.57 · bỏ5 +95.7 · p 0.001
+- theo năm: 2018 +41.6; 2019 -35.9; 2020 +102.2; 2021 +79.9; 2022 +35.9; 2023 +121.5; 2024 +38.3; 2025 +149.5; 2026 -30.6
+- ngày đáo hạn: 99 lệnh, thô +2.034; còn lại +0.679
+- hoc: mua thô +0.454 (n 557), bán thô +0.974 (n 526); bỏ 10 lệnh thô tốt nhất: +0.508/lệnh
+- kiem: mua thô +0.254 (n 500), bán thô +1.329 (n 465); bỏ 10 lệnh thô tốt nhất: +0.493/lệnh
+
+# Đối chiếu 5 phút ↔ 1 phút (nhãn nến = giờ mở)
+- mở 14:00: 1945 phiên so được, lệch > 0,05 điểm: 1, lệch TB tuyệt đối 0.000
+- đóng 14:20 (5p) vs đóng 14:24 (1p): 1943 phiên so được, lệch > 0,05 điểm: 1, lệch TB tuyệt đối 0.000
+- mở 13:00: 1945 phiên so được, lệch > 0,05 điểm: 0, lệch TB tuyệt đối 0.000
+- đóng 11:25 vs 11:29: 1942 phiên so được, lệch > 0,05 điểm: 0, lệch TB tuyệt đối 0.000
+- đóng 9:25 vs 9:29: 1943 phiên so được, lệch > 0,05 điểm: 4, lệch TB tuyệt đối 0.000
+- G0 giá 1 phút hoc: n 1022, thô -0.119, sau phí 0,5 -0.619
+- G0 giá 1 phút kiem: n 793, thô +0.431, sau phí 0,5 -0.069
+- V1 giá 1 phút hoc: n 1079, thô +0.786, sau phí 0,5 +0.286
+- V1 giá 1 phút kiem: n 835, thô +0.078, sau phí 0,5 -0.422
+
+# Độ nhạy giờ vào (G0): vào mở 13:55 / 14:05; V1: vào mở 13:05
+- G0 vào mở 13:55: học thô +0.064, kiểm thô +0.433
+- G0 vào mở 14:05: học thô -0.057, kiểm thô +0.327
+- V1 vào mở 13:05: học thô +0.548, kiểm thô +0.178
+
+# Holm (2 phép thử, p placebo kiểm, phí 0,5)
+- p thô G0 0.059, V1 0.362 → Holm 0.118, 0.362
+
+# Bootstrap khối 20 ngày, kiểm, điểm thô TB (khoảng 95%)
+- G0: TB +0.368, 95% [-0.121, +0.846]
+- V1: TB +0.130, 95% [-0.501, +0.625]
+
+# Họ hàng của V1-b (hậu kiểm, chọn sau khi thấy số)
+- V1-b trễ 1 nến (vào mở 14:05): hoc n 1084 thô +0.731; kiem n 965 thô +0.554
+- mở 9:00→đóng 13:25, vào 13:30: hoc n 1084 thô +0.597; kiem n 960 thô +0.994
+- mở 13:00→đóng 13:55, vào 14:00: hoc n 1086 thô +0.658; kiem n 963 thô +1.028
+- mở 13:30→đóng 13:55, vào 14:00 (nửa giờ áp chót kiểu GHLZ): hoc n 1074 thô +0.519; kiem n 954 thô +0.463
+- V1-b giá 1 phút: hoc n 1084 thô +0.704; kiem n 839 thô +0.768
+- V1-b bỏ ngày đáo hạn: học thô +0.656, kiểm thô +0.688
+- Dữ liệu: 5 phút thiếu nến so với 1 phút ở 2020-07-28, 2021-02-26 (mất 14:05–14:25, không ATC), 2023-12-08, 2024-09-19, 2024-12-23, 2025-08-25.
