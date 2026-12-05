@@ -1,0 +1,23 @@
+name: Phai sinh - tai nen 1 phut (chi chay tren nhanh nghien cuu, khong dong vao web)
+on:
+  push:
+    branches: [claude/vigilant-albattani-2mwupw]
+    paths: [scripts/phai-sinh/tai.mjs, .github/workflows/phai-sinh-tai.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: phai-sinh-tai, cancel-in-progress: true }
+jobs:
+  tai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: node scripts/phai-sinh/tai.mjs
+      - name: Ghi du lieu vao chinh nhanh nay
+        run: |
+          git config user.name "kafi-research" && git config user.email "research@kafi.local"
+          git add -f data/phai-sinh/*.json.gz && git commit -qm "phai sinh: nen 1 phut Entrade $(date -u +%Y-%m-%d)"
+          for k in 1 2 3 4; do git pull -q --rebase origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break; sleep $((k*5)); done
