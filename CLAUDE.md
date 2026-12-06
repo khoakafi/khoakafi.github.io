@@ -456,6 +456,8 @@ Anh Khoa: "move watchlist xuống, để dọc thay vì ngang; ↑↓ chuyển m
   Dải ngang `#watchStrip` vẫn ở DOM (ẩn bằng CSS trên máy tính, điện thoại vẫn dùng); thứ tự cột dọc = thứ tự dải ngang (`knWlDs`). `knVeWl()` vẽ lại mỗi 5 giây + khi đổi mã.
 - **Phím** (chỉ ở tab Chi tiết mã, không gõ trong ô nhập): ↑ ↓ mã trước/sau trong watchlist (nạp trước 2 mã mỗi phía); **D / W / M** khung ngày/tuần/tháng; **H hoặc Ctrl+H** đường ngang
   (không dùng Cmd+H — macOS ẩn cửa sổ); Delete xoá nét đang chọn; Esc bỏ. **Chưa làm "gõ mã là nhảy mã"** — nếu làm thì D/W/M phải đổi phím (trùng chữ cái đầu mã).
+- **Ctrl/Cmd + “+” / “−”** (và phím + − trần, bàn phím số) = phóng to / thu nhỏ CHART 20% mỗi lần, neo mép phải (07/12, anh Khoa: "bấm Ctrl + như Ami thì nó zoom cả web"): `preventDefault` ở tab Chi tiết mã
+  khi không gõ trong ô nhập; tab khác và Ctrl/Cmd+0 vẫn là zoom trang của trình duyệt. Test: scratchpad `zm.js`.
 - **Giữ độ phóng:** `localStorage.kn_zoom` = số nến đang xem, ghi 300 ms sau khi người dùng đổi (bỏ qua 900 ms đầu lúc dựng chart); đổi mã neo về nến mới nhất với đúng số nến đó.
 - **D/W/M:** `curOhlc` toàn cục LUÔN là nến ngày (tín hiệu, KPI, nhịp giá sống). Chart vẽ bằng `proOh`: `loadProChart()` → `loadProChart0(curOhlc)` — tham số **che** biến toàn cục nên phần vẽ
   không phải sửa. `knGop(oh, tf)` gộp tuần (bắt đầu thứ Hai) / tháng, thời điểm nến = phiên CUỐI của kỳ (nên tra P/E, P/B theo ngày vẫn trúng). Hàm NGOÀI `loadProChart0` mà dùng chỉ số nến

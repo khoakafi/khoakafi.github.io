@@ -669,6 +669,15 @@ function knVeWl(){
 /* Phim ↑ ↓ : sang ma truoc / sau trong watchlist (chi khi dang o tab Chi tiet ma, khong go trong o nhap) */
 document.addEventListener('keydown', function(e){
   try {
+    /* Ctrl/Cmd + "+" / "−" (va phim + − tran) = phong to / thu nho CHART nhu AmiBroker, khong de trinh duyet phong ca trang (07/12/2026, anh Khoa).
+       Chi chan khi dang o tab Chi tiet ma va khong go trong o nhap; Ctrl/Cmd + 0 van la dua trang ve 100% cua trinh duyet. */
+    { const k = e.key, to = (k === '+' || k === '=' || e.code === 'NumpadAdd') ? 1 : (k === '-' || k === '_' || e.code === 'NumpadSubtract') ? -1 : 0;
+      if (to && !e.altKey) { const tg0 = (e.target && e.target.tagName) || '', v0 = document.getElementById('view-detail');
+        if (!/INPUT|TEXTAREA|SELECT/.test(tg0) && v0 && v0.style.display !== 'none' && proChart && curOhlc) {
+          e.preventDefault(); e.stopPropagation();
+          const ts = proChart.timeScale(), r = ts.getVisibleLogicalRange();
+          if (r) { const b = r.to - r.from, moi = Math.max(20, Math.min(4000, to > 0 ? b * 0.8 : b * 1.25)); ts.setVisibleLogicalRange({ from: r.to - moi, to: r.to }); }
+          return; } } }
     if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
     const tf = { d: 'D', w: 'W', m: 'M' }[String(e.key || '').toLowerCase()];
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && !tf) return;
