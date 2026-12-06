@@ -2475,6 +2475,9 @@ function knTlIdx(d){ const ts = curOhlc.t; let lo = 0, hi = ts.length - 1; if (d
   while (lo < hi) { const m = (lo + hi + 1) >> 1; if (ts[m] <= d.t) lo = m; else hi = m - 1; } return lo; }
 function knTlTu(l, p){ const n = curOhlc.t.length - 1, i = Math.round(l), c = Math.max(0, Math.min(n, i)); return { t: curOhlc.t[c], o: i > n ? i - n : 0, p: +(+p).toFixed(2) }; }
 function knTlXY(d){ try { const x = proChart.timeScale().logicalToCoordinate(knTlIdx(d)), y = proCandle.priceToCoordinate(d.p); return (x == null || y == null) ? null : [x, y]; } catch(e){ return null; } }
+/* Vung duoc ve = phan nen cua chart, KHONG gom truc gia ben phai / truc thoi gian (06/12/2026: duong xu huong co dau mut nam ngoai khung
+   nhin -> net ve de len truc gia, "bung ra khoi man hinh"). */
+function knVungVe(w, h){ let wp = w - 60, hp = h; try { const ts = proChart.timeScale(); const a = ts.width(); if (a > 0 && a <= w) wp = a; const b = ts.height(); if (b > 0 && b < h) hp = h - b; } catch(e){} return [wp, hp]; }
 function knVeTl(){
   try {
     const px = document.getElementById('proPx'); if (!px || !proChart || !curOhlc) return;
@@ -2485,18 +2488,24 @@ function knVeTl(){
     const g = cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,w,h);
     const T = window.__knTl; px.style.cursor = (T.on || window.__knDo.on) ? 'crosshair' : '';
     const ds = knTlDoc(curT); if (T.on && T.a && T.b) ds.push({a: T.a, b: T.b});
-    const wR = w - 60; let del = document.getElementById('knTlDel');
-    ds.forEach((L, i) => {
+    const [wP, hP] = knVungVe(w, h); let del = document.getElementById('knTlDel');
+    g.save(); g.beginPath(); g.rect(0, 0, wP, hP); g.clip();
+    try { ds.forEach((L, i) => {
       const A = knTlXY(L.a), B = knTlXY(L.b); if (!A || !B) return; const sel = i === T.sel;
       g.strokeStyle = '#1F4FD8'; g.lineWidth = sel ? 2.6 : 1.6; g.setLineDash([]);
       g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(B[0], B[1]); g.stroke();
       if (sel) { g.fillStyle = '#fff'; g.strokeStyle = '#1F4FD8'; g.lineWidth = 1.6; [A, B].forEach(P => { g.beginPath(); g.rect(P[0] - 4, P[1] - 4, 8, 8); g.fill(); g.stroke(); }); }
-    });
+    }); } finally { g.restore(); }
     const L = T.sel != null ? knTlDoc(curT)[T.sel] : null, A = L && knTlXY(L.a), B = L && knTlXY(L.b);
     if (A && B) { if (!del) { del = document.createElement('button'); del.id = 'knTlDel'; del.type = 'button'; del.title = 'Xoá đường này (Delete)'; del.textContent = '×';
         del.onmousedown = e => e.stopPropagation(); del.onclick = e => { e.stopPropagation(); knTlXoa(); }; }
       if (del.parentNode !== px) px.appendChild(del);
-      del.style.left = Math.max(2, Math.min(w - 26, (A[0] + B[0]) / 2 + 10)) + 'px'; del.style.top = Math.max(2, Math.min(h - 26, (A[1] + B[1]) / 2 - 28)) + 'px'; del.style.display = '';
+      // nut x dat o giua DOAN DANG THAY (cat theo vung ve), khong chay ra truc gia
+      const kep = (P, Q) => { let t0 = 0, t1 = 1; const dx = Q[0] - P[0], dy = Q[1] - P[1];
+        [[-dx, P[0]], [dx, wP - P[0]], [-dy, P[1]], [dy, hP - P[1]]].forEach(([p, q]) => { if (p === 0) { if (q < 0) t0 = 2; return; } const r = q / p; if (p < 0) t0 = Math.max(t0, r); else t1 = Math.min(t1, r); });
+        return t0 > t1 ? null : [P[0] + (t0 + t1) / 2 * dx, P[1] + (t0 + t1) / 2 * dy]; };
+      const M = kep(A, B) || [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2];
+      del.style.left = Math.max(2, Math.min(wP - 26, M[0] + 10)) + 'px'; del.style.top = Math.max(2, Math.min(hP - 26, M[1] - 28)) + 'px'; del.style.display = '';
     } else if (del) del.style.display = 'none';
   } catch(e){}
 }
@@ -2911,6 +2920,8 @@ function loadProChart(){
       const x1 = ts.logicalToCoordinate(D.a.l), x2 = ts.logicalToCoordinate(D.b.l), y1 = proCandle.priceToCoordinate(D.a.p), y2 = proCandle.priceToCoordinate(D.b.p);
       if (x1 == null || x2 == null || y1 == null || y2 == null) return;
       const pct = (D.b.p / D.a.p - 1) * 100, len = pct >= 0, mau = len ? '#18A34B' : '#F23645';
+      const [wP, hP] = knVungVe(w, h); g.save(); g.beginPath(); g.rect(0, 0, wP, hP); g.clip();
+      try {
       g.fillStyle = len ? 'rgba(24,163,75,.12)' : 'rgba(242,54,69,.12)';
       g.fillRect(Math.min(x1,x2), Math.min(y1,y2), Math.abs(x2-x1), Math.abs(y2-y1));
       g.strokeStyle = mau; g.lineWidth = 1.5; g.setLineDash([]);
@@ -2924,10 +2935,11 @@ function loadProChart(){
       const t2 = Math.abs(n) + ' phiên · ' + D.a.p.toFixed(2) + ' → ' + D.b.p.toFixed(2);
       g.font = '600 12.5px Inter, sans-serif'; const bw = Math.max(g.measureText(t1).width, g.measureText(t2).width) + 18, bh = 40;
       let bx = xm - bw/2, by = len ? Math.min(y1,y2) - bh - 6 : Math.max(y1,y2) + 6;
-      bx = Math.max(4, Math.min(w - bw - 4, bx)); by = Math.max(4, Math.min(h - bh - 4, by));
+      bx = Math.max(4, Math.min(wP - bw - 4, bx)); by = Math.max(4, Math.min(hP - bh - 4, by));
       g.fillStyle = mau; g.beginPath(); if (g.roundRect) g.roundRect(bx, by, bw, bh, 6); else g.rect(bx, by, bw, bh); g.fill();
       g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
       g.fillText(t1, bx + bw/2, by + 13); g.font = '500 11.5px Inter, sans-serif'; g.fillText(t2, bx + bw/2, by + 28);
+      } finally { g.restore(); }
     } catch(e){}
   };
   window.__knVeDo = veDo;

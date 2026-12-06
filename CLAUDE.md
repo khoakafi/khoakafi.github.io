@@ -443,6 +443,12 @@ các khung phụ, khung dưới cùng mang trục thời gian). Số: VNDirect `
 (theo ngày, từ 12/2017; P/E cũ trước giữa 2022 dùng BCTC trước ngày công bố — chỉ để xem). Phiên VNDirect chưa có số (hôm nay) → quy theo giá.
 Vạch đứt "TB nN" = trung bình ≤ 5 năm (tham chiếu, không phải tín hiệu). Cache `KN_DG` trong bộ nhớ, chỉ lưu khi tải được. Test: scratchpad `pepb-test.js`. **Chuỗi phải đủ mọi nến** (phiên chưa có số = `{time}` trống), vì các khung đồng bộ theo logical range (thứ tự nến) — lọc bỏ null làm lệch mấy năm (04/11, HDG).
 
+## Nét vẽ trên chart (đường xu hướng, thước đo) — 06/12/2026
+
+Lớp vẽ `#proTlCv` / `#proDoCv` phủ cả `#proPx` (gồm trục giá bên phải). Đường có đầu mút nằm ngoài khung nhìn (sau nến cuối, trước dữ liệu) trước đây vẽ đè lên trục giá
+("bung ra khỏi màn hình"). Nay mọi nét cắt theo `knVungVe(w, h)` = phần nền (`timeScale().width()` × chiều cao trừ trục thời gian); nút × đặt giữa **đoạn đang thấy**.
+Test: scratchpad `tl3.js` (đường có đầu B lệch 120 nến về tương lai → 0 điểm ảnh trong vùng trục giá).
+
 ## Số hiệu suất B★ tính ở đâu
 
 `bstar_books.js` chỉ nướng sẵn đường đến hết năm trước (`BSTAR_CURVE.end`). Phần năm nay `bstarCurve()`
