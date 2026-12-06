@@ -2,9 +2,14 @@
 import gzip, json, math, datetime as dt
 from collections import defaultdict
 
+NHAY = {}
 def nap(thu_muc):
     r = lambda f: json.load(gzip.open(f'{thu_muc}/{f}'))
+    import os
+    if os.path.exists(f'{thu_muc}/nhay_gia.json.gz'): NHAY.update({k: v['nh'] for k, v in r('nhay_gia.json.gz')['d'].items()})
+    else: print('!! chua co nhay_gia.json.gz -> chi dung su kien tu 2022')
     return r('bctc.json.gz'), r('su_kien.json.gz'), r('gia.json.gz')
+def thuong(sk, t): return he_so_thuong(sk.get(t, []), NHAY.get(t))
 
 def ngay(s): return dt.date.fromisoformat(s)
 def ts_ngay(s): return int(dt.datetime(*map(int, s.split('-')), tzinfo=dt.timezone.utc).timestamp())
@@ -28,11 +33,14 @@ def quy_tu_dong(rows, codes_np=(23000, 23003)):
             o['pub'] = (cuoi_quy(*k) + dt.timedelta(days=30)).isoformat()
     return out
 
-def he_so_thuong(sk):
-    """[(ngay GDKHQ, he so)] tu su kien STOCKDIV/KINDDIV (ty le 100:x)."""
+def he_so_thuong(sk, nh=None, h_min=1.04):
+    """[(ngay GDKHQ, he so)]: su kien STOCKDIV/KINDDIV (ty le 100:x, VNDirect chi co tu 2022)
+    + buoc nhay he so dieu chinh gia close/adClose >= h_min (thuong CP; co tuc tien thuong < 4%) cho giai doan truoc."""
     out = []
     for typ, d, ratio, note in sk:
         if ratio and ratio > 0 and len(d) == 10: out.append((ngay(d), 1 + ratio/100))
+    for d, h in (nh or []):
+        if h >= h_min and not any(abs((ngay(d) - x).days) <= 5 for x, _ in out): out.append((ngay(d), h))
     return sorted(set(out))
 
 def pha_loang(qs, thuong, nguong=0.03):

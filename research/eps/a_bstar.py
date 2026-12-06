@@ -13,7 +13,7 @@ khop_x = 0; ds_x = set()
 for t, b in bc['d'].items():
     if t not in gia: continue
     qe = E.quy_tu_dong(b['eng']); qd = E.quy_tu_dong(b['du'])
-    f, tk = E.pha_loang(qd, E.he_so_thuong(sk.get(t, []))); tk_all.update(tk)
+    f, tk = E.pha_loang(qd, E.thuong(sk, t)); tk_all.update(tk)
     for k in qe:
         if not qe[k]['co']: continue
         a = E.npy_lnst(qe, k)
@@ -56,6 +56,6 @@ for ten in ('eps', 'tho'):
     allp = [x[2]*100 for x in ket['lnst']]; random.seed(1); hon = 0; B = 2000
     for _ in range(B):
         sm = sum(random.sample(allp, len(pm))) if pm else 0
-        hon += (-sm) >= (-sum(pm))  # mat deal ngau nhien it nhat cung tot nhu mat deal nay
+        hon += sm >= sum(pm)  # bo ngau nhien cung so deal ma mat nhieu lai bang/hon
     print(f'  thay doi tong lai: {delta:+.1f} diem % | deal mat TB {sum(pm)/max(1,len(pm)):+.2f}% | deal them TB {sum(pt)/max(1,len(pt)):+.2f}%')
-    print(f'  bootstrap: mat {len(pm)} deal ngau nhien tot hon hoac bang mat nhom nay: p={hon/B:.3f}')
+    print(f'  bootstrap: bo ngau nhien {len(pm)} deal mat lai >= nhom EPS bo: {hon/B:.3f} (nho = EPS bo trung deal tot mot cach bat thuong; 1-p nho = EPS bo dung deal xau)')

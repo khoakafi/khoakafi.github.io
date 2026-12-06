@@ -17,7 +17,7 @@ ev = []
 for t, b in bc['d'].items():
     if t not in gia: continue
     qe = E.quy_tu_dong(b['eng']); qd = E.quy_tu_dong(b['du'])
-    f, _ = E.pha_loang(qd, E.he_so_thuong(sk.get(t, [])))
+    f, _ = E.pha_loang(qd, E.thuong(sk, t))
     ts = gia[t]['t']
     for k in qd:
         if k[0] < 2014 or not qd[k]['co']: continue
