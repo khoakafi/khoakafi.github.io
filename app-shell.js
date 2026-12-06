@@ -915,7 +915,7 @@
   function applyRange(){
     var K = KN(); var ch = K && K.proChart; if (!ch || !K.curOhlc) return;
     try {
-      var n = K.curOhlc.t.length;
+      var n = (K.proOh || K.curOhlc).t.length;
       /* chừa ~8 nến trống bên trái để nhãn Mua/B★ không bị logo TradingView che */
       if (rangeN >= 9999) ch.timeScale().setVisibleLogicalRange({ from: -8, to: n + 2 });
       else ch.timeScale().setVisibleLogicalRange({ from: n - rangeN - 8, to: n + 2 });

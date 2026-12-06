@@ -660,9 +660,12 @@ function knVeWl(){
 /* Phim ↑ ↓ : sang ma truoc / sau trong watchlist (chi khi dang o tab Chi tiet ma, khong go trong o nhap) */
 document.addEventListener('keydown', function(e){
   try {
-    if ((e.key !== 'ArrowDown' && e.key !== 'ArrowUp') || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+    const tf = { d: 'D', w: 'W', m: 'M' }[String(e.key || '').toLowerCase()];
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && !tf) return;
     const tg = (e.target && e.target.tagName) || ''; if (/INPUT|TEXTAREA|SELECT/.test(tg)) return;
     const v = document.getElementById('view-detail'); if (!v || v.style.display === 'none' || !curT) return;
+    if (tf) { if (curOhlc) { e.preventDefault(); knDoiTF(tf); } return; }       // phim D / W / M = khung ngay / tuan / thang
     const ds = knWlDs(); if (!ds.length) return;
     e.preventDefault();
     const i = ds.indexOf(curT), j = i < 0 ? 0 : Math.max(0, Math.min(ds.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)));
@@ -2498,7 +2501,9 @@ function knVeTools(){
     tl: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19 19 5"/><circle cx="5" cy="19" r="2.2" fill="currentColor"/><circle cx="19" cy="5" r="2.2" fill="currentColor"/></svg>',
     hl: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h18"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/></svg>',
     do: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/></svg>'};
-  box.innerHTML = DS.map(d => `<button type="button" data-k="${d[0]}" class="knTool${KN_IND[d[0]] ? ' on' : ''}" style="--m:${d[2]}" title="${d[3]}">${d[1]}<i></i></button>`).join('')
+  box.innerHTML = [['D', 'Nến ngày (phím D)'], ['W', 'Nến tuần (phím W)'], ['M', 'Nến tháng (phím M)']].map(d => `<button type="button" data-k="tf${d[0]}" class="knTool knTf${KN_TF === d[0] ? ' act' : ''}" title="${d[1]}">${d[0]}</button>`).join('')
+    + '<span class="knSep"></span>'
+    + DS.map(d => `<button type="button" data-k="${d[0]}" class="knTool${KN_IND[d[0]] ? ' on' : ''}" style="--m:${d[2]}" title="${d[3]}">${d[1]}<i></i></button>`).join('')
     + '<span class="knSep"></span>'
     + `<button type="button" data-k="tl" class="knTool knIco${window.__knTl.on ? ' act' : ''}" title="Kẻ đường xu hướng: giữ chuột kéo từ điểm A tới điểm B. Bấm vào đường để chọn, Delete để xoá.">${ico.tl}</button>`
     + `<button type="button" data-k="hl" class="knTool knIco${window.__knTl.h ? ' act' : ''}" title="Đường ngang (phím H hoặc Ctrl+H): bấm vào mức giá cần kẻ. Kéo để dời, Delete để xoá.">${ico.hl}</button>`
@@ -2508,13 +2513,14 @@ function knVeTools(){
       + '.knTool{position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:24px;padding:0;border:0;border-radius:6px;background:none;color:#8A93A0;font:700 9.5px/1 Inter,sans-serif;letter-spacing:-.2px;cursor:pointer}'
       + '.knTool i{position:absolute;left:6px;right:6px;bottom:2px;height:2px;border-radius:2px;background:transparent}.knTool.on{color:#1F2937;background:#EEF1F5}.knTool.on i{background:var(--m)}'
       + '.knTool:hover{background:#EEF1F5;color:#1F2937}.knTool.knIco.act{background:#18A34B;color:#fff}'
-      + '.knSep{height:1px;background:#E1E6EB;margin:3px 2px}'
+      + '.knSep{height:1px;background:#E1E6EB;margin:3px 2px}.knTool.knTf{font-size:11px}.knTool.knTf.act{background:#1F2937;color:#fff}'
       + '#proK.coRsi{height:auto!important}'
       + '#knTlDel{position:absolute;z-index:8;width:22px;height:22px;border-radius:50%;border:1px solid #E5484D;background:#fff;color:#E5484D;font:700 13px/20px Inter,sans-serif;text-align:center;cursor:pointer;padding:0;box-shadow:0 2px 6px rgba(0,0,0,.15)}'
       + '#knTlDel:hover{background:#E5484D;color:#fff}'
       + '@media(max-width:700px){#dTools{width:30px}.knTool{width:23px;font-size:8.5px}}';
     document.head.appendChild(st); }
   box.onclick = function(e){ const b = e.target.closest('.knTool'); if (!b) return; const k = b.dataset.k;
+    if (/^tf[DWM]$/.test(k)) { knDoiTF(k.slice(2)); return; }
     if (k === 'hl') { knBatNgang(); return; }
     if (k === 'do') { const D = window.__knDo; D.on = !D.on; D.a = D.b = null; D.xong = false; if (D.on) { window.__knTl.on = false; window.__knTl.h = false; } knVeTools(); if (window.__knVeDo) window.__knVeDo(); knVeTl(); return; }
     if (k === 'tl') { const T = window.__knTl; T.on = !T.on; T.h = false; T.a = T.b = null; if (T.on) { const D = window.__knDo; D.on = false; D.a = D.b = null; D.xong = false; } knVeTools(); if (window.__knVeDo) window.__knVeDo(); knVeTl(); return; }
@@ -2528,9 +2534,9 @@ function knVeTools(){
 }
 /* ==== Duong xu huong kieu AmiBroker: keo A -> B; bam vao duong de chon (to dam + 2 tay nam + nut x), keo tay nam / keo ca duong,
    Delete / Backspace / nut x de xoa. Su kien bat o pha capture tren #proPx -> chart khong bi keo theo khi dang ve. ==== */
-function knTlIdx(d){ const ts = curOhlc.t; let lo = 0, hi = ts.length - 1; if (d.t <= ts[0]) return 0; if (d.t >= ts[hi]) return hi + (d.o || 0);
-  while (lo < hi) { const m = (lo + hi + 1) >> 1; if (ts[m] <= d.t) lo = m; else hi = m - 1; } return lo; }
-function knTlTu(l, p){ const n = curOhlc.t.length - 1, i = Math.round(l), c = Math.max(0, Math.min(n, i)); return { t: curOhlc.t[c], o: i > n ? i - n : 0, p: +(+p).toFixed(2) }; }
+function knTlIdx(d){ const ts = knOhC().t; let lo = 0, hi = ts.length - 1; if (d.t <= ts[0]) return 0; if (d.t >= ts[hi]) return hi + (d.o || 0);
+  while (lo < hi) { const m = (lo + hi + 1) >> 1; if (ts[m] <= d.t) lo = m; else hi = m - 1; } return ts[lo] < d.t ? lo + 1 : lo; }   // khung tuan/thang: moc ngay nam giua ky -> nen CHUA no
+function knTlTu(l, p){ const T = knOhC().t, n = T.length - 1, i = Math.round(l), c = Math.max(0, Math.min(n, i)); return { t: T[c], o: i > n ? i - n : 0, p: +(+p).toFixed(2) }; }
 function knTlXY(d){ try { const x = proChart.timeScale().logicalToCoordinate(knTlIdx(d)), y = proCandle.priceToCoordinate(d.p); return (x == null || y == null) ? null : [x, y]; } catch(e){ return null; } }
 /* Vung duoc ve = phan nen cua chart, KHONG gom truc gia ben phai / truc thoi gian (06/12/2026: duong xu huong co dau mut nam ngoai khung
    nhin -> net ve de len truc gia, "bung ra khoi man hinh"). */
@@ -2629,14 +2635,18 @@ function knTlNoi(px){
 // -> ve mui tren; neu gia tut xuong duoi nguong thi mui tu bien mat o lan ve ke tiep.
 window.__rebuildBadges = function(){
   if (!curOhlc || !curOhlc.t) { window._kafiBadges = []; return; }
-  const tix = {}; curOhlc.t.forEach((tt,i)=>{ tix[tt]=i; });
+  const OH = knOhC(), ngay = KN_TF === 'D';
+  const tix = {}; OH.t.forEach((tt,i)=>{ tix[tt]=i; });
+  // khung tuan/thang: dau cua mot ngay roi vao nen chua ngay do (nen dau tien co thoi diem >= ngay)
+  const chua = tm => { const T = OH.t; let lo = 0, hi = T.length - 1; if (tm > T[hi]) return null; while (lo < hi) { const m = (lo + hi) >> 1; if (T[m] >= tm) hi = m; else lo = m + 1; }
+    return (lo === 0 && tm < T[0] - (KN_TF === 'M' ? 31 : 7) * 86400) ? null : lo; };   // dau cu hon du lieu -> bo
   const out = (curMarkers||[]).map(m => {
-    const i = tix[m.time]; if (i == null) return null;
+    const i = ngay ? tix[m.time] : chua(m.time); if (i == null) return null;
     const isBuy = m.position === 'belowBar';
     const lbl = isBuy ? (m.text === 'ADD' ? '\u25B2 Add' : (m.text === 'WEAK' ? '\u25B2 Weak' : (m.text === 'THIN' ? '\u25B2 B!' : (m.text === 'BUY\u2605' ? (m.buy ? '\u25B2 Buy ' + m.buy + '%' : '\u25B2 B\u2605') : '\u25B2 B')))) : '\u25BC S ' + m.text;
-    return { i: i, below: isBuy, text: lbl, color: m.color, value: isBuy ? curOhlc.l[i] : curOhlc.h[i] };
+    return { i: i, below: isBuy, text: lbl, color: m.color, value: isBuy ? OH.l[i] : OH.h[i] };
   }).filter(Boolean);
-  try {
+  if (ngay) try {      // mui ten trong phien chi ve o khung ngay
     const n = curOhlc.t.length;
     const ts = curOhlc.t[n-1];
     const g = (window.SIGS && window.SIGS.trig && window.SIGS.trig[curT]) || null;
@@ -2668,6 +2678,12 @@ function addProBadges(){
 function syncLiveBar(){
   try {
     if (!proCandle || !nenKhopMa()) return;   // nen cua ma khac -> khong duoc ve
+    if (KN_TF !== 'D') {       // khung tuan/thang: gop lai nen cuoi tu nen ngay + gia song
+      if (liveVolOf(curT, curOhlc.t[curOhlc.t.length - 1]) == null) return;
+      const g = knGop(knOhSong(curOhlc), KN_TF), m = g.t.length - 1; if (!proOh || g.t.length !== proOh.t.length) return;
+      proCandle.update({ time: g.t[m], open: g.o[m], high: g.h[m], low: g.l[m], close: g.c[m] });
+      if (proVol && window.__smCalc) { try { const d2 = window.__smCalc({cl: g.c[m], lv: g.v[m]}); const mm = d2.volD.length - 1; proVol.update(d2.volD[mm]); if (proSm) proSm.update(d2.smD[mm]); } catch(e){} }
+      return; }
     const n = curOhlc.t.length; if (!n) return;
     const ts = curOhlc.t[n-1];
     const lv = liveVolOf(curT, ts);
@@ -2721,7 +2737,30 @@ window.kafiSelfCheck = function(){
   try { console.table(out); } catch(e){ console.log(out); }
   return out;
 };
-function loadProChart(){
+/* ===== Khung thoi gian NGAY / TUAN / THANG (06/12/2026, anh Khoa: "chart D/W/M, them phim tat") =====
+   `curOhlc` (toan cuc) LUON la nen ngay — tin hieu, KPI, nhip gia song deu dung no. Chart ve bang `proOh`:
+   khung D thi proOh === curOhlc; khung W/M thi proOh = nen ngay gop lai (thoi diem cua nen = phien CUOI cua tuan/thang).
+   loadProChart() goi loadProChart0(proOh): tham so ten `curOhlc` CHE bien toan cuc ben trong ham ve -> moi doan ve khong phai sua.
+   Ham nam NGOAI loadProChart0 ma dung chi so nen cua chart (duong ke, mui ten) phai dung proOh. */
+let KN_TF = 'D', proOh = null;
+const knOhC = () => (KN_TF === 'D' || !proOh) ? curOhlc : proOh;   // nen dang hien tren chart
+function knOhSong(oh){   // nen ngay + gia/KL song cua phien hom nay (neu dang trong phien)
+  try { const n = oh.t.length - 1, lv = liveVolOf(curT, oh.t[n]); if (lv == null) return oh;
+    const r = byT[curT] || {}, cl = (r.p != null && isFinite(r.p) && r.p > 0) ? r.p : oh.c[n];
+    const o = { t: oh.t, o: oh.o, h: oh.h.slice(), l: oh.l.slice(), c: oh.c.slice(), v: oh.v.slice() };
+    o.h[n] = Math.max(o.h[n], cl); o.l[n] = Math.min(o.l[n], cl); o.c[n] = cl; o.v[n] = lv; return o; } catch(e){ return oh; } }
+function knGop(oh, tf){
+  if (tf === 'D') return oh;
+  const g = { t: [], o: [], h: [], l: [], c: [], v: [] }; let kc = null;
+  for (let i = 0; i < oh.t.length; i++) { const d = new Date((Number(oh.t[i]) + 7 * 3600) * 1000);
+    const k = tf === 'M' ? d.getUTCFullYear() * 12 + d.getUTCMonth() : Math.floor((Math.floor(d.getTime() / 864e5) + 3) / 7);   // tuan bat dau thu Hai
+    if (k !== kc) { kc = k; g.t.push(oh.t[i]); g.o.push(oh.o[i]); g.h.push(oh.h[i]); g.l.push(oh.l[i]); g.c.push(oh.c[i]); g.v.push(oh.v[i] || 0); }
+    else { const m = g.t.length - 1; g.t[m] = oh.t[i]; if (oh.h[i] > g.h[m]) g.h[m] = oh.h[i]; if (oh.l[i] < g.l[m]) g.l[m] = oh.l[i]; g.c[m] = oh.c[i]; g.v[m] += oh.v[i] || 0; } }
+  return g; }
+function knDoiTF(tf){ if (tf === KN_TF || !/^[DWM]$/.test(tf)) return; KN_TF = tf; proLoadedFor = null;
+  try { loadProChart(); } catch(e){} knVeTools(); if (window.__knTranMan) setTimeout(window.__knTranMan, 30); }
+function loadProChart(){ if (!curT || !curOhlc) return; return loadProChart0(KN_TF === 'D' ? curOhlc : knGop(knOhSong(curOhlc), KN_TF)); }
+function loadProChart0(curOhlc){
   if (!curT || !curOhlc) return;
   if (proLoadedFor === curT) {
     let oK = false;
@@ -2734,7 +2773,7 @@ function loadProChart(){
     proLoadedFor = null;
   }
   if (!window.LightweightCharts) { toast('Không tải được thư viện chart'); return; }
-  proLoadedFor = curT;
+  proLoadedFor = curT; proOh = curOhlc;
   const wrap = document.getElementById('chartProWrap');
   /* Doi ma: GIU NGUYEN khung (chieu cao da canh theo man hinh), chi thay chart ben trong.
      Truoc day dung lai innerHTML moi lan -> khung ve 360px roi nhay lai ~479px: giat khi bam sang ma khac. */
@@ -2812,6 +2851,7 @@ function loadProChart(){
   proCandle = proChart.addCandlestickSeries({ upColor: UP, downColor: DOWN, borderUpColor: UP, borderDownColor: DOWN, wickUpColor: UP, wickDownColor: DOWN });
   const n0 = curOhlc.t.length - 1;
   const liveLast = (function(){
+    if (KN_TF !== 'D') return null;          // khung tuan/thang: gia song da gop san trong knOhSong
     const lv = liveVolOf(curT, curOhlc.t[n0]);
     if (lv == null) return null;
     const _r = byT[curT] || {};
@@ -3108,7 +3148,7 @@ function loadProChart(){
   const showLeg = (i) => {
     const ii = (i == null || i < 0 || i > n0) ? n0 : i;
     let d = candData[ii], vv = volAt(ii);
-    if (ii === n0) { try { const rr = byT[curT] || {}; const lv = liveVolOf(curT, curOhlc.t[n0]);
+    if (ii === n0 && KN_TF === 'D') { try { const rr = byT[curT] || {}; const lv = liveVolOf(curT, curOhlc.t[n0]);
       if (lv != null) { const c2 = (rr.p != null && isFinite(rr.p) && rr.p > 0) ? rr.p : d.close;
         d = { open: curOhlc.o[n0], high: Math.max(curOhlc.h[n0], c2), low: Math.min(curOhlc.l[n0], c2), close: c2 }; vv = lv; } } catch(e){} }
     const chg = ii > 0 ? (d.close/curOhlc.c[ii-1]-1)*100 : 0;
@@ -3118,7 +3158,7 @@ function loadProChart(){
     const NAR = (window.innerWidth || 999) < 620;
     const SP = NAR ? '<span style="display:inline-block;width:10px"></span>' : '<span style="display:inline-block;width:22px"></span>';
     const L = NAR ? {o:'O ', h:'H ', l:'L ', c:'C ', m:'MA20 ', v:'KL ', g:'GT ', t:'TB20 '}
-                  : {o:'Open = ', h:'High = ', l:'Low = ', c:'Close = ', m:'MA20 = ', v:'VOL = ', g:'GTGD = ', t:'GTGD 20D = '};
+                  : {o:'Open = ', h:'High = ', l:'Low = ', c:'Close = ', m:'MA20 = ', v:'VOL = ', g:'GTGD = ', t:'GTGD 20' + KN_TF + ' = '};
     let dstr = '';
     try { const tv = curOhlc.t[ii]; if (typeof tv === 'number' || /^\d+$/.test(String(tv))) { const dd = new Date(Number(tv) * 1000); const z = n => (n < 10 ? '0' : '') + n; dstr = z(dd.getUTCDate()) + '/' + z(dd.getUTCMonth() + 1) + '/' + dd.getUTCFullYear(); } else { const ps = String(tv).split('-'); dstr = ps.length === 3 ? ps[2] + '/' + ps[1] + '/' + ps[0] : String(tv); } } catch(ex){}
     const gtd = (vv != null && d.close) ? (d.close * vv) / 1e6 : null;
@@ -3148,7 +3188,7 @@ function loadProChart(){
     if (key === lastCi) return;
     lastCi = key;
     showLeg(ci);
-    if (window.__dHov) { updateKpis(ci); updateDPx(ci); }
+    if (window.__dHov && KN_TF === 'D') { updateKpis(ci); updateDPx(ci); }   // bang ben phai tinh theo nen NGAY
   };
   proChart.subscribeCrosshairMove(onCross);
   proVolChart.subscribeCrosshairMove(onCross);
@@ -4965,7 +5005,7 @@ window.KN = {
   SEC_GROUPS, drawSec, get secCache(){ return secCache; }, get secGrp(){ return secGrp; }, set secGrp(v){ secGrp = v; },
   BSTAR, bstarDeals, bstarRecent, bstarCurve, bstarGia, bstarNgayVN, knHieuSuatTuoi, knBuyOf,
   knKhoaPhien, KN_MOC_LB, KN_MOC_SEC, knDocCache, knGhiCache,
-  get curT(){ return curT; }, get curOhlc(){ return curOhlc; }, get curMarkers(){ return curMarkers; },
+  get curT(){ return curT; }, get curOhlc(){ return curOhlc; }, get proOh(){ return proOh; }, get curMarkers(){ return curMarkers; },
   get proChart(){ return proChart; }, get proVolChart(){ return proVolChart; }, get proLoadedFor(){ return proLoadedFor; },
   inits, showView, loadDetail, renderSigTab, loadRecs, loadTinTuc, computeTPN
 };

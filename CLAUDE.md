@@ -449,6 +449,21 @@ Lớp vẽ `#proTlCv` / `#proDoCv` phủ cả `#proPx` (gồm trục giá bên p
 ("bung ra khỏi màn hình"). Nay mọi nét cắt theo `knVungVe(w, h)` = phần nền (`timeScale().width()` × chiều cao trừ trục thời gian); nút × đặt giữa **đoạn đang thấy**.
 Test: scratchpad `tl3.js` (đường có đầu B lệch 120 nến về tương lai → 0 điểm ảnh trong vùng trục giá).
 
+## Chart kiểu AmiBroker — watchlist dọc, phím tắt, D/W/M, đường ngang (06/12/2026)
+
+Anh Khoa: "move watchlist xuống, để dọc thay vì ngang; ↑↓ chuyển mã; giữ độ phóng khi đổi mã; D/W/M có phím tắt; đường ngang Ctrl+H; làm sao cho mượt".
+- **Watchlist dọc `#dWl`** (máy tính > 1000px, bên trái thanh công cụ, `order:-1` — KHÔNG đặt làm con đầu của `#dFlex` vì CSS cũ nhắm `#dFlex>div:first-child` = `#dTools`).
+  Dải ngang `#watchStrip` vẫn ở DOM (ẩn bằng CSS trên máy tính, điện thoại vẫn dùng); thứ tự cột dọc = thứ tự dải ngang (`knWlDs`). `knVeWl()` vẽ lại mỗi 5 giây + khi đổi mã.
+- **Phím** (chỉ ở tab Chi tiết mã, không gõ trong ô nhập): ↑ ↓ mã trước/sau trong watchlist (nạp trước 2 mã mỗi phía); **D / W / M** khung ngày/tuần/tháng; **H hoặc Ctrl+H** đường ngang
+  (không dùng Cmd+H — macOS ẩn cửa sổ); Delete xoá nét đang chọn; Esc bỏ. **Chưa làm "gõ mã là nhảy mã"** — nếu làm thì D/W/M phải đổi phím (trùng chữ cái đầu mã).
+- **Giữ độ phóng:** `localStorage.kn_zoom` = số nến đang xem, ghi 300 ms sau khi người dùng đổi (bỏ qua 900 ms đầu lúc dựng chart); đổi mã neo về nến mới nhất với đúng số nến đó.
+- **D/W/M:** `curOhlc` toàn cục LUÔN là nến ngày (tín hiệu, KPI, nhịp giá sống). Chart vẽ bằng `proOh`: `loadProChart()` → `loadProChart0(curOhlc)` — tham số **che** biến toàn cục nên phần vẽ
+  không phải sửa. `knGop(oh, tf)` gộp tuần (bắt đầu thứ Hai) / tháng, thời điểm nến = phiên CUỐI của kỳ (nên tra P/E, P/B theo ngày vẫn trúng). Hàm NGOÀI `loadProChart0` mà dùng chỉ số nến
+  (`knTlIdx`, `knTlTu`, `__rebuildBadges`, `syncLiveBar`) phải dùng `knOhC()`. W/M: giá sống gộp bằng `knOhSong`; mũi tên trong phiên và bảng KPI bên phải chỉ chạy ở khung ngày;
+  dấu tín hiệu rơi vào nến chứa ngày đó. Khung không lưu qua lần tải trang (mở lại là D). App đọc `K.proOh`.
+- **Đường ngang:** lưu chung `kn_tl_<MA>` dạng `{h: giá}` (đường xu hướng là `{a, b}`); kéo để dời, nhãn giá ở mép phải phần nền.
+- Test: scratchpad `ct.js` (Chromium, dchart giả): ↑↓, kn_zoom, W/M, H + kéo + Delete, Ctrl+H.
+
 ## Số hiệu suất B★ tính ở đâu
 
 `bstar_books.js` chỉ nướng sẵn đường đến hết năm trước (`BSTAR_CURVE.end`). Phần năm nay `bstarCurve()`
