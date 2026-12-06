@@ -637,7 +637,16 @@ function knVeWl(){
         + '.wlR{display:grid;grid-template-columns:9px minmax(0,1fr) auto 44px;gap:4px;align-items:center;padding:4px 8px 4px 6px;font-size:12px;line-height:1.25;cursor:pointer;border-left:3px solid transparent;font-variant-numeric:tabular-nums}'
         + '.wlR:hover{background:#F3F4F6}.wlR.on{background:#E8F6ED;border-left-color:#18A34B}'
         + '.wlR u{text-decoration:none;color:#B45309;font-size:9px}.wlR b{font-weight:700;color:#1F2937}.wlR i{font-style:normal;font-size:9px;font-weight:800;color:#127A3B;background:#E9F7EF;border-radius:3px;padding:0 3px}'
-        + '.wlR i.m{color:#B45309;background:#FEF3E2}.wlR em{font-style:normal;text-align:right;font-weight:600;font-size:11.5px}}';
+        + '.wlR i.m{color:#B45309;background:#FEF3E2}.wlR em{font-style:normal;text-align:right;font-weight:600;font-size:11.5px}}'
+        /* 06/12/2026 anh Khoa: "mo chart rong ra, cai ben phai nho lai — trong tam la chart". May tinh: bang phai 360 -> 292px, chu gon;
+           thanh #dPanTog giua chart va bang: bam de AN HAN bang (chart chiem het), bam lai de hien. Nho bang localStorage kn_pan. */
+        + '#dPanTog{display:none}'
+        + '@media(min-width:1001px){'
+        + '#dPanel{width:292px!important;padding:11px 13px 12px!important}#dFlex.anPan #dPanel{display:none}'
+        + '#dPanel .dtab{font-size:12px;margin-right:10px;padding:6px 1px}#dPanel .dtab:last-child{margin-right:0}'
+        + '#dPx{flex-wrap:wrap;gap:3px 8px!important}#dPxL{font-size:23px!important}#dPxR{font-size:12.5px!important}#dLogo{width:38px!important;height:38px!important}'
+        + '#dPanTog{display:flex;align-items:flex-start;justify-content:center;flex:none;align-self:stretch;width:13px;margin:0 -4px;padding:14px 0 0;border:0;border-radius:7px;background:#F1F3F6;color:#8A93A0;cursor:pointer;font:700 12px/1 Inter,sans-serif}'
+        + '#dPanTog:hover{background:#DDF1E4;color:#127A3B}#dPanTog::before{content:"\\203A"}#dFlex.anPan #dPanTog::before{content:"\\2039"}}';
       document.head.appendChild(st); }
     let L = box.querySelector('.wlL');
     if (!L) { box.innerHTML = '<div class="wlIn"><div class="wlH"><b></b><span title="Phím mũi tên lên / xuống để chuyển mã">↑ ↓</span></div><div class="wlL"></div></div>'; L = box.querySelector('.wlL');
@@ -3246,6 +3255,7 @@ inits.detail = function(t){
             </div>
             <div id="chartProWrap"></div>
           </div>
+          <button type="button" id="dPanTog" title="Ẩn / hiện bảng thông tin bên phải (chart rộng ra)" aria-label="Ẩn hoặc hiện bảng thông tin"></button>
           <div style="width:360px;flex:none;border:1px solid var(--border);border-radius:12px;padding:14px 16px;background:#fff" id="dPanel">
             <div id="dHead" style="margin-bottom:10px"></div>
             <div id="dTabs" style="display:flex;border-bottom:1px solid var(--border);margin-bottom:10px">
@@ -3438,6 +3448,10 @@ function knDtNapKeBen(t){
 async function loadDetail(t){
   curT = t;
   try { knVeWl(); } catch(e){}
+  try { const tg = document.getElementById('dPanTog'), fx = document.getElementById('dFlex');
+    if (tg && fx && !tg.__kn) { tg.__kn = 1; let an = false; try { an = localStorage.getItem('kn_pan') === '0'; } catch(e){}
+      fx.classList.toggle('anPan', an);
+      tg.onclick = function(){ const a = !fx.classList.contains('anPan'); fx.classList.toggle('anPan', a); try { localStorage.setItem('kn_pan', a ? '0' : '1'); } catch(e){} }; } } catch(e){}
   const veNgay = knDtConTuoi(t);      // co san du lieu con tuoi -> doi ma gan nhu tuc thi
   /* Nen cua ma cu khong con dung cho ma moi -> cat ngay, khong de nhip gia ve len no.
      Chart cu lam mo trong luc cho, tai xong thi sang lai. */

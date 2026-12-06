@@ -463,6 +463,9 @@ Anh Khoa: "move watchlist xuống, để dọc thay vì ngang; ↑↓ chuyển m
   dấu tín hiệu rơi vào nến chứa ngày đó. Khung không lưu qua lần tải trang (mở lại là D). App đọc `K.proOh`.
 - **Đường ngang:** lưu chung `kn_tl_<MA>` dạng `{h: giá}` (đường xu hướng là `{a, b}`); kéo để dời, nhãn giá ở mép phải phần nền.
 - Test: scratchpad `ct.js` (Chromium, dchart giả): ↑↓, kn_zoom, W/M, H + kéo + Delete, Ctrl+H.
+- **Chart là trọng tâm (06/12 tối, anh Khoa: "mở chart rộng ra, cái bên phải nhỏ lại"):** máy tính `#dPanel` 360 → 292px (CSS `!important` đè style inline; tab 12px, giá 23px, logo 38px);
+  thanh `#dPanTog` giữa chart và bảng — bấm để ẩn hẳn bảng (`#dFlex.anPan`, nhớ bằng `localStorage.kn_pan`), chart 1440px: 790 → 885 → 1187px khi ẩn. Watchlist giữ 138px (130px là cắt mất chữ mã).
+  Test: scratchpad `pan.js` (đo bề rộng + tràn ngang ở cả 4 tab của bảng).
 
 ## Số hiệu suất B★ tính ở đâu
 
