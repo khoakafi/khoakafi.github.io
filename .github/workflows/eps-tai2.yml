@@ -1,0 +1,23 @@
+name: EPS - tai he so dieu chinh gia (chi chay tren nhanh nghien cuu, khong dong vao web)
+on:
+  push:
+    branches: [claude/vigilant-albattani-2mwupw]
+    paths: [scripts/eps/tai2.mjs, .github/workflows/eps-tai2.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: eps-tai2, cancel-in-progress: true }
+jobs:
+  tai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: node scripts/eps/tai2.mjs
+      - name: Ghi du lieu vao chinh nhanh nay
+        run: |
+          git config user.name "kafi-research" && git config user.email "research@kafi.local"
+          git add -f data/eps/*.json.gz && git commit -qm "eps: nhay gia $(date -u +%Y-%m-%d)"
+          for k in 1 2 3 4; do git pull -q --rebase origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break; sleep $((k*5)); done
