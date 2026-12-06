@@ -258,6 +258,12 @@ EPS trừ thưởng (sự kiện VNDirect `events` STOCKDIV/KINDDIV chỉ có t�
 lọc W bằng EPS đổi 4 deal B★ (+15,7 điểm %, dưới ngưỡng 8 deal đặt trước); toàn thị trường EPS không dự báo tốt hơn LN (hiệu t −0,6 / +1,2).
 EPS "thô" (LN ÷ vốn điều lệ) sai: coi thưởng là pha loãng, −169 điểm %. Bẫy: sự kiện cùng ngày phải cộng tỷ lệ (VIX 31/07/2024 KINDDIV 10 + STOCKDIV 10).
 
+## Pocket Pivot — mua trong nền (06/12/2026, KHÔNG ĐẠT)
+
+Web repo nhánh `claude/vigilant-albattani-2mwupw`, `research/pocket-pivot/KET-QUA.md` (đặc tả `DAC-TA.md` viết trước). PP (KL > KL phiên giảm lớn nhất 10 phiên, sát MA10/MA50,
+trong nền ≤ 15%, không trần) lãi +3,2%/lệnh 2014–20, +1,0% 2021–, nhưng **không hơn phiên tăng KL thấp** (hiệu +0,14 t 0,2 / −0,35 t −1,0); ~90 biến thể hậu kiểm
+không cái nào qua; lọc EPS không giúp. PP trong nền dáng B★ chỉ 3,2% nổ B★ sau 20 phiên. Tiền lớn ở VN lộ ra ở phiên nổ, không ở phiên tăng nhẹ trong nền.
+
 ## Phân tích cơ bản chuyên sâu (15/10/2026)
 
 `phantich.js` (file riêng, `?v=`): khối dưới "Tài chính — 12 quý" ở tab Chi tiết mã (web + app). dashboard_app.js bọc trong IIFE nên
