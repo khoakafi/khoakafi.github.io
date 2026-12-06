@@ -44,3 +44,21 @@ Phát hiện phụ đáng giá hơn: luật W cho LN YoY **âm** đi qua (HAG/HH
 - Giai đoạn học (trước 2022) chỉ nhận thưởng qua bước nhảy giá; vốn điều lệ trễ 1–2 quý sau thưởng còn bị tính nhầm thành pha loãng
   (SSI 2021, ADS, C47 — tác tử kiểm tra ước tối đa ~800/1.175 bước có nguy cơ) — làm EPS ồn hơn, nhưng t học −0,6 khó lên ≥ 2.
 - Chỉ mã còn niêm yết; giá dchart tải 06/12/2026.
+
+## Phần 2 — EPS tăng mạnh có giúp chọn nền tốt hơn? (đặc tả `DAC-TA-2.md`, script `c_nen.py`, số `c_nen.txt`)
+Mọi phiên nổ dáng B★, **bỏ lọc W**, luật bán E0: 161 deal (chỉ 12 trước 2021 — GTGD tính trên giá đã điều chỉnh, engine cũng thưa như vậy).
+| EPS YoY quý gần nhất | Deal | Lãi TB/deal | Thắng |
+|---|---|---|---|
+| Âm | 67 | +5,3% (trung vị −0,7%) | 45% |
+| 0–25% | 27 | **−1,75%** (không deal nào > +7%) | 22% |
+| 25–50% | 21 | +11,3% | 48% |
+| 50–100% | 12 | +8,8% | 33% |
+| ≥ 100% | 29 | +8,6% | 52% |
+| Lỗ → lãi | 5 | +21,9% | 60% |
+- EPS ≥ 25% vs còn lại: +10,5% vs +3,3%/deal (p 0,038) — **không qua Holm** (6 phép); bỏ 3 deal lãi nhất (VIX, FRT, VTP) còn p 0,2.
+  2014–20 (tính lại thanh khoản bằng giá gốc, 24 deal): không có lợi thế (+1,5% vs +1,8%).
+- Nhóm xấu thật là **tăng 0–25%** (đúng dải luật W đang chặn; hoán vị p 0,0007, thua phần còn lại mọi năm có số). Nhóm EPS âm sống nhờ vài deal lớn
+  (VTP 2024, SBT 2025, ORS 2025) — bỏ 3 deal còn +2,7%.
+- Lọc kiểu CAN SLIM "chỉ mua EPS ≥ 25%": lãi TB/deal +10,5% (luật hiện tại +7,9%) nhưng còn 67/132 deal, **tổng +701% vs +1.043%** (giá gốc: 760% vs 1.095%).
+- Không đổi luật. Giữ ý: khi phải chọn giữa nhiều B★ cùng lúc / vốn hạn chế, ưu tiên mã EPS ≥ 25% — **chưa kiểm định** (hậu kiểm, p 0,17 trong tập đã qua W).
+- Lỗi nhỏ đã biết: bảng nhóm "≥ 100%" trong `c_nen.txt` bỏ sót 5 deal có tăng trưởng > 999% (trùng mã 999 = lỗ→lãi); bảng trên đã sửa.
