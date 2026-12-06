@@ -3445,6 +3445,15 @@ function knDtNapKeBen(t){
     [ds[i+1], ds[i-1]].forEach(knDtNap);
   } catch(e){}
 }
+/* Logo doanh nghiep canh ten ma o dong tieu de (07/12/2026, anh Khoa). Anh dat SAU chu trong DOM roi day len truoc bang `order:-1`
+   — __finSym() doc ma tu nut con DAU TIEN cua #dTitle, chen anh len dau la hong. Khong co logo thi tu an. */
+function knLogoTit(t){
+  if (!document.getElementById('knLogoCss')) { const st = document.createElement('style'); st.id = 'knLogoCss';
+    st.textContent = '#dTitle{display:flex;align-items:center;gap:6px;min-width:0}#dTitle .mini{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}'
+      + '#dTitle .knLg{order:-1;flex:none;width:26px;height:26px;border-radius:50%;object-fit:contain;background:#fff;border:1px solid var(--border);margin-right:2px}';
+    document.head.appendChild(st); }
+  return '<img class="knLg" alt="" loading="eager" src="https://cdn.simplize.vn/simplizevn/logo/' + encodeURIComponent(t) + '.jpeg" onerror="this.remove()">';
+}
 async function loadDetail(t){
   curT = t;
   try { knVeWl(); } catch(e){}
@@ -3479,7 +3488,7 @@ async function loadDetail(t){
   const _sp = veNgay ? '' : ' <span class="spin"></span>';
   $('#dTitle').innerHTML = _hhm
     ? `${_hhm.n} <span class="mini">— ${_hhm.u}</span>${_sp}`
-    : `${t} <span class="mini">— ${r.n||''} (${BRD(r.b)})</span>${_sp}`;
+    : `${t} <span class="mini">— ${r.n||''} (${BRD(r.b)})</span>${_sp}${knLogoTit(t)}`;
   $('#dBody').style.display='';
   try {
     const _kho = await knDtTai(t, isX);
@@ -3510,7 +3519,7 @@ async function loadDetail(t){
     if (proLoadedFor && proLoadedFor !== t) { proLoadedFor = null; if (document.getElementById('chartProWrap').style.display !== 'none') loadProChart(); }
     $('#dTitle').innerHTML = _hhm
       ? `${_hhm.n} <span class="mini">— ${_hhm.u}</span>`
-      : `${t} <span class="mini">— ${r.n||''} (${BRD(r.b)})</span>`;
+      : `${t} <span class="mini">— ${r.n||''} (${BRD(r.b)})</span>${knLogoTit(t)}`;
     // KPI
     const rtsAv = rts.map(x => ({
       av: x._av != null ? x._av : Date.UTC(x.yearReport, x.quarter*3, 1)/1000 + 45*86400,  // sau khi het quy ~45 ngay (BCTC ra); dong "hien tai" cua VNDirect co av rieng
