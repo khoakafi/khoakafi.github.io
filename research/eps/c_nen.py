@@ -33,7 +33,7 @@ def su_kien(oh, board):
 rows = []
 for tk, b in bc['d'].items():
     if tk not in gia: continue
-    qe = E.quy_tu_dong(b['eng']); qd = E.quy_tu_dong(b['du']); f, _ = E.pha_loang(qd, E.thuong(sk, tk))
+    qd = E.quy_tu_dong(b['du']); qe = qd; f, _ = E.pha_loang(qd, E.thuong(sk, tk))   # bo day du (bo engine chi ~30 quy); f, _ = E.pha_loang(qd, E.thuong(sk, tk))
     ks = sorted(k for k in qe if qe[k]['co']); pubs = [E.ts_ngay(qe[k]['pub']) for k in ks]
     order = sorted(range(len(ks)), key=lambda x: pubs[x]); ks = [ks[x] for x in order]; pubs = [pubs[x] for x in order]
     for ts, sao, p in su_kien(gia[tk], 'HN' if b['b'] == 'HN' else 'HO'):
