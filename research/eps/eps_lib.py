@@ -36,12 +36,17 @@ def quy_tu_dong(rows, codes_np=(23000, 23003)):
 def he_so_thuong(sk, nh=None, h_min=1.04):
     """[(ngay GDKHQ, he so)]: su kien STOCKDIV/KINDDIV (ty le 100:x, VNDirect chi co tu 2022)
     + buoc nhay he so dieu chinh gia close/adClose >= h_min (thuong CP; co tuc tien thuong < 4%) cho giai doan truoc."""
-    out = []
+    by = {}
     for typ, d, ratio, note in sk:
-        if ratio and ratio > 0 and len(d) == 10: out.append((ngay(d), 1 + ratio/100))
+        if ratio and ratio > 0 and len(d) == 10: by[ngay(d)] = by.get(ngay(d), 0) + ratio/100   # cung ngay: cong ty le
+    out = [(d, 1 + r) for d, r in by.items()]
     for d, h in (nh or []):
-        if h >= h_min and not any(abs((ngay(d) - x).days) <= 5 for x, _ in out): out.append((ngay(d), h))
-    return sorted(set(out))
+        if h < h_min: continue
+        near = [i for i, (x, _) in enumerate(out) if abs((ngay(d) - x).days) <= 5]
+        if not near: out.append((ngay(d), h)); continue
+        ev = math.prod(out[i][1] for i in near)
+        if h > ev * 1.02: out.append((ngay(d), h / ev))
+    return sorted(out)
 
 def pha_loang(qs, thuong, nguong=0.03):
     """Moi quy: phan pha loang that = buoc nhay CP / he so thuong khop. Tra {(y,q): f} va thong ke."""

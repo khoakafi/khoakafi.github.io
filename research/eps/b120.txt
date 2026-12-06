@@ -1,0 +1,35 @@
+su kien 9344 | H = 120
+
+===== hoc (2014-2020), 3631 su kien =====
+  LN>=0                          n=  2118  vuot TB +2.27%  thang 43%
+  EPS>=0                         n=  2009  vuot TB +2.37%  thang 43%
+  LN<0                           n=  1513  vuot TB -1.89%  thang 39%
+  LN>=0 & EPS<0 (pha loang)      n=   119  vuot TB -0.21%  thang 44%
+  LN<0 & EPS>=0                  n=    10  vuot TB -6.50%  thang 30%
+  -- cung khoang LN YoY: pha loang (EPS<0) vs khong (EPS>=0)
+    LN 0-10%: pha loang n=36 +5.63% | khong n=186 +0.69%
+    LN 10-25%: pha loang n=37 -0.47% | khong n=306 +0.00%
+    LN 25-50%: pha loang n=24 -5.59% | khong n=368 +5.03%
+    LN 50-+%: pha loang n=22 -3.47% | khong n=1139 +2.50%
+  nhom5 cao-thap theo ln  : +2.46%/quy (t 1.22, 28 quy)
+  nhom5 cao-thap theo eps : +3.11%/quy (t 1.79, 28 quy)
+  nhom5 cao-thap theo tho : +2.35%/quy (t 1.32, 28 quy)
+  hieu EPS - LN: +0.645 (t 0.88) | thang 16/28 quy
+  hieu EPS tho - LN: -0.109 (t -0.13)
+
+===== kiem (2021-nay), 5713 su kien =====
+  LN>=0                          n=  3137  vuot TB -0.39%  thang 44%
+  EPS>=0                         n=  2989  vuot TB -0.36%  thang 44%
+  LN<0                           n=  2576  vuot TB -0.41%  thang 41%
+  LN>=0 & EPS<0 (pha loang)      n=   151  vuot TB -1.08%  thang 42%
+  LN<0 & EPS>=0                  n=     3  vuot TB -2.36%  thang 33%
+  -- cung khoang LN YoY: pha loang (EPS<0) vs khong (EPS>=0)
+    LN 0-10%: pha loang n=63 +0.35% | khong n=307 +1.92%
+    LN 10-25%: pha loang n=39 -8.07% | khong n=425 +1.11%
+    LN 25-50%: pha loang n=30 -4.25% | khong n=494 +0.28%
+    LN 50-+%: pha loang n=19 +13.50% | khong n=1760 -1.28%
+  nhom5 cao-thap theo ln  : -0.62%/quy (t -0.28, 21 quy)
+  nhom5 cao-thap theo eps : -0.27%/quy (t -0.12, 21 quy)
+  nhom5 cao-thap theo tho : -1.16%/quy (t -0.62, 21 quy)
+  hieu EPS - LN: +0.351 (t 0.71) | thang 12/21 quy
+  hieu EPS tho - LN: -0.533 (t -0.73)

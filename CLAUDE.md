@@ -251,6 +251,13 @@ ORS 21/10 trượt B★ vì biên độ 10/30 phiên = 0,63. kafi-core `research
 **Sổ deal hụt** (29/10, anh Khoa: "lưu ý để back-test ngày càng thông minh"): kafi-core `research/deal-hut.md` — mỗi mã nổ đẹp mà không ra B★
 ghi luật chặn + số đo + kết quả 10/20 phiên; giả thuyết ghi trước (H1 phiên bật lẻ, H2 LNST quý âm), chỉ kiểm khi đủ ≥ 20 ca. VSC 21/10: nền 0,77.
 
+## Tăng trưởng EPS thay LNST (06/12/2026, KHÔNG áp dụng)
+
+Web repo nhánh `claude/vigilant-albattani-2mwupw`, `research/eps/KET-QUA.md` (đặc tả `DAC-TA.md`, dữ liệu `data/eps/`, workflow `eps-tai.yml`/`eps-tai2.yml`).
+EPS trừ thưởng (sự kiện VNDirect `events` STOCKDIV/KINDDIV chỉ có từ 2022 → trước đó dùng bước nhảy close/adClose ≥ 4%). Chỉ 2,6% quý-mã đổi nhóm;
+lọc W bằng EPS đổi 4 deal B★ (+15,7 điểm %, dưới ngưỡng 8 deal đặt trước); toàn thị trường EPS không dự báo tốt hơn LN (hiệu t −0,6 / +1,2).
+EPS "thô" (LN ÷ vốn điều lệ) sai: coi thưởng là pha loãng, −169 điểm %. Bẫy: sự kiện cùng ngày phải cộng tỷ lệ (VIX 31/07/2024 KINDDIV 10 + STOCKDIV 10).
+
 ## Phân tích cơ bản chuyên sâu (15/10/2026)
 
 `phantich.js` (file riêng, `?v=`): khối dưới "Tài chính — 12 quý" ở tab Chi tiết mã (web + app). dashboard_app.js bọc trong IIFE nên
