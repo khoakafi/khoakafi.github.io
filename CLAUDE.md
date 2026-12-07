@@ -264,6 +264,12 @@ Web repo nhánh `claude/vigilant-albattani-2mwupw`, `research/pocket-pivot/KET-Q
 trong nền ≤ 15%, không trần) lãi +3,2%/lệnh 2014–20, +1,0% 2021–, nhưng **không hơn phiên tăng KL thấp** (hiệu +0,14 t 0,2 / −0,35 t −1,0); ~90 biến thể hậu kiểm
 không cái nào qua; lọc EPS không giúp. PP trong nền dáng B★ chỉ 3,2% nổ B★ sau 20 phiên. Tiền lớn ở VN lộ ra ở phiên nổ, không ở phiên tăng nhẹ trong nền.
 
+## Nền chặt nổ ở mã thanh khoản thấp — giữ ngưỡng 15 tỷ (07/12/2026)
+
+Web repo nhánh `claude/vigilant-albattani-2mwupw`, `research/thanh-khoan/KET-QUA.md` (đặc tả `DAC-TA.md`; sổ deal hụt bản web `SO-DEAL-HUT.md`: KLB 25/11, TLG 07/12).
+Dáng B★ nhưng GTGD TB20 < 15 tỷ: 2021– mua mở cửa phiên sau (trần thường không mua được) 7–15 tỷ −3,2%/deal, 3–7 −1,0%, < 3 −1,4%; ≥ 15 tỷ +4,5%.
+KLB (+51%/8 phiên) là ca hiếm; nhóm ≤ MA50 kiểu KLB −2,8%/deal khi bỏ KLB.
+
 ## Phân tích cơ bản chuyên sâu (15/10/2026)
 
 `phantich.js` (file riêng, `?v=`): khối dưới "Tài chính — 12 quý" ở tab Chi tiết mã (web + app). dashboard_app.js bọc trong IIFE nên
