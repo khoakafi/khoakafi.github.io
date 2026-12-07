@@ -270,6 +270,12 @@ Web repo nhánh `claude/vigilant-albattani-2mwupw`, `research/thanh-khoan/KET-QU
 Dáng B★ nhưng GTGD TB20 < 15 tỷ: 2021– mua mở cửa phiên sau (trần thường không mua được) 7–15 tỷ −3,2%/deal, 3–7 −1,0%, < 3 −1,4%; ≥ 15 tỷ +4,5%.
 KLB (+51%/8 phiên) là ca hiếm; nhóm ≤ MA50 kiểu KLB −2,8%/deal khi bỏ KLB.
 
+## Độ dốc MA50 tại điểm mua B★ (07/12/2026) — chưa thêm luật, theo dõi tiến
+
+Web repo nhánh `claude/vigilant-albattani-2mwupw`, `research/ma50/KET-QUA.md` (đặc tả `DAC-TA.md`). Anh Khoa hỏi VCK 04/11, VCG 29/06 (MA50 cắm xuống).
+MA50 cắm xuống (thấp hơn 20 phiên trước): 51 deal +4,6%/deal vs đi lên 86 deal +9,2% — p 0,24, đổi chiều theo năm (thắng 2023, 2024), bỏ nhóm mất VTP/GVR/VPG
+→ tổng 1.021% → 789%. Giả thuyết H-MA50 ghi trước: kiểm lại khi có ≥ 25 deal mới từ 08/12/2026; đạt thì thử hạ tỷ trọng, không lọc bỏ.
+
 ## Phân tích cơ bản chuyên sâu (15/10/2026)
 
 `phantich.js` (file riêng, `?v=`): khối dưới "Tài chính — 12 quý" ở tab Chi tiết mã (web + app). dashboard_app.js bọc trong IIFE nên
