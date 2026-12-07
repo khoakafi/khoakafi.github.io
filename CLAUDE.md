@@ -535,6 +535,9 @@ thêm tay vào `LB_GOC`; tự động chỉ còn ẩn/hiện theo ngưỡng than
 (`dau(ten, phu, so)`: tên một dòng có cắt "…", dòng dưới "TB 364 ▲55"). **Test bố cục phải thử thêm font rộng**: `W=1440 RONG=1 node lb.js` (ép DejaVu Sans).
 Hai dòng chip tiêu điểm (`#lbFocus`) bỏ → thành 2 ô cùng kiểu ở cột thứ hai: **BỨT LÊN** (hàng 1) và **TIỀN VÀO** (hàng 2), mỗi ô 6 mã (`.lbDb`); lưới 2 + 9 cột.
 Ba cột đặc biệt chỉ tính mã đang có trong bảng (trước đó chip lấy cả mã đã loại còn sót trong cache: KLB, CTF, NAF). Số "N mã" ở góc phải tính lại lúc vẽ.
+**Dấu ▲▼ so với PHIÊN TRƯỚC (07/12, anh Khoa: "HCM giảm giá mà điểm lại tăng, khó hiểu"):** trước đó ▲▼ so với 5 phiên trước nên mã giảm hôm nay vẫn có ▲ (HCM 07/12: 321 → 303
+nhưng 5 phiên trước 270). Nay `x[mã][7]` = điểm đổi so với phiên trước, ▲▼ trong ô khi ≥ 15 điểm, đầu cột ngành khi TB đổi ≥ 3. "Mới rất khỏe" vẫn theo 5 phiên. Cache `kn_lb5`.
+Điểm vẫn có thể tăng khi giá đứng yên: cửa sổ 20/50/100/200 phiên trượt, đỉnh cũ rơi ra thì vị trí giá cao lên (HCM 04/12: giá bằng 03/12, điểm +19).
 **Bảng tự dài theo màn hình (04/12, anh Khoa: "nhìn cụt cụt, sao không để dài full trang"):** `LB_TOP` không còn cố định 6 — `lbSoDong(grid)` đo DOM sau khi vẽ
 (chiều cao còn lại ÷ 2 hàng ngành, 6–16 dòng), đổi thì vẽ lại một lần; vẽ lại khi đổi cỡ cửa sổ. **Cột Top cố định 10 mã** (anh Khoa 04/12: "để top 10 thôi") → cột 1 = Top (hàng 1) + Mới rất khỏe (hàng 2), Tiền vào ở cột 2 hàng 1, ngành tự lấp phần còn lại. Điện thoại giữ 6. Test: `W=1440 HH=820 RONG=1 node lb.js`.
 

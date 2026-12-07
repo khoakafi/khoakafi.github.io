@@ -902,7 +902,7 @@ async function lbFetchAll(onProg){
 
 /* Ve tu BANG DIEM (nho, vai KB) chu khong tu 2,3MB du lieu gia thoi -> luu
    duoc vao localStorage, mo lai tab la hien ngay khong phai tai lai.
-   x[ma] = [diem doi so voi 5 phien truoc, KL TB 5 phien / TB 20 phien truoc do, % gia 5 phien, diem khung 20, 50, 100, 200]. Phien dang chay (sang) thi bo nen cuoi khi tinh KL. */
+   x[ma] = [diem doi so voi 5 phien truoc, KL TB 5 phien / TB 20 phien truoc do, % gia 5 phien, diem khung 20, 50, 100, 200, diem doi so voi PHIEN TRUOC]. Phien dang chay (sang) thi bo nen cuoi khi tinh KL. */
 function lbTinhDiem(sang){
   const d = {}, x = {};
   Object.keys(lbRaw || {}).forEach(sy => {
@@ -911,7 +911,7 @@ function lbTinhDiem(sang){
     d[sy] = Math.round(v);
     const v5 = lbScore(c, L - 5), K = sang ? L - 1 : L;
     let a = 0, b = 0; for (let i = K - 4; i <= K; i++) a += c[i].v; for (let i = K - 24; i <= K - 5; i++) b += c[i].v;
-    x[sy] = [v5 === null ? null : Math.round(v - v5), b > 0 ? +((a / 5) / (b / 20)).toFixed(2) : null, c[L - 5].c > 0 ? +((c[L].c / c[L - 5].c - 1) * 100).toFixed(1) : null].concat(lbPhan(c, L) || []);
+    x[sy] = [v5 === null ? null : Math.round(v - v5), b > 0 ? +((a / 5) / (b / 20)).toFixed(2) : null, c[L - 5].c > 0 ? +((c[L].c / c[L - 5].c - 1) * 100).toFixed(1) : null].concat(lbPhan(c, L) || [null, null, null, null]).concat([(() => { const v1 = lbScore(c, L - 1); return v1 === null ? null : Math.round(v - v1); })()]);
   });
   return { d, x };
 }
@@ -920,19 +920,21 @@ function lbRender(daDo){
   if (!grid || !lbScores) return;
   const NH = lbNhom();
   const nhom = Object.entries(NH).map(([name, syms]) => {
-    const rows = syms.map(sy => lbScores[sy] == null ? null : { t: sy, sm: lbScores[sy], d5: (lbX[sy] || [])[0] }).filter(Boolean).sort((a, b) => b.sm - a.sm);
-    const co = rows.filter(r => r.d5 != null);
-    return { name, rows, avg: rows.length ? rows.reduce((s, r) => s + r.sm, 0) / rows.length : 0, d5: co.length ? co.reduce((s, r) => s + r.d5, 0) / co.length : null,
+    const rows = syms.map(sy => lbScores[sy] == null ? null : { t: sy, sm: lbScores[sy], d1: (lbX[sy] || [])[7] }).filter(Boolean).sort((a, b) => b.sm - a.sm);
+    const co = rows.filter(r => r.d1 != null);
+    return { name, rows, avg: rows.length ? rows.reduce((s, r) => s + r.sm, 0) / rows.length : 0, d1: co.length ? co.reduce((s, r) => s + r.d1, 0) / co.length : null,
              xep: !/^(KHÁC|VN30)$/.test(name) && rows.length >= 4 };
   }).filter(g => g.rows.length);
   // nganh manh nhat len truoc; nhom qua it ma, "KHAC" va VN30 xep cuoi, khong danh so
   const thu = g => g.name === 'VN30' ? 3 : g.name === 'KHÁC' ? 2 : g.xep ? 0 : 1;
   nhom.sort((a, b) => thu(a) - thu(b) || b.avg - a.avg);
-  const mui = d => d == null || Math.abs(d) < 30 ? '' : `<i class="${d > 0 ? 'lbLen' : 'lbXuong'}" title="${d > 0 ? '+' : ''}${d} điểm trong 5 phiên">${d > 0 ? '▲' : '▼'}</i>`;
+  /* 07/12/2026: dau ▲▼ so voi PHIEN TRUOC (truoc: so voi 5 phien truoc -> HCM giam gia hom nay van hien ▲, anh Khoa: "kho hieu that").
+     Nguong 15 diem — mot phien diem thuong chi doi ~20. Cot "Moi rat khoe" van tinh theo 5 phien. */
+  const mui = d => d == null || Math.abs(d) < 15 ? '' : `<i class="${d > 0 ? 'lbLen' : 'lbXuong'}" title="${d > 0 ? '+' : ''}${d} điểm so với phiên trước">${d > 0 ? '▲' : '▼'}</i>`;
   /* Ba cot dac biet ben trai, cung kieu o mau voi cot nganh (anh Khoa 03/12: "them cot Top"; roi "2 dong tieu diem nhin ki" -> dua thanh cot):
      TOP MANH NHAT (15 ma, cao 2 hang) | BUT LEN (hang 1) / TIEN VAO (hang 2). Chi tinh ma dang co trong bang (khong lay ma da loai con sot trong cache). */
   const o = r => { const b = lbBand(r.sm); return `background:${b.bg};color:${b.fg}${b.bg === '#FFFFFF' ? ';box-shadow:inset 0 0 0 1px var(--border)' : ''}`; };
-  const tat = [...new Set(Object.values(NH).flat())].filter(t => lbScores[t] != null).map(t => { const x = lbX[t] || []; return { t, sm: lbScores[t], d5: x[0], kl: x[1], r5: x[2] }; });
+  const tat = [...new Set(Object.values(NH).flat())].filter(t => lbScores[t] != null).map(t => { const x = lbX[t] || []; return { t, sm: lbScores[t], d5: x[0], kl: x[1], r5: x[2], d1: x[7] }; });
   const top = tat.slice().sort((a, b) => b.sm - a.sm).slice(0, 10);   // anh Khoa 04/12: "Top manh nhat de top 10 thoi"
   // 03/12 toi: "But len" (diem >= 400, +30) khong co loi the, mua duoi con am (kafi-core research/tplus-lb). Anh Khoa: "phai dat 1 muc nao do — mua suc manh"
   // -> chi lay ma VUA LEN nhom Rat khoe: hom nay >= 600 va 5 phien truoc < 600 (kiem dinh: tu muc 600–650 moi co loi the, o T+10 / T+20).
@@ -941,7 +943,7 @@ function lbRender(daDo){
   const dau = (ten, phu, so) => `<div class="lbHd">${so ? `<u>${so}</u>` : ''}<div><span>${ten}</span><small>${phu}</small></div></div>`;
   const trong = '<div class="lbTrong">Chưa có mã nào đạt.</div>';
   const cotTop = `<div class="lbCol lbTopC">${dau('TOP MẠNH NHẤT', top.length + ' mã điểm cao nhất')}` + top.map((r, i) =>
-    `<div class="lbR" onclick="openDetail('${r.t}')" style="${o(r)}"><b><u>${i + 1}</u>${r.t}</b>${mui(r.d5)}<span>${r.sm}</span></div>`).join('') + `</div>`;
+    `<div class="lbR" onclick="openDetail('${r.t}')" style="${o(r)}"><b><u>${i + 1}</u>${r.t}</b>${mui(r.d1)}<span>${r.sm}</span></div>`).join('') + `</div>`;
   const cotLen = `<div class="lbCol lbDb h1" title="Mã vừa lên nhóm Rất khỏe: hôm nay từ 600 điểm, 5 phiên trước còn dưới 600. Số ở giữa = điểm tăng trong 5 phiên">${dau('MỚI RẤT KHỎE', 'vượt 600 trong 5 phiên')}` + (len.map(r =>
     `<div class="lbR" onclick="openDetail('${r.t}')" style="${o(r)}"><b>${r.t}</b><em>+${r.d5}</em><span>${r.sm}</span></div>`).join('') || trong) + `</div>`;
   const cotTien = `<div class="lbCol lbDb h2" title="Khối lượng bình quân 5 phiên gần nhất so với 20 phiên trước đó; chỉ lấy mã từ 1,3 lần và giá 5 phiên tăng">${dau('TIỀN VÀO', 'KL 5 phiên / 20 phiên')}` + (tien.map(r =>
@@ -949,8 +951,8 @@ function lbRender(daDo){
   let rk = 0;
   grid.innerHTML = cotTop + cotLen + cotTien + nhom.map(g => {
     const mo = !!lbMo[g.name], hien = mo ? g.rows : g.rows.slice(0, LB_TOP), con = g.rows.length - LB_TOP;
-    const body = hien.map(r => `<div class="lbR" onclick="openDetail('${r.t}')" style="${o(r)}"><b>${r.t}</b>${mui(r.d5)}<span>${r.sm}</span></div>`).join('');
-    const dl = g.d5 == null || Math.abs(g.d5) < 5 ? '' : ` <em class="${g.d5 > 0 ? 'lbLen' : 'lbXuong'}">${g.d5 > 0 ? '▲' : '▼'}${Math.abs(Math.round(g.d5))}</em>`;
+    const body = hien.map(r => `<div class="lbR" onclick="openDetail('${r.t}')" style="${o(r)}"><b>${r.t}</b>${mui(r.d1)}<span>${r.sm}</span></div>`).join('');
+    const dl = g.d1 == null || Math.abs(g.d1) < 3 ? '' : ` <em class="${g.d1 > 0 ? 'lbLen' : 'lbXuong'}" title="Điểm trung bình ngành so với phiên trước">${g.d1 > 0 ? '▲' : '▼'}${Math.abs(Math.round(g.d1))}</em>`;
     return `<div class="lbCol">${dau(g.name, `TB <b>${Math.round(g.avg)}</b>${dl}`, g.xep ? ++rk : 0)}${body}`
       + (con > 0 ? `<div class="lbThem" data-n="${g.name}">${mo ? 'Thu gọn' : '+' + con + ' mã'}</div>` : '') + `</div>`;
   }).join('');
@@ -988,7 +990,7 @@ async function lbLoad(){
             + ' · ' + Object.keys(lbRaw).length + ' mã';
     { const kq = lbTinhDiem(sang); lbScores = kq.d; lbX = kq.x; }
     lbKhoa = knKhoaPhien(KN_MOC_LB);
-    knGhiCache('kn_lb4', lbKhoa, { d: lbScores, x: lbX, s: lbStamp });
+    knGhiCache('kn_lb5', lbKhoa, { d: lbScores, x: lbX, s: lbStamp });
     lbRaw = null;                       // 2,3MB gia thoi: da tinh xong diem thi tha ra
     lbRender();
   } catch(e){
@@ -1012,7 +1014,7 @@ inits.leader = function(){
           const brd = b.bg==='#FFFFFF' ? ';box-shadow:inset 0 0 0 1px var(--border)' : '';
           return `<span style="border-radius:4px;padding:2px 8px;font-size:10.5px;font-weight:700;background:${b.bg};color:${b.fg}${brd}">${b.rng} ${b.label}</span>`;
         }).join('')}
-        <span class="mini" style="margin-left:auto;font-style:italic">Ngành mạnh nhất xếp trước · ▲▼ điểm đổi từ 30 trong 5 phiên · bấm mã để xem chi tiết</span>
+        <span class="mini" style="margin-left:auto;font-style:italic">Ngành mạnh nhất xếp trước · ▲▼ điểm đổi từ 15 so với phiên trước · bấm mã để xem chi tiết</span>
       </div>
       <div id="lbGrid"></div>
     </div>`;
@@ -1021,7 +1023,7 @@ inits.leader = function(){
      Co ban dung phien roi thi ve ngay, khong tai lai 2,3MB va khong quay vong tron. */
   const khoa = knKhoaPhien(KN_MOC_LB);
   if (lbKhoa !== khoa) {
-    const luu = knDocCache('kn_lb4', khoa);
+    const luu = knDocCache('kn_lb5', khoa);
     if (luu && luu.d) { lbScores = luu.d; lbX = luu.x || {}; lbStamp = luu.s || ''; lbKhoa = khoa; }
   }
   if (lbScores && lbKhoa === khoa) lbRender();
