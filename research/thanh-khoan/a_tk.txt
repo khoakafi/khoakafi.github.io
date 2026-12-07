@@ -1,0 +1,176 @@
+
+======== > MA50 (dang B*) ========
+ GTGD <3    ty: n 1036 | dong o gia cao nhat  93% | gap mo cua sau +1.8%
+   V1 dong cua    TB  +1.87% tv  -1.81% thang  26% t +4.11 tong +1941.1 | 14-20 n524 +2.43 | 21- n512 +1.30
+   V2 mo cua sau  TB  -0.28% tv  -3.10% thang  20% t -0.66 tong  -292.7 | 14-20 n524 +0.77 | 21- n512 -1.36
+ GTGD 3-7   ty: n 144 | dong o gia cao nhat  91% | gap mo cua sau +1.7%
+   V1 dong cua    TB  +0.59% tv  -1.67% thang  28% t +0.72 tong   +84.3 | 14-20 n66 +0.44 | 21- n78 +0.70
+   V2 mo cua sau  TB  -0.64% tv  -3.23% thang  24% t -0.72 tong   -92.3 | 14-20 n66 -0.24 | 21- n78 -0.98
+ GTGD 7-15  ty: n  77 | dong o gia cao nhat  88% | gap mo cua sau +1.9%
+   V1 dong cua    TB  +1.35% tv  -2.06% thang  21% t +0.69 tong  +103.8 | 14-20 n30 +6.52 | 21- n47 -1.95
+   V2 mo cua sau  TB  +0.28% tv  -3.79% thang  22% t +0.14 tong   +21.7 | 14-20 n30 +5.74 | 21- n47 -3.20
+ GTGD >=15  ty: n 167 | dong o gia cao nhat  84% | gap mo cua sau +1.4%
+   V1 dong cua    TB  +6.17% tv  -0.95% thang  44% t +4.00 tong +1030.0 | 14-20 n30 +0.66 | 21- n137 +7.37
+   V2 mo cua sau  TB  +3.57% tv  -1.59% thang  32% t +2.46 tong  +596.6 | 14-20 n30 -0.60 | 21- n137 +4.49
+
+======== <= MA50 (nhu KLB) ========
+ GTGD <3    ty: n  36 | dong o gia cao nhat  94% | gap mo cua sau +1.9%
+   V1 dong cua    TB  +4.47% tv  -0.40% thang  25% t +1.16 tong  +161.0 | 14-20 n19 +7.21 | 21- n17 +1.41
+   V2 mo cua sau  TB  -1.05% tv  -2.87% thang  19% t -0.48 tong   -37.8 | 14-20 n19 -1.25 | 21- n17 -0.83
+ GTGD 3-7   ty: n   3 | dong o gia cao nhat 100% | gap mo cua sau +1.0%
+   V1 dong cua    TB  -5.01% tv  -4.14% thang   0% t -5.38 tong   -15.0 | 14-20 n1 -6.87 | 21- n2 -4.08
+   V2 mo cua sau  TB  -4.13% tv  -3.44% thang   0% t -4.95 tong   -12.4 | 14-20 n1 -3.44 | 21- n2 -4.47
+ GTGD 7-15  ty: n   2 | dong o gia cao nhat 100% | gap mo cua sau +3.2%
+   V1 dong cua    TB  -4.84% tv  -4.84% thang   0% t +nan tong    -9.7 | 14-20 n0 +nan | 21- n2 -4.84
+   V2 mo cua sau  TB  -6.93% tv  -6.93% thang   0% t +nan tong   -13.9 | 14-20 n0 +nan | 21- n2 -6.93
+ GTGD >=15  ty: n   1 | dong o gia cao nhat 100% | gap mo cua sau +3.4%
+   V1 dong cua    TB +10.17% tv +10.17% thang 100% t +nan tong   +10.2 | 14-20 n0 +nan | 21- n1 +10.17
+   V2 mo cua sau  TB  +4.80% tv  +4.80% thang 100% t +nan tong    +4.8 | 14-20 n0 +nan | 21- n1 +4.80
+
+Gan day (tu 2025-06):
+   ABR 2025-08-28 GTGD 0.1 V1 +16.8% V2 +16.8% tran True
+   ABR 2026-08-10 GTGD 0.0 V1 -3.4% V2 -6.8% tran True
+   ABS 2026-07-13 GTGD 0.7 V1 -7.5% V2 -3.4% tran True
+   ABT 2025-07-25 GTGD 0.4 V1 +18.1% V2 +4.7% tran True
+   ADC 2026-01-15 GTGD 0.0 V1 -1.4% V2 -16.3% tran True
+   ADG 2026-03-04 GTGD 0.1 V1 -3.4% V2 -3.4% tran True
+   AGG 2026-06-12 GTGD 2.9 V1 -4.8% V2 -7.4% tran True
+   APG 2025-08-28 GTGD 12.4 V1 -1.6% V2 -8.0% tran True
+   APH 2026-04-29 GTGD 0.8 V1 -3.0% V2 -5.0% tran False
+   API 2026-05-12 GTGD 0.5 V1 -2.1% V2 -3.7% tran True
+   ASP 2025-06-04 GTGD 0.4 V1 -1.0% V2 -4.9% tran True
+   ASP 2025-10-31 GTGD 0.2 V1 -1.7% V2 -2.5% tran True
+   BIC 2025-06-04 GTGD 1.7 V1 -3.0% V2 -3.8% tran True
+   BKC 2025-07-21 GTGD 1.6 V1 +33.8% V2 -6.0% tran True
+   BMC 2025-09-26 GTGD 1.1 V1 -7.1% V2 -13.4% tran True
+   BMC 2026-01-07 GTGD 0.4 V1 -0.7% V2 -7.3% tran True
+   BTW 2025-09-29 GTGD 0.0 V1 -1.9% V2 -1.9% tran True
+   BWE 2026-11-04 GTGD 2.9 V1 -4.7% V2 -1.3% tran True
+   BXH 2025-10-22 GTGD 0.0 V1 -0.4% V2 -0.4% tran True
+   C47 2026-04-07 GTGD 0.6 V1 -1.4% V2 -12.4% tran True
+   CIG 2026-06-08 GTGD 0.5 V1 +8.1% V2 -8.9% tran True
+   CMC 2026-04-24 GTGD 0.0 V1 -6.7% V2 -0.4% tran True
+   CMV 2025-09-16 GTGD 0.0 V1 -5.8% V2 -6.3% tran True
+   CMV 2026-01-12 GTGD 0.0 V1 -6.9% V2 -7.5% tran True
+   CRV 2026-12-03 GTGD 0.0 V1 +6.5% V2 -0.4% tran True
+   CSM 2026-06-22 GTGD 2.1 V1 +10.3% V2 -0.4% tran True
+   CSV 2026-07-16 GTGD 6.3 V1 -11.7% V2 -14.0% tran True
+   CSV 2026-10-08 GTGD 4.1 V1 +1.7% V2 -0.6% tran True
+   DHM 2025-09-11 GTGD 0.2 V1 -4.7% V2 -0.7% tran False
+   DHM 2026-07-16 GTGD 0.2 V1 -7.6% V2 -12.2% tran True
+   DLG 2026-06-10 GTGD 3.0 V1 -6.0% V2 -8.6% tran True
+   DPG 2026-10-20 GTGD 10.2 V1 -0.9% V2 -2.2% tran True
+   DPR 2026-01-06 GTGD 14.7 V1 +2.4% V2 +2.1% tran False
+   DTA 2025-08-19 GTGD 0.3 V1 -10.0% V2 -17.8% tran True
+   DTT 2026-10-12 GTGD 0.0 V1 +9.1% V2 +9.1% tran True
+   EBS 2025-07-23 GTGD 0.0 V1 -0.4% V2 -1.3% tran True
+   ECI 2025-08-01 GTGD 0.5 V1 +7.9% V2 -11.1% tran True
+   FIR 2025-07-14 GTGD 3.4 V1 +2.4% V2 -1.9% tran True
+   FIT 2025-12-01 GTGD 4.0 V1 -5.1% V2 -3.9% tran True
+   GEG 2026-06-30 GTGD 4.9 V1 -7.2% V2 -4.3% tran True
+   GIC 2026-07-15 GTGD 0.1 V1 -5.5% V2 -13.6% tran True
+   GMH 2025-07-21 GTGD 0.0 V1 -1.4% V2 -3.8% tran True
+   GMX 2026-05-18 GTGD 0.0 V1 -7.7% V2 -7.7% tran False
+   HAR 2025-07-08 GTGD 0.8 V1 +14.5% V2 +25.4% tran True
+   HAT 2025-09-05 GTGD 0.1 V1 -7.9% V2 -7.5% tran True
+   HCD 2025-07-02 GTGD 0.3 V1 -0.5% V2 -4.4% tran True
+   HEV 2026-02-23 GTGD 0.0 V1 -18.6% V2 -19.7% tran True
+   HGM 2025-07-17 GTGD 0.9 V1 +5.3% V2 -4.3% tran True
+   HGM 2026-01-29 GTGD 1.9 V1 -13.4% V2 -19.7% tran True
+   HHP 2025-07-22 GTGD 1.3 V1 -0.9% V2 -3.4% tran True
+   HII 2026-04-29 GTGD 0.9 V1 +2.4% V2 -4.3% tran True
+   HII 2026-07-24 GTGD 1.0 V1 +39.3% V2 +30.3% tran True
+   HMH 2026-01-16 GTGD 0.0 V1 -0.4% V2 -0.4% tran True
+   HMR 2025-07-11 GTGD 0.3 V1 -5.1% V2 -5.0% tran True
+   HNA 2026-01-16 GTGD 0.1 V1 -6.2% V2 -6.2% tran True
+   HOM 2025-07-23 GTGD 0.2 V1 +8.3% V2 -0.4% tran True
+   HPX 2026-07-06 GTGD 1.9 V1 -1.7% V2 -5.5% tran True
+   HSL 2025-06-03 GTGD 0.3 V1 +45.1% V2 +35.9% tran True
+   HT1 2025-06-11 GTGD 2.5 V1 -2.9% V2 -4.5% tran True
+   HTI 2025-07-17 GTGD 1.4 V1 +13.2% V2 +5.9% tran True
+   HTI 2025-09-17 GTGD 2.6 V1 -5.1% V2 -4.9% tran False
+   HTL 2026-01-29 GTGD 0.1 V1 -8.3% V2 -3.9% tran True
+   HTL 2026-09-22 GTGD 0.1 V1 -7.1% V2 -1.7% tran True
+   HVN 2026-06-15 GTGD 8.2 V1 -1.5% V2 -4.3% tran True
+   HVT 2025-06-20 GTGD 2.1 V1 +4.2% V2 -1.3% tran True
+   IDI 2026-02-23 GTGD 4.0 V1 -0.5% V2 -1.5% tran True
+   IJC 2026-10-21 GTGD 8.0 V1 -2.8% V2 -3.8% tran False
+   ITC 2025-11-17 GTGD 2.8 V1 -4.0% V2 -5.6% tran True
+   ITD 2026-02-05 GTGD 2.3 V1 -4.0% V2 -3.1% tran False
+   JVC 2025-07-10 GTGD 2.9 V1 +6.1% V2 +2.3% tran False
+   KDM 2025-11-03 GTGD 0.2 V1 +49.3% V2 +49.3% tran True
+   L10 2026-04-20 GTGD 0.0 V1 -0.4% V2 -0.4% tran True
+   LDP 2026-05-19 GTGD 0.3 V1 -7.5% V2 -14.4% tran True
+   LGL 2025-06-18 GTGD 0.3 V1 +22.9% V2 -4.0% tran True
+   LGL 2025-09-22 GTGD 0.9 V1 +0.9% V2 -4.3% tran True
+   LHC 2025-07-28 GTGD 4.3 V1 +17.9% V2 +16.0% tran True
+   LIX 2025-06-09 GTGD 1.0 V1 -0.4% V2 -4.4% tran True
+   LM8 2026-11-12 GTGD 0.0 V1 -4.0% V2 -10.2% tran True
+   LSS 2025-07-31 GTGD 6.0 V1 -1.4% V2 -4.6% tran True
+   LSS 2025-10-02 GTGD 3.8 V1 -5.5% V2 -5.9% tran True
+   MBG 2026-10-09 GTGD 0.3 V1 -0.4% V2 -0.4% tran True
+   MCM 2026-04-20 GTGD 0.7 V1 +4.5% V2 -3.7% tran True
+   MEL 2026-10-19 GTGD 0.0 V1 -0.4% V2 -0.4% tran True
+   MVB 2025-09-26 GTGD 0.2 V1 -10.1% V2 -16.0% tran True
+   MVB 2026-01-07 GTGD 0.0 V1 +2.5% V2 -7.6% tran True
+   MVB 2026-11-06 GTGD 0.0 V1 -3.6% V2 -8.9% tran False
+   MZG 2025-06-20 GTGD 0.6 V1 +20.9% V2 +20.9% tran False
+   NAP 2026-06-29 GTGD 0.0 V1 -10.8% V2 -10.0% tran True
+   NBW 2026-09-23 GTGD 0.0 V1 -0.4% V2 -4.5% tran True
+   NDN 2026-05-14 GTGD 2.3 V1 -5.6% V2 -4.8% tran True
+   NFC 2025-07-02 GTGD 0.3 V1 -3.4% V2 -12.0% tran True
+   NHA 2025-07-14 GTGD 14.0 V1 +3.2% V2 +1.4% tran True
+   NHH 2025-07-10 GTGD 1.9 V1 -1.7% V2 +6.8% tran True
+   NHH 2026-09-21 GTGD 0.6 V1 -5.3% V2 -2.7% tran True
+   NNC 2025-12-01 GTGD 3.5 V1 +14.7% V2 +14.7% tran True
+   NO1 2025-07-31 GTGD 2.3 V1 -5.5% V2 -5.8% tran False
+   NST 2026-01-15 GTGD 0.2 V1 -2.7% V2 -12.5% tran True
+   ONE 2025-12-12 GTGD 0.1 V1 +39.3% V2 +30.2% tran True
+   PDB 2026-07-21 GTGD 0.2 V1 -1.8% V2 -1.8% tran True
+   PGC 2026-02-26 GTGD 2.1 V1 -10.0% V2 -1.3% tran True
+   PGC 2026-08-26 GTGD 0.6 V1 -1.1% V2 -0.4% tran True
+   PHC 2025-08-13 GTGD 1.3 V1 -3.0% V2 -8.5% tran True
+   PHC 2026-04-08 GTGD 0.1 V1 +1.7% V2 +1.3% tran True
+   PIA 2025-11-19 GTGD 0.0 V1 -0.4% V2 -0.4% tran True
+   PJC 2025-08-08 GTGD 0.0 V1 -15.8% V2 -7.4% tran True
+   PLP 2025-07-08 GTGD 0.2 V1 +14.2% V2 +6.9% tran True
+   PLP 2025-08-29 GTGD 0.5 V1 +0.5% V2 -1.4% tran True
+   PLP 2026-09-09 GTGD 0.2 V1 -13.4% V2 -16.2% tran True
+   PMG 2025-09-09 GTGD 0.0 V1 +18.9% V2 +11.1% tran True
+   POT 2026-07-03 GTGD 0.1 V1 -0.9% V2 +9.1% tran True
+   PPS 2026-08-14 GTGD 0.0 V1 -0.4% V2 -0.4% tran True
+   PV2 2026-06-02 GTGD 0.2 V1 -9.5% V2 -17.1% tran True
+   PVB 2025-12-22 GTGD 2.9 V1 +17.9% V2 -1.7% tran True
+   QTC 2025-08-07 GTGD 0.0 V1 -0.4% V2 -3.6% tran False
+   QTC 2026-11-05 GTGD 0.3 V1 +27.1% V2 +40.8% tran True
+   SBG 2025-11-10 GTGD 3.6 V1 -0.4% V2 +4.5% tran True
+   SC5 2025-09-18 GTGD 0.0 V1 -6.2% V2 -8.3% tran True
+   SD5 2026-09-23 GTGD 0.0 V1 -3.0% V2 -4.2% tran True
+   SDC 2026-06-26 GTGD 0.0 V1 +4.1% V2 +4.1% tran True
+   SDG 2026-04-28 GTGD 0.0 V1 -0.4% V2 -0.4% tran True
+   SFG 2026-03-02 GTGD 0.0 V1 -2.6% V2 -5.8% tran True
+   SGH 2025-09-15 GTGD 0.0 V1 -0.4% V2 -0.4% tran True
+   SGN 2026-10-29 GTGD 0.5 V1 +2.5% V2 -0.5% tran True
+   SJS 2026-04-09 GTGD 1.0 V1 -0.8% V2 -5.4% tran True
+   SMA 2025-09-17 GTGD 0.0 V1 -0.8% V2 -1.8% tran True
+   SMC 2025-07-11 GTGD 4.2 V1 +9.1% V2 +2.4% tran True
+   SMC 2026-10-20 GTGD 0.9 V1 -2.8% V2 -5.1% tran True
+   STC 2026-08-18 GTGD 0.0 V1 -1.1% V2 -12.0% tran True
+   SVD 2025-06-26 GTGD 0.2 V1 +15.9% V2 -2.3% tran True
+   TCI 2026-06-03 GTGD 3.0 V1 -1.6% V2 -8.1% tran True
+   TCM 2026-10-28 GTGD 11.9 V1 -10.5% V2 -9.7% tran True
+   TDC 2025-07-28 GTGD 14.7 V1 -0.4% V2 -3.9% tran True
+   TDG 2026-07-08 GTGD 0.1 V1 -7.9% V2 -5.9% tran True
+   TDH 2026-04-22 GTGD 0.3 V1 -0.1% V2 -6.5% tran True
+   TEG 2025-12-23 GTGD 0.3 V1 -5.3% V2 -2.5% tran True
+   TFC 2026-06-19 GTGD 0.3 V1 -6.4% V2 -6.4% tran True
+   TIX 2026-09-23 GTGD 0.0 V1 -0.4% V2 -0.4% tran True
+   TLH 2025-07-01 GTGD 1.4 V1 +5.4% V2 -6.1% tran True
+   TLH 2026-04-14 GTGD 1.0 V1 -2.2% V2 -4.6% tran True
+   TNH 2025-08-18 GTGD 9.2 V1 -4.8% V2 -7.2% tran False
+   TSA 2026-03-20 GTGD 3.0 V1 -4.3% V2 -6.9% tran True
+   TSB 2025-07-14 GTGD 0.1 V1 +2.2% V2 +2.2% tran False
+   TSC 2025-12-01 GTGD 1.3 V1 -3.2% V2 -6.2% tran True
+   TTF 2025-11-28 GTGD 1.4 V1 +11.5% V2 -3.1% tran True
+   TVB 2025-08-27 GTGD 2.5 V1 +2.9% V2 -3.9% tran True
+   TVC 2025-08-27 GTGD 6.3 V1 +1.5% V2 -5.5% tran True
