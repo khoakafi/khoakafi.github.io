@@ -1568,15 +1568,31 @@ function daCaiHomeScreen(){
   try { return (window.navigator.standalone === true) ||
     (window.matchMedia && matchMedia('(display-mode: standalone)').matches); } catch(e){ return false; }
 }
+/* 09/12/2026 (anh Khoa: "sao tren web khong thay thong bao, chi thay tren dien thoai"):
+   - Thong bao TRONG TRANG chi ban khi tab dang MO VA DANG NHIN (tab an thi ngung hoi gia de do ton mang).
+   - Thong bao MAY CHU day (push-scan, ca khi dong tab) chi toi thiet bi da DANG KY — truoc day nut dang ky chi co trong app dien thoai (cai chuong),
+     web may tinh khong co cho nao de dang ky -> may tinh khong bao gio nhan duoc.
+   Nay nut nay luon co tren web, 3 trang thai: chua dang ky -> mo bang nhap ma moi (dang ky may nay nhu dien thoai);
+   da dang ky nhung trinh duyet chua cap quyen -> xin quyen; da du -> bam de gui thu. */
+function knNutTbTrangThai(){
+  const b = document.getElementById('notifBtn'); if (!b) return;
+  const coApi = 'Notification' in window, dk = (typeof window.knDaDangKy === 'function') && window.knDaDangKy(), quyen = coApi && Notification.permission === 'granted';
+  const tt = !dk ? 0 : !quyen ? 1 : 2;
+  if (b.dataset.tt === String(tt)) return; b.dataset.tt = String(tt);
+  b.textContent = ['🔔 Nhận thông báo trên máy này', '🔔 Bật thông báo realtime', '🔔 Thông báo đã bật'][tt];
+  b.title = ['Đăng ký máy này để nhận tín hiệu kể cả khi không mở trang (cần mã mời)', 'Trình duyệt chưa cho phép thông báo — bấm để cấp quyền', 'Máy này đã đăng ký nhận tín hiệu. Bấm để gửi thử một thông báo.'][tt];
+  b.style.background = tt === 2 ? '#fff' : '#e8f7ee'; b.style.borderColor = tt === 2 ? '#DDE1E6' : '#7fd2a1'; b.style.color = tt === 2 ? '#6B7280' : '#0d6e31'; b.style.fontWeight = tt === 2 ? '600' : '700';
+}
 function ensureNotifBanner(){
-  if ('Notification' in window && Notification.permission === 'granted') return;
   const meta = document.getElementById('bgeData');
   if (!meta || document.getElementById('notifBtn')) return;
   const b = document.createElement('button');
   b.id = 'notifBtn'; b.className = 'btn';
   b.style.cssText = 'margin-left:10px;padding:5px 14px;font-size:12px;background:#e8f7ee;border:1px solid #7fd2a1;color:#0d6e31;font-weight:700;border-radius:999px;cursor:pointer';
-  b.textContent = '🔔 Bật thông báo realtime';
+  setTimeout(knNutTbTrangThai, 0); setInterval(knNutTbTrangThai, 2000);
   b.onclick = async () => {
+    if (('Notification' in window) && !((typeof window.knDaDangKy === 'function') && window.knDaDangKy()) && typeof window.knDangKyNhanTinHieu === 'function') { window.knDangKyNhanTinHieu(); return; }
+    if (('Notification' in window) && Notification.permission === 'granted' && typeof window.knTestNotify === 'function') { window.knTestNotify(); return; }
     /* Tren iPhone/iPad, Notification API chi ton tai khi web da duoc THEM VAO
        MAN HINH CHINH. Mo bang tab Safari thi khong co API -> phai huong dan. */
     if (!('Notification' in window)) {
@@ -1601,7 +1617,7 @@ function ensureNotifBanner(){
     const p = await Notification.requestPermission();
     if (p === 'granted') {
       ntfShow('Khoa Nguyen Signal', 'Đã bật thông báo — có tín hiệu mới sẽ báo ngay tại đây khi app đang mở.', 'kn-welcome');
-      b.remove();
+      knNutTbTrangThai();
     }
   };
   meta.parentNode.appendChild(b);

@@ -469,6 +469,16 @@ Anh Khoa: "move watchlist xuống, để dọc thay vì ngang; ↑↓ chuyển m
   thanh `#dPanTog` giữa chart và bảng — bấm để ẩn hẳn bảng (`#dFlex.anPan`, nhớ bằng `localStorage.kn_pan`), chart 1440px: 790 → 885 → 1187px khi ẩn. Watchlist giữ 138px (130px là cắt mất chữ mã).
   Test: scratchpad `pan.js` (đo bề rộng + tràn ngang ở cả 4 tab của bảng).
 
+## Thông báo: web máy tính vs điện thoại (09/12/2026)
+
+Anh Khoa: "sao trên web giờ không thấy thông báo, chỉ thấy trong điện thoại". Hai đường khác nhau:
+- **Trong trang** (`scanNewSignals` / `checkWatchAlerts` → `notifyPush` → `ntfShow`): chỉ chạy khi tab **đang mở và đang nhìn** — `nhipGia` bỏ qua khi `visibilityState !== 'visible'` (đỡ tốn mạng của khách).
+- **Máy chủ đẩy** (workflow push-scan, cả khi đóng tab): chỉ tới thiết bị đã đăng ký vào Google Sheet bằng mã mời (`knDangKyNhanTinHieu`). 09/12: 11 thiết bị (9 Apple, 2 FCM), đẩy đều không lỗi.
+  Trước 09/12 nút đăng ký **chỉ có trong app điện thoại** (cái chuông `#knBell` của app-shell) → Chrome máy tính không có chỗ đăng ký.
+Nay nút `#notifBtn` luôn có trên web (`knNutTbTrangThai`, 3 trạng thái): chưa đăng ký → "Nhận thông báo trên máy này" (mở bảng mã mời); đã đăng ký mà chưa cấp quyền → xin quyền;
+đủ cả → "Thông báo đã bật", bấm để gửi thử. App vẫn giấu nút này và dùng chuông riêng. Máy test (Chromium headless) luôn báo quyền `denied` → test phải giả `Notification.permission` (scratchpad `tb.js`).
+Lưu ý: script quét đẩy trong thư mục scripts có chứa email (VAPID) nên lệnh nào gọi tên file đó sẽ bị plugin riêng tư chặn — xem log run qua `gh api .../jobs/<id>/logs`.
+
 ## Số hiệu suất B★ tính ở đâu
 
 `bstar_books.js` chỉ nướng sẵn đường đến hết năm trước (`BSTAR_CURVE.end`). Phần năm nay `bstarCurve()`
