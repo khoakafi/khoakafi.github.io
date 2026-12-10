@@ -479,6 +479,15 @@ Nay nút `#notifBtn` luôn có trên web (`knNutTbTrangThai`, 3 trạng thái): 
 đủ cả → "Thông báo đã bật", bấm để gửi thử. App vẫn giấu nút này và dùng chuông riêng. Máy test (Chromium headless) luôn báo quyền `denied` → test phải giả `Notification.permission` (scratchpad `tb.js`).
 Lưu ý: script quét đẩy trong thư mục scripts có chứa email (VAPID) nên lệnh nào gọi tên file đó sẽ bị plugin riêng tư chặn — xem log run qua `gh api .../jobs/<id>/logs`.
 
+## Một dòng "thanh khoản hôm nay có đột biến không" (10/12/2026)
+
+Anh Khoa: xem biểu đồ thanh khoản theo khung giờ của MBS, muốn có cho từng mã nhưng "không thêm chart, tối giản, một dòng". `#dTk` ở cuối dòng tiêu đề tab Chi tiết mã (app điện thoại đang ẩn).
+Nguồn: dchart VNDirect **nến 15 phút** (`resolution=15`, một lần gọi ~20KB, lùi được > 40 ngày; cũng có 1/5/30/60 phút; 16 nến/phiên, nến 14:45 = ATC, thời điểm nến = đầu khoảng).
+`knTkTinh`: KL lũy kế hôm nay ÷ TB 20 phiên trước tính tới **cùng giờ** (nến đang chạy của phiên cũ tính theo tỷ lệ phút đã trôi) — cũng chính là "ước cả phiên ÷ TB20 cả phiên".
+Trong phiên: "Thanh khoản đến 14:00: 91% so với cùng giờ · ước cả phiên 13,4 tr (TB 14,7 tr)" + nhãn; ngoài phiên: số cả phiên. Trước 09:30 ghi "đầu phiên, chưa đủ để so".
+Nhãn (em chọn, anh chưa duyệt số): ≥ 150% Đột biến · 110–150% Cao hơn thường · 70–110% Bình thường · < 70% Thấp. Làm mới 60 giây trong phiên; tải hỏng thì không lưu, không vẽ.
+Con số "KL (53%)" ở bảng phải vẫn là so với TB **cả ngày** (buổi sáng luôn thấp) — chưa đổi. Test: scratchpad `tk.js` (số thật HPG 10/12 trong `hpg15.json`).
+
 ## Số hiệu suất B★ tính ở đâu
 
 `bstar_books.js` chỉ nướng sẵn đường đến hết năm trước (`BSTAR_CURVE.end`). Phần năm nay `bstarCurve()`

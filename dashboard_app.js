@@ -3263,6 +3263,7 @@ inits.detail = function(t){
         <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:9px">
           <div class="search-wrap"><input id="dQ" placeholder="Nhập mã hoặc tên công ty…" style="width:206px;padding:6px 11px"><div id="sugg"></div></div>
           <div id="dTitle" style="font-size:15.5px;font-weight:700"></div>
+          <div id="dTk"></div>
           <div id="dRanges" style="display:none"></div>
           <div id="dTpn" style="margin-left:auto"></div>
         </div>
@@ -3472,6 +3473,61 @@ function knDtNapKeBen(t){
     [ds[i+1], ds[i-1]].forEach(knDtNap);
   } catch(e){}
 }
+/* ===== MOT DONG "thanh khoan hom nay co dot bien khong" (10/12/2026, anh Khoa: "khong them chart, toi gian, mot dong") =====
+   Nguon: dchart VNDirect nen 15 phut cua ma (mot lan goi ~20KB, lui duoc > 40 ngay; 16 nen/phien, nen 14:45 = ATC).
+   So KL LUY KE hom nay toi gio hien tai voi TB 20 phien truoc TOI CUNG GIO (nen dang chay cua cac phien cu tinh theo ty le phut da troi).
+   Ty le do cung la "uoc ca phien / TB20 ca phien". Con so "KL (53%)" cu so voi TB ca ngay nen buoi sang luc nao cung thap.
+   Muc (em chon, anh Khoa chua duyet so): >= 150% Dot bien · 110–150% Cao hon thuong · 70–110% Binh thuong · < 70% Thap.
+   Khong luu ket qua hong; lam moi 60 giay trong phien khi dang xem tab. */
+const KN_TK = { ma: null, ts: 0, j: null, cho: null };
+function knTkTinh(j, bayGio){        // bayGio = { ngay:'YYYY-MM-DD', phut: so phut trong ngay (gio VN), trongPhien: bool }
+  const D = {}; (j.t || []).forEach((t, i) => { const d = new Date((Number(t) + 7 * 3600) * 1000), ng = d.toISOString().slice(0, 10); (D[ng] = D[ng] || []).push([d.getUTCHours() * 60 + d.getUTCMinutes(), j.v[i] || 0]); });
+  const ns = Object.keys(D).sort(); if (ns.length < 6) return null;
+  const hn = ns[ns.length - 1], cu = ns.slice(0, -1).slice(-20);
+  const dangChay = bayGio.trongPhien && hn === bayGio.ngay, phut = dangChay ? bayGio.phut : 9999;
+  const tong = n => D[n].reduce((a, x) => a + x[1], 0);
+  // luy ke toi `phut` cua mot phien cu: nen 14:45 (ATC) tinh du khi da toi gio; nen thuong tinh theo ty le phut da troi
+  const luy = n => D[n].reduce((a, x) => { if (x[0] >= 14 * 60 + 45) return a + (phut >= x[0] ? x[1] : 0); const k = Math.max(0, Math.min(1, (phut - x[0]) / 15)); return a + x[1] * k; }, 0);
+  const nay = tong(hn), tbCung = cu.reduce((a, n) => a + luy(n), 0) / cu.length, tbCa = cu.reduce((a, n) => a + tong(n), 0) / cu.length;
+  if (!(tbCung > 0) || !(tbCa > 0)) return null;
+  const tyLe = nay / tbCung;
+  return { ngay: hn, dangChay, phut, nay, tyLe, uoc: tyLe * tbCa, tbCa, soPhien: cu.length, som: dangChay && phut < 9 * 60 + 30 };
+}
+function knTkVe(t){
+  const el = document.getElementById('dTk'); if (!el) return;
+  if (!document.getElementById('knTkCss')) { const st = document.createElement('style'); st.id = 'knTkCss';
+    st.textContent = '#dTk{margin-left:auto;font-size:12.5px;color:#4B5563;white-space:nowrap;display:flex;align-items:center;gap:7px;min-width:0}#dTk:empty{display:none}'
+      + '#dTk b{color:#111827;font-variant-numeric:tabular-nums}#dTk .tkN{font-weight:800;border-radius:999px;padding:2px 10px;font-size:12px}'
+      + '#dTk .tk3{color:#0D6E31;background:#DDF3E5;border:1px solid #9FD9B4}#dTk .tk2{color:#127A3B;background:#F1FAF4;border:1px solid #CDE9D8}#dTk .tk1{color:#4B5563;background:#F3F4F6;border:1px solid #E5E7EB}#dTk .tk0{color:#6B7280;background:#fff;border:1px solid #E5E7EB}'
+      + '.kn-app #dTk{display:none}@media(max-width:1000px){#dTk{margin-left:0;white-space:normal;flex-wrap:wrap;gap:4px 7px}}';
+    document.head.appendChild(st); }
+  if (t !== curT) return;
+  const j = KN_TK.ma === t ? KN_TK.j : null; if (!j) { el.innerHTML = ''; return; }
+  const g = knGioVN(), k = knTkTinh(j, { ngay: g.ngay, phut: Math.floor(g.h * 60 + 1e-6), trongPhien: liveWatch.inSession() || (g.w >= 1 && g.w <= 5 && g.h >= 11.5 && g.h < 13) });
+  if (!k) { el.innerHTML = ''; return; }
+  const tr = v => (v / 1e6 >= 10 ? (v / 1e6).toFixed(1) : (v / 1e6).toFixed(2)).replace('.', ',') + ' tr', pc = Math.round(k.tyLe * 100);
+  const muc = k.tyLe >= 1.5 ? 3 : k.tyLe >= 1.1 ? 2 : k.tyLe >= 0.7 ? 1 : 0, ten = ['Thấp', 'Bình thường', 'Cao hơn thường', 'Đột biến'][muc];
+  const gio = String(Math.floor(k.phut / 60)).padStart(2, '0') + ':' + String(k.phut % 60).padStart(2, '0'), ng = k.ngay.slice(8, 10) + '/' + k.ngay.slice(5, 7);
+  const tip = 'Khối lượng lũy kế so với trung bình ' + k.soPhien + ' phiên trước tính tới cùng giờ. Từ 150% là đột biến.';
+  if (k.som) { el.innerHTML = '<span title="' + tip + '">Thanh khoản: đầu phiên, chưa đủ để so</span>'; return; }
+  el.innerHTML = k.dangChay
+    ? '<span title="' + tip + '">Thanh khoản đến ' + gio + ': <b>' + pc + '%</b> so với cùng giờ · ước cả phiên <b>' + tr(k.uoc) + '</b> (TB ' + tr(k.tbCa) + ')</span><span class="tkN tk' + muc + '">' + ten + '</span>'
+    : '<span title="' + tip + '">Thanh khoản phiên ' + ng + ': <b>' + tr(k.nay) + '</b> = <b>' + pc + '%</b> TB ' + k.soPhien + ' phiên</span><span class="tkN tk' + muc + '">' + ten + '</span>';
+}
+async function knTkNap(t){
+  try {
+    if (!t || (window.HH && window.HH.meta && window.HH.meta[t])) { const e = document.getElementById('dTk'); if (e) e.innerHTML = ''; return; }
+    const han = liveWatch.inSession() ? 55000 : 600000;
+    if (KN_TK.ma === t && KN_TK.j && Date.now() - KN_TK.ts < han) { knTkVe(t); return; }
+    if (KN_TK.ma !== t) { const e = document.getElementById('dTk'); if (e) e.innerHTML = ''; }
+    const to = Math.floor(Date.now() / 1000) + 3600, r = await jget('https://dchart-api.vndirect.com.vn/dchart/history?symbol=' + t + '&resolution=15&from=' + (to - 86400 * 45) + '&to=' + to);
+    if (!r || !r.t || r.t.length < 60) return;            // tai hong / thieu -> khong luu, khong ve
+    KN_TK.ma = t; KN_TK.j = r; KN_TK.ts = Date.now();
+    knTkVe(t);
+  } catch(e){}
+}
+setInterval(function(){ try { const v = document.getElementById('view-detail'); if (!curT || !v || v.style.display === 'none' || document.visibilityState !== 'visible') return;
+  if (liveWatch.inSession()) knTkNap(curT); else knTkVe(curT); } catch(e){} }, 60000);
 /* Logo doanh nghiep canh ten ma o dong tieu de (07/12/2026, anh Khoa). Anh dat SAU chu trong DOM roi day len truoc bang `order:-1`
    — __finSym() doc ma tu nut con DAU TIEN cua #dTitle, chen anh len dau la hong. Khong co logo thi tu an. */
 function knLogoTit(t){
@@ -3484,6 +3540,7 @@ function knLogoTit(t){
 async function loadDetail(t){
   curT = t;
   try { knVeWl(); } catch(e){}
+  try { knTkNap(t); } catch(e){}
   try { const tg = document.getElementById('dPanTog'), fx = document.getElementById('dFlex');
     if (tg && fx && !tg.__kn) { tg.__kn = 1; let an = false; try { an = localStorage.getItem('kn_pan') === '0'; } catch(e){}
       fx.classList.toggle('anPan', an);
