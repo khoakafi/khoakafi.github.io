@@ -576,3 +576,18 @@ Mã: GTGD TB20 ≥ 0,5 tỷ và có giao dịch ngoại (~270). **Số VNDirect 
 Trong phiên: VPS `getliststockdata/<mã,...>` (`fBVol`×10 = CP, `fBValue`×1000 = VND — khớp VNDirect) cho ~260 mã + VNDirect chỉ số hôm nay; mỗi phút.
 % sở hữu theo ngày = (1 − currentRoom/totalRoom) × trần %; trần % = totalRoom phiên cuối ÷ số CP (vốn hóa ÷ giá). Khớp CafeF (ACB 21,8% vs 21,98%).
 Không chia room cho số CP từng ngày (FPT nhảy 2 điểm khi đổi số CP). CafeF GDKhoiNgoai bỏ qua PageSize (chỉ 20 dòng) — không dùng.
+
+## VN-Index không tính nhóm Vin — "ex-Vin" (11/12/2026, anh Khoa: "để đi sale cho dễ")
+
+Thẻ `#tqEx` trong tab Toàn cảnh (`tongquan.js`: `exNap` nạp lười `exvin_data.js`, `exMoc` zigzag 20% trên chỉ số không Vin, `exVe`), link chia sẻ `#ex-vin`.
+Dữ liệu `window.EXVIN` do workflow **`ex-vin.yml`** (repo web, 16:41 / 20:11 VN + bấm tay; ô `thu`=1 chỉ in kiểm, ô `vin` đổi danh sách mã) chạy `scripts/ex-vin.mjs`,
+commit `[AUTO] ex-vin <ngày>`; sw.js xếp vào nhóm dữ liệu. Mặc định loại **VIC, VHM, VRE, VPL** (ảnh AmiBroker anh Khoa gửi chỉ loại VIC, VHM).
+- Cách tính: tỷ trọng w = vốn hóa mã ÷ vốn hóa VN-Index (VNDirect `ratios` MARKETCAP theo ngày); lợi suất ngày không Vin = (r chỉ số − Σw(t−1)·r mã) ÷ (1 − Σw(t−1)),
+  nối từ 15/12/2017 cùng mốc VN-Index. P/E = (vốn hóa − vốn hóa Vin) ÷ (vốn hóa/PE − Σ vốn hóa mã/PE mã); P/B tương tự.
+- Vốn hóa VN-Index trên VNDirect chỉ có từ 19/07/2019 → trước đó = tổng vốn hóa mã sàn HOSE × 0,9979 (hệ số khớp ngày đầu có số; 10/12/2026 khớp 0,9960).
+  Mã Vin chỉ tính khi có giá ngày đó (VPL có dòng vốn hóa cuối quý trước khi niêm yết). VIC lỗ (31/12/2021–31/10/2022, P/E null) → lợi nhuận VIC tính 0.
+- dchart VNDirect trả **406** nếu gửi `Accept: application/json` — chỉ gửi User-Agent.
+- Lệch với ảnh AmiBroker (9,17 hiện tại; 20,68 tháng 4/2018): P/E lịch sử VNDirect trước giữa 2022 là số ghi nhận lại, và ta loại 4 mã thay vì 2.
+  P/B VN-Index của VNDirect nhảy 1,82 → 1,49 trong một phiên 31/03/2020 (số nguồn, không sửa) → nhãn "Đáy 03/2020" ghi P/B 1,30.
+- Số 10/12/2026: VN-Index 1.672 / không Vin 1.289; Vin 32,1% vốn hóa; P/E 10,5 → 8,9 (chỉ 4/2.233 phiên thấp hơn); P/B 1,79 → 1,39; không Vin −24,1% từ đỉnh 04/09/2025.
+- Test: scratchpad `ex.js` (`W=390`, `HOVER=1`, `KH=750`, `PE=1`). Màn hình hẹp chỉ ghi nhãn các đáy, bỏ chữ "Đáy".

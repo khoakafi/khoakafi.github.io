@@ -187,7 +187,24 @@
 #view-tq .lgf.x,#tqModal .lgf.x{border-bottom-color:#9CA3AF}
 @media(max-width:1100px){#view-tq .tqdb{grid-template-columns:1fr}#view-tq .tqL{border-right:0;border-bottom:1px solid var(--border)}}
 @media(max-width:600px){#view-tq .tqL{padding:18px 14px 14px}#view-tq .tqR{padding:16px 12px 14px}#view-tq .tqL .an{font-size:27px}#view-tq .tqg{gap:6px}#view-tq .tqg .o{padding:9px 8px 8px}
-  #view-tq .tqg .v{font-size:18px}#view-tq .tqg .l{font-size:11px}#view-tq .tqg .f{flex-direction:column;align-items:flex-start;gap:1px}#view-tq .tqR .tqc{height:260px}#view-tq .tqkq .o b{font-size:17px}}`;
+  #view-tq .tqg .v{font-size:18px}#view-tq .tqg .l{font-size:11px}#view-tq .tqg .f{flex-direction:column;align-items:flex-start;gap:1px}#view-tq .tqR .tqc{height:260px}#view-tq .tqkq .o b{font-size:17px}}
+#view-tq .tqexk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:2px 0 10px}
+#view-tq .tqexk .o{border:1px solid var(--border);border-radius:10px;padding:10px 14px;min-width:0}
+#view-tq .tqexk .o.g{border-color:#9FD9B4;background:#F3FBF6}
+#view-tq .tqexk .o span{display:flex;align-items:center;gap:7px;font-size:12.5px;color:#4B5563}
+#view-tq .tqexk .o span i{display:inline-block;width:14px;height:3px;border-radius:2px}
+#view-tq .tqexk .o>b{display:block;font-size:24px;font-weight:800;color:#111827;line-height:1.2;margin:3px 0 2px;font-variant-numeric:tabular-nums}
+#view-tq .tqexk .o.g>b{color:#128A3E}
+#view-tq .tqexk .o em{font-style:normal;font-size:12.5px;color:#6B7280}
+#view-tq .tqexk .o em b{color:#111827}
+#view-tq .tqexn{font-size:14px;color:#1F2937;line-height:1.5;margin:0 0 12px}
+#view-tq .tqexn b{color:#111827}
+#view-tq .tqexh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+#view-tq .tqexh .tqleg{margin:0}
+#view-tq .tqkh2{display:inline-flex;background:var(--panel2);border-radius:9px;padding:3px;gap:2px}
+#view-tq .tqkh2 button{border:0;background:none;border-radius:7px;padding:4px 11px;font:600 12.5px Inter,system-ui,sans-serif;color:#4B5563;cursor:pointer}
+#view-tq .tqkh2 button.on{background:#fff;color:var(--green-dark);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+@media(max-width:760px){#view-tq .tqexk{grid-template-columns:1fr 1fr;gap:8px}#view-tq .tqexk .o{padding:9px 11px}#view-tq .tqexk .o>b{font-size:20px}#view-tq .tqexn{font-size:13.5px}}`;
     document.head.appendChild(s);
   }
 
@@ -332,6 +349,12 @@
       <div class="ghi">VN-Index 01/2018 – 11/2026, không tính cổ tức và phí. Quá khứ không bảo đảm tương lai.</div>
     </div>
   </div>
+</div>
+
+<div class="card" id="tqEx">
+  <div class="tqhd"><div><div class="tqt">VN-Index không tính nhóm Vingroup</div>
+    <div class="tqs">Nhóm Vin chiếm tỷ trọng rất lớn trong VN-Index. Bỏ nhóm này ra để thấy phần còn lại của thị trường đang ở đâu và đắt hay rẻ.</div></div></div>
+  <div id="tqExIn"><div class="mini">Đang tải dữ liệu…</div></div>
 </div>
 
 <div class="card">
@@ -500,14 +523,97 @@ Nguồn: VNDirect, NHNN. Quy tắc cố định, không dùng mô hình học m�
       .finally(() => { ftdDangTai = false; });
   }
 
+  /* ===== VN-Index KHONG TINH NHOM VINGROUP (11/12/2026, anh Khoa: "lam bieu do VN-Index ex-Vin, cho len web de di sale") =====
+     Du lieu: exvin_data.js (window.EXVIN) do workflow ex-vin.yml dung moi ngay (scripts/ex-vin.mjs) — nap luoi khi mo tab.
+     d ngay · vni VN-Index · ex chi so khong Vin (noi tu cung moc 15/12/2017) · pe/pb khong Vin · peV/pbV VN-Index · w ty trong Vin (%). */
+  const EXC = '#18A34B', VNC = '#475569';
+  let exCharts = [], exKhoang = 0, exDangTai = false;
+  function exNap(){
+    const box = document.getElementById('tqExIn'); if (!box) return;
+    if (window.EXVIN && window.EXVIN.d && window.EXVIN.d.length > 500) { exVe(); return; }
+    if (exDangTai) return; exDangTai = true;
+    const s = document.createElement('script'); s.src = 'exvin_data.js';
+    s.onload = () => { exDangTai = false; if (window.EXVIN && window.EXVIN.d && window.EXVIN.d.length > 500) exVe(); else box.innerHTML = '<div class="mini">Chưa có dữ liệu — thử tải lại trang.</div>'; };
+    s.onerror = () => { exDangTai = false; box.innerHTML = '<div class="mini">Chưa tải được dữ liệu — thử tải lại trang.</div>'; };
+    document.head.appendChild(s);
+  }
+  // dinh / day lon cua chi so khong Vin (zigzag 20%) -> ghi P/E, P/B tai do
+  function exMoc(E){ const p = E.ex, n = p.length, o = []; let dir = 0, hi = 0, lo = 0;
+    for (let i = 1; i < n; i++) { if (p[i] > p[hi]) hi = i; if (p[i] < p[lo]) lo = i;
+      if (dir <= 0 && p[i] >= p[lo] * 1.2) { o.push({ k: lo, day: 1 }); dir = 1; hi = i; lo = i; }
+      else if (dir >= 0 && p[i] <= p[hi] * 0.8) { o.push({ k: hi, day: 0 }); dir = -1; lo = i; hi = i; } }
+    return o.filter(m => m.k > 0 && E.pe[m.k] != null); }
+  function exVe(){
+    const E = window.EXVIN, box = document.getElementById('tqExIn'); if (!E || !box) return;
+    const n = E.d.length, L = n - 1, so = (v, d = 1) => v == null ? '—' : vn(v, d), mmyy = d => d.slice(5, 7) + '/' + d.slice(0, 4);
+    const moc = exMoc(E), day = moc.filter(m => m.day);
+    const coPe = E.pe.filter(v => v != null), reHon = coPe.filter(v => v < E.pe[L]).length;
+    let kd = 0; for (let i = 1; i < n; i++) if (E.ex[i] > E.ex[kd]) kd = i;                         // dinh cao nhat cua phan khong Vin
+    const tuDinh = (E.ex[L] / E.ex[kd] - 1) * 100, vniTuDinh = (E.vni[L] / E.vni[kd] - 1) * 100, dau = v => (v > 0 ? '+' : v < 0 ? '−' : '') + vn(Math.abs(v), 1) + '%';
+    const soDay = day.slice(-2).map(m => `đáy ${mmyy(E.d[m.k])} là <b>${so(E.pe[m.k])}</b>`).join(', ');
+    box.innerHTML = `
+      <div class="tqexk">
+        <div class="o"><span><i style="background:${VNC}"></i>VN-Index</span><b>${so(E.vni[L], 0)}</b><em>P/E <b>${so(E.peV[L])}</b> · P/B <b>${so(E.pbV[L], 2)}</b></em></div>
+        <div class="o g"><span><i style="background:${EXC}"></i>Không tính nhóm Vin</span><b>${so(E.ex[L], 0)}</b><em>P/E <b>${so(E.pe[L])}</b> · P/B <b>${so(E.pb[L], 2)}</b></em></div>
+        <div class="o"><span>Nhóm Vin chiếm</span><b>${so(E.w[L])}%</b><em>vốn hóa VN-Index</em></div>
+        <div class="o"><span>Không Vin từ đỉnh ${mmyy(E.d[kd])}</span><b>${dau(tuDinh)}</b><em>VN-Index cùng giai đoạn <b>${dau(vniTuDinh)}</b></em></div>
+      </div>
+      <div class="tqexn">Bỏ ${E.loai.join(', ')} ra, phần còn lại của thị trường đang giao dịch ở P/E <b>${so(E.pe[L])}</b> (VN-Index ${so(E.peV[L])}) — từ ${mmyy(E.d[0])} đến nay chỉ có <b>${vn(reHon, 0)}</b> trong ${vn(coPe.length, 0)} phiên P/E thấp hơn hôm nay${soDay ? `; ${soDay}` : ''}.</div>
+      <div class="tqexh"><div class="tqleg tqleg2"><span><i style="background:${VNC}"></i>VN-Index</span><span><i style="background:${EXC}"></i>Không tính nhóm Vin</span></div>
+        <div class="tqkh2">${[['3 năm', 750], ['5 năm', 1250], ['Tất cả', 0]].map(([t, k]) => `<button data-n="${k}" class="${k === exKhoang ? 'on' : ''}">${t}</button>`).join('')}</div></div>
+      <div class="tqc" id="tqExW1" style="height:250px"><canvas id="tqExC1" aria-label="VN-Index và chỉ số không tính nhóm Vingroup"></canvas></div>
+      <div class="tqt tqt2">P/E <span class="tqvh">ô ghi định giá phần không Vin tại các đỉnh, đáy lớn</span></div>
+      <div class="tqc" id="tqExW2" style="height:230px"><canvas id="tqExC2" aria-label="P/E của VN-Index và của phần không tính nhóm Vingroup"></canvas></div>
+      <div class="ft" style="margin-top:8px">Cách tính: chỉ số không Vin = VN-Index trừ phần đóng góp của ${E.loai.join(', ')} theo tỷ trọng vốn hóa từng ngày, nối từ cùng mốc ${ngay(E.d[0])}. P/E, P/B = (vốn hóa − vốn hóa nhóm Vin) ÷ (lợi nhuận, vốn chủ − phần của nhóm Vin).
+      Nguồn: VNDirect, cập nhật ${ngay(E.asof)}. P/E trước giữa 2022 theo số VNDirect ghi nhận lại nên có thể thấp hơn số tính đúng thời điểm; giai đoạn VIC lỗ (2022) phần lợi nhuận của VIC tính là 0. Chỉ mang tính tham khảo, không phải khuyến nghị đầu tư.</div>`;
+    box.querySelectorAll('.tqkh2 button').forEach(b => { b.onclick = () => { exKhoang = +b.dataset.n; exVe(); }; });
+    exCharts.forEach(c => { try { c.destroy(); } catch(e){} }); exCharts = [];
+    if (typeof Chart === 'undefined') return;
+    const i0 = exKhoang ? Math.max(0, n - exKhoang) : 0, lab = E.d.slice(i0), cat = a => a.slice(i0);
+    const cuoi = (mauNhan) => ({ id: 'exCuoi', afterDatasetsDraw(ch){ const g = ch.ctx, dat = [];
+      ch.data.datasets.forEach((d, i) => { const m = ch.getDatasetMeta(i), p = m.data[m.data.length - 1]; if (!p || d.data[d.data.length - 1] == null) return;
+        let y = p.y - 16; while (dat.some(v => Math.abs(v - y) < 22)) y += 24; dat.push(y);
+        cham(g, p.x, p.y, d.borderColor); pill(g, mauNhan(d.data[d.data.length - 1]), p.x - 34, y, d.borderColor, '#fff'); }); } });
+    const ds = (data, mau, w) => ({ data, borderColor: mau, borderWidth: w, pointRadius: 0, tension: .15, spanGaps: true });
+    const c1 = new Chart(document.getElementById('tqExC1'), { type: 'line', plugins: [cuoi(v => vn(v, 0))],
+      data: { labels: lab, datasets: [ds(cat(E.vni), VNC, 1.6), ds(cat(E.ex), EXC, 2.2)] },
+      options: { ...coBan, layout: { padding: { top: 26, right: 4 } }, scales: { x: trucX(nhanX(lab)), y: trucY(v => vn(v, 0)) } } });
+    const nhanMoc = { id: 'exMoc', afterDatasetsDraw(ch){ const { ctx: g, chartArea: a, scales: { x, y } } = ch, nho = ch.width < 620, dat = [];   // man hinh hep: chi ghi cac day
+     
+      moc.filter(m => m.k >= i0 && (!nho || m.day)).forEach(m => { const px = x.getPixelForValue(m.k - i0), py = y.getPixelForValue(E.pe[m.k]);
+        const t = (nho ? '' : m.day ? 'Đáy ' : 'Đỉnh ') + mmyy(E.d[m.k]) + (nho ? ' · ' + so(E.pe[m.k]) : ' · P/E ' + so(E.pe[m.k]) + ' · P/B ' + so(E.pb[m.k], 2));
+        g.save(); g.font = '700 11.5px ' + FONT; const w = g.measureText(t).width + 16; g.restore();
+        let ty = m.day ? Math.min(a.bottom - 12, py + 26) : Math.max(a.top + 12, py - 26), tx = Math.max(a.left + w / 2, Math.min(a.right - w / 2 - (nho ? 50 : 0), px));
+        const dung = () => dat.some(v => Math.abs(v.x - tx) < (v.w + w) / 2 + 4 && Math.abs(v.y - ty) < 23);
+        const ty0 = ty, huong = m.day ? 1 : -1, ngoai = () => ty < a.top - 14 || ty > a.bottom - 4;
+        for (const buoc of [0, 1, -1, 2, -2, -3]) { ty = ty0 + huong * buoc * 24; if (!dung() && !ngoai()) break; }   // chong chu: thu cac nac tren/duoi
+        if (dung() || ngoai()) return;
+        dat.push({ x: tx, y: ty, w });
+        g.save(); g.strokeStyle = 'rgba(71,85,105,.55)'; g.lineWidth = 1; g.setLineDash([2, 2]); g.beginPath(); g.moveTo(px, py); g.lineTo(px, ty + (ty > py ? -10 : 10)); g.stroke(); g.restore();
+        cham(g, px, py, m.day ? '#128A3E' : '#475569'); pill(g, t, tx, ty, '#fff', m.day ? '#128A3E' : '#374151', m.day ? '#9FD9B4' : '#D1D5DB'); }); } };
+    const c2 = new Chart(document.getElementById('tqExC2'), { type: 'line', plugins: [nhanMoc, cuoi(v => vn(v, 1))],
+      data: { labels: lab, datasets: [ds(cat(E.peV), VNC, 1.3), ds(cat(E.pe), EXC, 2.2)] },
+      options: { ...coBan, layout: { padding: { top: 22, right: 4, bottom: 4 } }, scales: { x: trucX(nhanX(lab)), y: trucY(v => vn(v, 0)) } } });
+    exCharts = [c1, c2];
+    box.querySelectorAll('.tqvx,.tqdot,.tqbox').forEach(x => x.remove());
+    conTro([{ chart: c1, wrap: document.getElementById('tqExW1'), y: i => E.ex[i0 + i], mau: () => EXC }, { chart: c2, wrap: document.getElementById('tqExW2'), y: i => E.pe[i0 + i] == null ? E.peV[i0 + i] : E.pe[i0 + i], mau: () => EXC }],
+      i => { const k = i0 + i; return `<div class="d">${ngay(E.d[k])}</div>
+        <div class="r"><span><i style="background:${VNC}"></i>VN-Index</span><b>${so(E.vni[k], 0)}</b></div>
+        <div class="r"><span><i style="background:${EXC}"></i>Không tính nhóm Vin</span><b>${so(E.ex[k], 0)}</b></div>
+        <div class="r"><span>P/E VN-Index → không Vin</span><b>${so(E.peV[k])} → ${so(E.pe[k])}</b></div>
+        <div class="r"><span>P/B VN-Index → không Vin</span><b>${so(E.pbV[k], 2)} → ${so(E.pb[k], 2)}</b></div>
+        <div class="r"><span>Nhóm Vin / vốn hóa VN-Index</span><b>${so(E.w[k])}%</b></div>`; });
+    if (location.hash === '#ex-vin' && !exVe.daCuon) { exVe.daCuon = 1; setTimeout(() => { const c = document.getElementById('tqEx'); if (c) c.scrollIntoView({ block: 'start' }); }, 80); }
+  }
+
   function render(){
     const el = document.getElementById('view-tq'); if (!el) return;
     const T = window.TQ;
     if (!T || !T.N || T.N.length < 300) { el.innerHTML = '<div class="card"><b>Toàn cảnh thị trường</b><div class="mini" style="margin-top:6px">Chưa tải được dữ liệu — thử tải lại trang.</div></div>'; return; }
     css();
     const X = tinh(T);
-    if (!ve) { el.innerHTML = html(T, X); veChart(T, X); ve = true; napFtd(); }
-    else charts.forEach(c => { try { c.resize(); } catch(e){} });
+    if (!ve) { el.innerHTML = html(T, X); veChart(T, X); ve = true; napFtd(); exNap(); }
+    else { charts.concat(exCharts).forEach(c => { try { c.resize(); } catch(e){} }); }
   }
   function hien(){
     document.querySelectorAll('[id^="view-"]').forEach(x => { x.style.display = 'none'; });
@@ -537,7 +643,7 @@ Nguồn: VNDirect, NHNN. Quy tắc cố định, không dùng mô hình học m�
     const wrap = document.getElementById('view-market').parentElement;
     const d = document.createElement('div'); d.id = 'view-tq'; d.style.display = 'none';
     const foot = wrap.querySelector('footer'); wrap.insertBefore(d, foot || null);
-    if (location.hash === '#toan-canh') setTimeout(hien, 300);   // link chia sẻ cho khách
+    if (location.hash === '#toan-canh' || location.hash === '#ex-vin') setTimeout(hien, 300);   // link chia sẻ cho khách (#ex-vin: cuộn tới thẻ VN-Index không Vin)
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', them); else them();
 })();
