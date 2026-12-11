@@ -53,10 +53,13 @@ if (THU) { // ngay VN-Index thieu von hoa nhung co P/E
   console.log(`  P/B VNINDEX ${I.pb[D].toFixed(2)} | tong von hoa / tong von chu ${(cb / bk).toFixed(2)}`);
 }
 // ---- tinh ----
+/* Ma Vin dang LO thi VNDirect khong tra P/E (VIC 31/12/2021 – 31/10/2022) -> phan loi nhuan cua ma do tinh la 0, P/E ex-Vin giai doan do hoi cao hon thuc.
+   P/E, P/B lich su cua VNDirect truoc giua 2022 dung BCTC cong bo SAU ngay do -> dinh 2018, 2021–22 thap hon so tinh dung thoi diem. */
 const out = { d: [], vni: [], ex: [], pe: [], pb: [], peV: [], pbV: [], w: [] }; let ex = null, truoc = null;
 for (const d of NG) {
   let capV = 0, lnV = 0, vcV = 0; const co = [];
-  for (const c of VIN) { const cp = R[c].cap[d]; if (!(cp > 0)) continue; co.push(c); capV += cp; const pe = R[c].pe[d], pb = R[c].pb[d]; if (pe != null && pe !== 0) lnV += cp / pe; if (pb > 0) vcV += cp / pb; }
+  for (const c of VIN) { const cp = R[c].cap[d]; if (!(cp > 0) || !(R[c].px[d] > 0)) continue;   // chi tinh khi ma DANG niem yet (co gia ngay do) — VPL co dong von hoa cuoi quy tu truoc khi len san
+    co.push(c); capV += cp; const pe = R[c].pe[d], pb = R[c].pb[d]; if (pe != null && pe !== 0) lnV += cp / pe; if (pb > 0) vcV += cp / pb; }
   const capI = I.cap[d], lnI = capI / I.pe[d], vcI = capI / I.pb[d];
   if (ex == null) ex = VNI[d];
   else { let sw = 0, swr = 0; for (const c of VIN) { const cp0 = R[c].cap[truoc], p0 = R[c].px[truoc], p1 = R[c].px[d]; if (!(cp0 > 0) || !(p0 > 0) || !(p1 > 0)) continue; const w = cp0 / I.cap[truoc]; sw += w; swr += w * (p1 / p0 - 1); }
