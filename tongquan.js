@@ -352,8 +352,8 @@
 </div>
 
 <div class="card" id="tqEx">
-  <div class="tqhd"><div><div class="tqt">VN-Index không tính nhóm Vingroup</div>
-    <div class="tqs">Nhóm Vin chiếm tỷ trọng rất lớn trong VN-Index. Bỏ nhóm này ra để thấy phần còn lại của thị trường đang ở đâu và đắt hay rẻ.</div></div></div>
+  <div class="tqhd"><div><div class="tqt">VN-Index và phần còn lại khi bỏ nhóm Vin</div>
+    <div class="tqs">Đường xám là VN-Index đầy đủ, vẫn có nhóm Vin. Đường xanh là cùng chỉ số đó nếu bỏ nhóm Vin ra, để thấy phần còn lại của thị trường đang ở đâu và đắt hay rẻ.</div></div></div>
   <div id="tqExIn"><div class="mini">Đang tải dữ liệu…</div></div>
 </div>
 
@@ -553,13 +553,13 @@ Nguồn: VNDirect, NHNN. Quy tắc cố định, không dùng mô hình học m�
     const soDay = day.slice(-2).map(m => `đáy ${mmyy(E.d[m.k])} là <b>${so(E.pe[m.k])}</b>`).join(', ');
     box.innerHTML = `
       <div class="tqexk">
-        <div class="o"><span><i style="background:${VNC}"></i>VN-Index</span><b>${so(E.vni[L], 0)}</b><em>P/E <b>${so(E.peV[L])}</b> · P/B <b>${so(E.pbV[L], 2)}</b></em></div>
+        <div class="o"><span><i style="background:${VNC}"></i>VN-Index (có nhóm Vin)</span><b>${so(E.vni[L], 0)}</b><em>P/E <b>${so(E.peV[L])}</b> · P/B <b>${so(E.pbV[L], 2)}</b></em></div>
         <div class="o g"><span><i style="background:${EXC}"></i>Không tính nhóm Vin</span><b>${so(E.ex[L], 0)}</b><em>P/E <b>${so(E.pe[L])}</b> · P/B <b>${so(E.pb[L], 2)}</b></em></div>
         <div class="o"><span>Nhóm Vin chiếm</span><b>${so(E.w[L])}%</b><em>vốn hóa VN-Index</em></div>
         <div class="o"><span>Không Vin từ đỉnh ${mmyy(E.d[kd])}</span><b>${dau(tuDinh)}</b><em>VN-Index cùng giai đoạn <b>${dau(vniTuDinh)}</b></em></div>
       </div>
       <div class="tqexn">Bỏ ${E.loai.join(', ')} ra, phần còn lại của thị trường đang giao dịch ở P/E <b>${so(E.pe[L])}</b> (VN-Index ${so(E.peV[L])}) — từ ${mmyy(E.d[0])} đến nay chỉ có <b>${vn(reHon, 0)}</b> trong ${vn(coPe.length, 0)} phiên P/E thấp hơn hôm nay${soDay ? `; ${soDay}` : ''}.</div>
-      <div class="tqexh"><div class="tqleg tqleg2"><span><i style="background:${VNC}"></i>VN-Index</span><span><i style="background:${EXC}"></i>Không tính nhóm Vin</span></div>
+      <div class="tqexh"><div class="tqleg tqleg2"><span><i style="background:${VNC}"></i>VN-Index (có nhóm Vin)</span><span><i style="background:${EXC}"></i>Không tính nhóm Vin</span></div>
         <div class="tqkh2">${[['3 năm', 750], ['5 năm', 1250], ['Tất cả', 0]].map(([t, k]) => `<button data-n="${k}" class="${k === exKhoang ? 'on' : ''}">${t}</button>`).join('')}</div></div>
       <div class="tqc" id="tqExW1" style="height:250px"><canvas id="tqExC1" aria-label="VN-Index và chỉ số không tính nhóm Vingroup"></canvas></div>
       <div class="tqt tqt2">P/E <span class="tqvh">ô ghi định giá phần không Vin tại các đỉnh, đáy lớn</span></div>
