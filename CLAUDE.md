@@ -595,4 +595,6 @@ commit `[AUTO] ex-vin <ngày>`; sw.js xếp vào nhóm dữ liệu. Mặc địn
 - Lệch với ảnh AmiBroker (9,17 hiện tại; 20,68 tháng 4/2018): P/E lịch sử VNDirect trước giữa 2022 là số ghi nhận lại, và ta loại 4 mã thay vì 2.
   P/B VN-Index của VNDirect nhảy 1,82 → 1,49 trong một phiên 31/03/2020 (số nguồn, không sửa) → nhãn "Đáy 03/2020" ghi P/B 1,30.
 - Số 10/12/2026: VN-Index 1.672 / không Vin 1.289; Vin 32,1% vốn hóa; P/E 10,5 → 8,9 (chỉ 4/2.233 phiên thấp hơn); P/B 1,79 → 1,39; không Vin −24,1% từ đỉnh 04/09/2025.
+- **Lời văn (anh Khoa 11/12: "gọn, đơn giản, chuyên nghiệp như analyst, đừng máy móc"):** gọi là "VN-Index loại trừ Vingroup"; tiêu đề ngắn, chú thích một dòng, số kèm "lần";
+  không giải thích kiểu "biểu đồ trên là… biểu đồ dưới là…", không đếm "4 trong 2.233 phiên". Câu tóm tắt tự so P/E hôm nay với 2 đáy gần nhất (`cauDay`).
 - Test: scratchpad `ex.js` (`W=390`, `TO=1` phóng to, `MOB=1`, `KHM=750`) và `hv.js` (rê chuột khi phóng to, đổi cỡ, đổi tab).

@@ -361,8 +361,8 @@ html.tqKhoa{overflow:hidden}
 </div>
 
 <div class="card" id="tqEx">
-  <div class="tqhd"><div><div class="tqt">VN-Index và phần còn lại khi bỏ nhóm Vin</div>
-    <div class="tqs">Biểu đồ trên là VN-Index đầy đủ, vẫn có nhóm Vin. Biểu đồ dưới là cùng chỉ số đó nếu bỏ nhóm Vin ra. Mỗi biểu đồ ghi P/E, P/B tại các đỉnh, đáy lớn của chu kỳ.</div></div></div>
+  <div class="tqhd"><div><div class="tqt">VN-Index và VN-Index loại trừ Vingroup</div>
+    <div class="tqs">Định giá P/E, P/B tại các đỉnh và đáy của chu kỳ</div></div></div>
   <div id="tqExIn"><div class="mini">Đang tải dữ liệu…</div></div>
 </div>
 
@@ -565,26 +565,27 @@ Nguồn: VNDirect, NHNN. Quy tắc cố định, không dùng mô hình học m�
     const E = window.EXVIN, box = document.getElementById('tqExIn'); if (!E || !box) return;
     const n = E.d.length, L = n - 1, so = (v, d = 1) => v == null ? '—' : vn(v, d), mmyy = d => d.slice(5, 7) + '/' + d.slice(0, 4);
     const moc = exMoc(E.ex, E.pe), mocV = exMoc(E.vni, E.peV), day = moc.filter(m => m.day);
-    const coPe = E.pe.filter(v => v != null), reHon = coPe.filter(v => v < E.pe[L]).length;
     let kd = 0; for (let i = 1; i < n; i++) if (E.ex[i] > E.ex[kd]) kd = i;                         // dinh cao nhat cua phan khong Vin
     const tuDinh = (E.ex[L] / E.ex[kd] - 1) * 100, vniTuDinh = (E.vni[L] / E.vni[kd] - 1) * 100, dau = v => (v > 0 ? '+' : v < 0 ? '−' : '') + vn(Math.abs(v), 1) + '%';
-    const soDay = day.slice(-2).map(m => `đáy ${mmyy(E.d[m.k])} là <b>${so(E.pe[m.k])}</b>`).join(', ');
+    const dayGan = day.slice(-2), lietKe = dayGan.map(m => `${mmyy(E.d[m.k])} (${so(E.pe[m.k])} lần)`).join(' và ');
+    const cauDay = !dayGan.length ? '' : dayGan.every(m => E.pe[L] < E.pe[m.k]) ? ` Mức P/E này thấp hơn mức tại ${dayGan.length > 1 ? 'các đáy' : 'đáy'} ${lietKe}.`
+      : ` P/E tại ${dayGan.length > 1 ? 'các đáy' : 'đáy'} gần nhất: ${lietKe}.`;
     box.innerHTML = `
       <div class="tqexk">
-        <div class="o"><span><i style="background:${VNC}"></i>VN-Index (có nhóm Vin)</span><b>${so(E.vni[L], 0)}</b><em>P/E <b>${so(E.peV[L])}</b> · P/B <b>${so(E.pbV[L], 2)}</b></em></div>
-        <div class="o g"><span><i style="background:${EXC}"></i>Không tính nhóm Vin</span><b>${so(E.ex[L], 0)}</b><em>P/E <b>${so(E.pe[L])}</b> · P/B <b>${so(E.pb[L], 2)}</b></em></div>
-        <div class="o"><span>Nhóm Vin chiếm</span><b>${so(E.w[L])}%</b><em>vốn hóa VN-Index</em></div>
-        <div class="o"><span>Không Vin từ đỉnh ${mmyy(E.d[kd])}</span><b>${dau(tuDinh)}</b><em>VN-Index cùng giai đoạn <b>${dau(vniTuDinh)}</b></em></div>
+        <div class="o"><span><i style="background:${VNC}"></i>VN-Index</span><b>${so(E.vni[L], 0)}</b><em>P/E <b>${so(E.peV[L])}</b> · P/B <b>${so(E.pbV[L], 2)}</b></em></div>
+        <div class="o g"><span><i style="background:${EXC}"></i>Loại trừ Vingroup</span><b>${so(E.ex[L], 0)}</b><em>P/E <b>${so(E.pe[L])}</b> · P/B <b>${so(E.pb[L], 2)}</b></em></div>
+        <div class="o"><span>Tỷ trọng nhóm Vingroup</span><b>${so(E.w[L])}%</b><em>trong vốn hóa VN-Index</em></div>
+        <div class="o"><span>Loại trừ Vingroup, từ đỉnh ${mmyy(E.d[kd])}</span><b>${dau(tuDinh)}</b><em>VN-Index cùng kỳ <b>${dau(vniTuDinh)}</b></em></div>
       </div>
-      <div class="tqexn">Bỏ ${E.loai.join(', ')} ra, phần còn lại của thị trường đang giao dịch ở P/E <b>${so(E.pe[L])}</b> (VN-Index ${so(E.peV[L])}) — từ ${mmyy(E.d[0])} đến nay chỉ có <b>${vn(reHon, 0)}</b> trong ${vn(coPe.length, 0)} phiên P/E thấp hơn hôm nay${soDay ? `; ${soDay}` : ''}.</div>
-      <div class="tqexh"><div class="tqt tqt2" style="margin:0"><i class="tqvach" style="background:${VNC}"></i>VN-Index (có nhóm Vin) <span class="tqvh">ô ghi P/E, P/B tại các đỉnh, đáy lớn của chu kỳ</span></div>
+      <div class="tqexn">Loại trừ nhóm Vingroup (${E.loai.join(', ')}), thị trường đang giao dịch ở P/E <b>${so(E.pe[L])} lần</b> và P/B <b>${so(E.pb[L], 2)} lần</b>, so với ${so(E.peV[L])} lần và ${so(E.pbV[L], 2)} lần của VN-Index.${cauDay}</div>
+      <div class="tqexh"><div class="tqt tqt2" style="margin:0"><i class="tqvach" style="background:${VNC}"></i>VN-Index <span class="tqvh">P/E · P/B tại các đỉnh, đáy chu kỳ</span></div>
         <div class="tqexr"><div class="tqkh2">${[['3 năm', 750], ['5 năm', 1250], ['Tất cả', 0]].map(([t, k]) => `<button data-n="${k}" class="${k === exKhoang ? 'on' : ''}">${t}</button>`).join('')}</div>
           <button class="tqpt" id="tqExTo" title="${exTo ? 'Thu nhỏ (Esc)' : 'Phóng to toàn màn hình'}"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${exTo ? '<path d="M6 2v4H2M10 14v-4h4M10 2v4h4M6 14v-4H2"/>' : '<path d="M2 6V2h4M14 10v4h-4M14 6V2h-4M2 10v4h4"/>'}</svg>${exTo ? 'Thu nhỏ' : 'Phóng to'}</button></div></div>
       <div class="tqc" id="tqExW1" style="height:260px"><canvas id="tqExC1" aria-label="VN-Index, ghi P/E và P/B tại các đỉnh đáy lớn"></canvas></div>
-      <div class="tqt tqt2"><i class="tqvach" style="background:${EXC}"></i>VN-Index không tính nhóm Vin <span class="tqvh">bỏ ${E.loai.join(', ')} · ô ghi P/E, P/B của phần còn lại</span></div>
-      <div class="tqc" id="tqExW2" style="height:260px"><canvas id="tqExC2" aria-label="VN-Index không tính nhóm Vingroup, ghi P/E và P/B tại các đỉnh đáy lớn"></canvas></div>
-      <div class="ft" style="margin-top:8px">Cách tính: chỉ số không Vin = VN-Index trừ phần đóng góp của ${E.loai.join(', ')} theo tỷ trọng vốn hóa từng ngày, nối từ cùng mốc ${ngay(E.d[0])}. P/E, P/B = (vốn hóa − vốn hóa nhóm Vin) ÷ (lợi nhuận, vốn chủ − phần của nhóm Vin).
-      Nguồn: VNDirect, cập nhật ${ngay(E.asof)}. P/E trước giữa 2022 theo số VNDirect ghi nhận lại nên có thể thấp hơn số tính đúng thời điểm; giai đoạn VIC lỗ (2022) phần lợi nhuận của VIC tính là 0. Chỉ mang tính tham khảo, không phải khuyến nghị đầu tư.</div>`;
+      <div class="tqt tqt2"><i class="tqvach" style="background:${EXC}"></i>VN-Index loại trừ Vingroup <span class="tqvh">không gồm ${E.loai.join(', ')}</span></div>
+      <div class="tqc" id="tqExW2" style="height:260px"><canvas id="tqExC2" aria-label="VN-Index loại trừ nhóm Vingroup, ghi P/E và P/B tại các đỉnh đáy lớn"></canvas></div>
+      <div class="ft" style="margin-top:8px">Nguồn: VNDirect, số liệu đến ${ngay(E.asof)}. Chỉ số loại trừ Vingroup tính từ VN-Index sau khi bỏ đóng góp của ${E.loai.join(', ')} theo tỷ trọng vốn hóa hằng ngày (cùng gốc ${ngay(E.d[0])}); P/E, P/B tính trên vốn hóa, lợi nhuận và vốn chủ sở hữu của phần còn lại.
+      Định giá trước giữa 2022 theo số liệu VNDirect điều chỉnh hồi tố; giai đoạn VIC lỗ (2022), lợi nhuận VIC ghi nhận bằng 0. Thông tin chỉ để tham khảo, không phải khuyến nghị đầu tư.</div>`;
     box.querySelectorAll('.tqkh2 button').forEach(b => { b.onclick = () => { exKhoang = +b.dataset.n; exVe(); }; });
     const nutTo = document.getElementById('tqExTo'); if (nutTo) nutTo.onclick = () => exDatTo(!exTo);
     if (exTo) { const the = document.getElementById('tqEx'), w1 = document.getElementById('tqExW1'), w2 = document.getElementById('tqExW2');   // phong to: hai bieu do chia nhau phan man hinh con lai
@@ -625,11 +626,11 @@ Nguồn: VNDirect, NHNN. Quy tắc cố định, không dùng mô hình học m�
     box.querySelectorAll('.tqvx,.tqdot,.tqbox').forEach(x => x.remove());
     conTro([{ chart: c1, wrap: document.getElementById('tqExW1'), y: i => E.vni[i0 + i], mau: () => VNC }, { chart: c2, wrap: document.getElementById('tqExW2'), y: i => E.ex[i0 + i], mau: () => EXC }],
       i => { const k = i0 + i; return `<div class="d">${ngay(E.d[k])}</div>
-        <div class="r"><span><i style="background:${VNC}"></i>VN-Index (có Vin)</span><b>${so(E.vni[k], 0)}</b></div>
+        <div class="r"><span><i style="background:${VNC}"></i>VN-Index</span><b>${so(E.vni[k], 0)}</b></div>
         <div class="r"><span>P/E · P/B</span><b>${so(E.peV[k])} · ${so(E.pbV[k], 2)}</b></div>
-        <div class="r"><span><i style="background:${EXC}"></i>Không tính nhóm Vin</span><b>${so(E.ex[k], 0)}</b></div>
+        <div class="r"><span><i style="background:${EXC}"></i>Loại trừ Vingroup</span><b>${so(E.ex[k], 0)}</b></div>
         <div class="r"><span>P/E · P/B</span><b>${so(E.pe[k])} · ${so(E.pb[k], 2)}</b></div>
-        <div class="r"><span>Nhóm Vin / vốn hóa VN-Index</span><b>${so(E.w[k])}%</b></div>`; });
+        <div class="r"><span>Tỷ trọng nhóm Vingroup</span><b>${so(E.w[k])}%</b></div>`; });
     if (location.hash === '#ex-vin' && !exVe.daCuon) { exVe.daCuon = 1; setTimeout(() => { const c = document.getElementById('tqEx'); if (c) c.scrollIntoView({ block: 'start' }); }, 80); }
   }
 
