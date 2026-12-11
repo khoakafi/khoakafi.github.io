@@ -579,7 +579,12 @@ Không chia room cho số CP từng ngày (FPT nhảy 2 điểm khi đổi số 
 
 ## VN-Index không tính nhóm Vin — "ex-Vin" (11/12/2026, anh Khoa: "để đi sale cho dễ")
 
-Thẻ `#tqEx` trong tab Toàn cảnh (`tongquan.js`: `exNap` nạp lười `exvin_data.js`, `exMoc` zigzag 20% trên chỉ số không Vin, `exVe`), link chia sẻ `#ex-vin`.
+Thẻ `#tqEx` trong tab Toàn cảnh (`tongquan.js`: `exNap` nạp lười `exvin_data.js`, `exVe`), link chia sẻ `#ex-vin`.
+**Bố cục (anh Khoa chốt 11/12: "đừng làm 2 chart so sánh — tách riêng có Vin và ex-Vin, ghi P/E, P/B ở các đỉnh đáy lớn của chu kỳ", "có nút phóng to"):**
+hai biểu đồ RIÊNG, mỗi cái một đường — trên VN-Index có Vin (xám, P/E·P/B của VN-Index), dưới không Vin (xanh, P/E·P/B phần còn lại). **Không vẽ chồng hai đường, không vẽ lại chart P/E.**
+`exMoc(p, pe)` = zigzag **18%** trên từng chuỗi (20% làm VN-Index mất đáy 04/2025 vì chỉ giảm 18,4%) + đỉnh/đáy tạm khi đã lùi/hồi ≥ 10%; `nhanMoc` đặt ô chữ ngoài đường giá
+(giữa / lệch trái / lệch phải, chọn chỗ gần điểm nhất), có ô "Hiện tại". Màn hình hẹp chỉ ghi đáy + "Nay", ưu tiên mốc gần. Nút **Phóng to** (`exDatTo`, `#tqEx.to` phủ toàn màn hình,
+Esc / đổi tab thì thu lại, hai biểu đồ chia đôi chiều cao còn lại; màn thấp < 820px ẩn câu tóm tắt + chân thẻ).
 Dữ liệu `window.EXVIN` do workflow **`ex-vin.yml`** (repo web, 16:41 / 20:11 VN + bấm tay; ô `thu`=1 chỉ in kiểm, ô `vin` đổi danh sách mã) chạy `scripts/ex-vin.mjs`,
 commit `[AUTO] ex-vin <ngày>`; sw.js xếp vào nhóm dữ liệu. Mặc định loại **VIC, VHM, VRE, VPL** (ảnh AmiBroker anh Khoa gửi chỉ loại VIC, VHM).
 - Cách tính: tỷ trọng w = vốn hóa mã ÷ vốn hóa VN-Index (VNDirect `ratios` MARKETCAP theo ngày); lợi suất ngày không Vin = (r chỉ số − Σw(t−1)·r mã) ÷ (1 − Σw(t−1)),
@@ -590,4 +595,4 @@ commit `[AUTO] ex-vin <ngày>`; sw.js xếp vào nhóm dữ liệu. Mặc địn
 - Lệch với ảnh AmiBroker (9,17 hiện tại; 20,68 tháng 4/2018): P/E lịch sử VNDirect trước giữa 2022 là số ghi nhận lại, và ta loại 4 mã thay vì 2.
   P/B VN-Index của VNDirect nhảy 1,82 → 1,49 trong một phiên 31/03/2020 (số nguồn, không sửa) → nhãn "Đáy 03/2020" ghi P/B 1,30.
 - Số 10/12/2026: VN-Index 1.672 / không Vin 1.289; Vin 32,1% vốn hóa; P/E 10,5 → 8,9 (chỉ 4/2.233 phiên thấp hơn); P/B 1,79 → 1,39; không Vin −24,1% từ đỉnh 04/09/2025.
-- Test: scratchpad `ex.js` (`W=390`, `HOVER=1`, `KH=750`, `PE=1`). Màn hình hẹp chỉ ghi nhãn các đáy, bỏ chữ "Đáy".
+- Test: scratchpad `ex.js` (`W=390`, `TO=1` phóng to, `MOB=1`, `KHM=750`) và `hv.js` (rê chuột khi phóng to, đổi cỡ, đổi tab).
