@@ -276,6 +276,12 @@ Web repo nhánh `claude/vigilant-albattani-2mwupw`, `research/ma50/KET-QUA.md` (
 MA50 cắm xuống (thấp hơn 20 phiên trước): 51 deal +4,6%/deal vs đi lên 86 deal +9,2% — p 0,24, đổi chiều theo năm (thắng 2023, 2024), bỏ nhóm mất VTP/GVR/VPG
 → tổng 1.021% → 789%. Giả thuyết H-MA50 ghi trước: kiểm lại khi có ≥ 25 deal mới từ 08/12/2026; đạt thì thử hạ tỷ trọng, không lọc bỏ.
 
+## Volume at Price (12/12/2026) — KHÔNG DÙNG
+
+Web repo nhánh `claude/vigilant-albattani-2mwupw`, `research/vap/KET-QUA.md` (đặc tả `DAC-TA.md`). VAP từ nến ngày (ô 1%, 120 phiên): "vùng dày chặn giá" thô −0,7%/10 phiên
+nhưng là nhiễu vị trí (vùng mỏng nằm sát đỉnh cũ, có đà) — kiểm soát vị trí thì hết; "đỡ giá" còn ngược lý thuyết; hàng kẹp phía trên điểm nổ B★ không ảnh hưởng (p 0,44).
+Bài học: so sánh vùng giá phải kiểm soát **vị trí trong biên độ** và đà trước đó, kiểm định tỷ lệ phải **theo cụm tháng**, không đếm từng lần độc lập.
+
 ## Phân tích cơ bản chuyên sâu (15/10/2026)
 
 `phantich.js` (file riêng, `?v=`): khối dưới "Tài chính — 12 quý" ở tab Chi tiết mã (web + app). dashboard_app.js bọc trong IIFE nên
