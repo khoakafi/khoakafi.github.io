@@ -1,0 +1,27 @@
+
+===== DO GIA (giam ve vung) =====
+ [2014-20] day: n 3999 lai10 +0.36% giu duoc 47.0% | giua: n 7069 lai10 +0.49% giu duoc 44.7% | mong: n 1562 lai10 +0.26% giu duoc 40.8%
+        day - mong: lai -0.00 (t -0.01), ty le giu duoc +6.2 diem
+ [2021-] day: n 6852 lai10 -0.01% giu duoc 42.1% | giua: n 13530 lai10 +0.16% giu duoc 41.6% | mong: n 2742 lai10 +0.44% giu duoc 40.9%
+        day - mong: lai -1.13 (t -3.09), ty le giu duoc +1.2 diem
+ [tat ca] day: n 10851 lai10 +0.12% giu duoc 43.9% | giua: n 20599 lai10 +0.27% giu duoc 42.7% | mong: n 4304 lai10 +0.37% giu duoc 40.9%
+        day - mong: lai -0.52 (t -2.18), ty le giu duoc +3.0 diem
+
+===== CHAN GIA (tang len vung) =====
+ [2014-20] day: n 3728 lai10 +0.57% bi chan 53.2% | giua: n 7089 lai10 +0.57% bi chan 52.9% | mong: n 1631 lai10 +2.07% bi chan 50.9%
+        day - mong: lai -0.90 (t -2.47), ty le bi chan +2.3 diem
+ [2021-] day: n 6495 lai10 +0.11% bi chan 56.7% | giua: n 13034 lai10 +0.37% bi chan 55.2% | mong: n 3186 lai10 +1.17% bi chan 53.3%
+        day - mong: lai -0.50 (t -1.58), ty le bi chan +3.4 diem
+ [tat ca] day: n 10223 lai10 +0.28% bi chan 55.4% | giua: n 20123 lai10 +0.44% bi chan 54.4% | mong: n 4817 lai10 +1.47% bi chan 52.5%
+        day - mong: lai -0.72 (t -2.91), ty le bi chan +2.9 diem
+do: ty le day 43.9% vs mong 40.9% z +3.39
+chan: ty le day 55.4% vs mong 52.5% z +3.38
+
+===== HANG KEP PHIA TREN DIEM NO B* (134 deal) =====
+  1/3 nhieu hang (>= 26.5% KL 250 phien o tren): TB +7.22% thang 41% | 1/3 it hang (<= 0.5%): TB +11.29% thang 45% | t -0.78 p 0.436
+  2014-2020: nhieu n5 +3.81 | it n4 -4.82
+  2021-2026: nhieu n39 +7.66 | it n40 +12.90
+  giua: +3.07%  | trung vi % hang tren: 7.2%
+
+p-value: [('do ty le', 0.0007), ('chan ty le', 0.0007), ('chan lai', 0.0036), ('do lai', 0.029), ('B* hang tren', 0.436)] 
+qua Holm: ['do ty le', 'chan ty le', 'chan lai']
