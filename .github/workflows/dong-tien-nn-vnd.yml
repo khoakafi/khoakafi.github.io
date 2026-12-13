@@ -1,0 +1,21 @@
+name: Dong tien - bu khoi ngoai VNDirect (nhanh nghien cuu)
+on:
+  push:
+    branches: [claude/vigilant-albattani-2mwupw]
+    paths: [scripts/dong-tien/tai-nn-vnd.mjs, .github/workflows/dong-tien-nn-vnd.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  tai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: node scripts/dong-tien/tai-nn-vnd.mjs
+      - run: |
+          git config user.name "kafi-research" && git config user.email "research@kafi.local"
+          git add -f data/dong-tien/khoi_ngoai_vnd.json.gz && git commit -qm "dong tien: khoi ngoai VNDirect 2018-2021"
+          for k in 1 2 3 4; do git pull -q --rebase origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break; sleep $((k*5)); done
