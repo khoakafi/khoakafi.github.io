@@ -1,0 +1,24 @@
+===== MOI LENH (lai rong %, da tru phi 0,4%) =====
+T1_XA    | 14-20: n249 TB +7.89 tv +0.30 thang 51% t +2.02 giu 9.4t | 21-: n539 TB +3.77 tv -5.46 thang 35% t +0.72 giu 7.8t | tat ca: n788 TB +5.07 tv -4.17 thang 40% t +1.85 giu 8.3t
+T1_XB    | 14-20: n241 TB +12.46 tv -0.92 thang 49% t +1.94 giu 12.3t | 21-: n521 TB +3.45 tv -5.94 thang 32% t +0.48 giu 9.6t | tat ca: n762 TB +6.30 tv -4.46 thang 37% t +1.81 giu 10.4t
+T1_XC    | 14-20: n218 TB +18.48 tv -3.09 thang 44% t +1.68 giu 22.0t | 21-: n459 TB +3.33 tv -8.37 thang 28% t +0.63 giu 14.7t | tat ca: n677 TB +8.20 tv -7.19 thang 33% t +1.76 giu 17.0t
+T2_XA    | 14-20: n15 TB -5.73 tv -7.91 thang 27% t -3.07 giu 4.5t | 21-: n120 TB +5.87 tv -3.60 thang 38% t +2.22 giu 7.9t | tat ca: n135 TB +4.58 tv -3.79 thang 37% t +1.69 giu 7.5t
+T2_XB    | 14-20: n15 TB -4.32 tv -6.53 thang 27% t -2.02 giu 7.1t | 21-: n120 TB +4.68 tv -2.91 thang 35% t +1.55 giu 10.1t | tat ca: n135 TB +3.68 tv -3.38 thang 34% t +1.19 giu 9.8t
+T2_XC    | 14-20: n15 TB +4.01 tv -4.70 thang 33% t -0.24 giu 13.2t | 21-: n117 TB +3.79 tv -4.25 thang 31% t +1.53 giu 14.4t | tat ca: n132 TB +3.81 tv -4.35 thang 31% t +1.42 giu 14.3t
+E0_dong  | 14-20: n15 TB +0.39 tv -1.55 thang 20% t -0.48 giu 2.5t | 21-: n121 TB +7.99 tv -0.47 thang 46% t +4.28 giu 3.8t | tat ca: n136 TB +7.15 tv -0.94 thang 43% t +3.57 giu 3.6t
+E0_mo    | 14-20: n15 TB -0.67 tv -3.98 thang 27% t -1.30 giu 2.1t | 21-: n121 TB +4.90 tv -1.57 thang 33% t +2.55 giu 2.9t | tat ca: n136 TB +4.28 tv -1.63 thang 32% t +2.07 giu 2.8t
+
+===== DANH MUC (5 vi the x 20%, khong margin) =====
+E0_dong  2014->: tong  +299.2%  CAGR +11.3%/nam  sut max   -9.9%  Sharpe 0.96 | 2014-20: tong    +2.3%  CAGR  +0.3%/nam  sut max   -5.9%  Sharpe 0.12 | 2021->: tong  +295.6%  CAGR +26.1%/nam  sut max   -9.9%  Sharpe 1.52
+E0_mo    2014->: tong  +187.8%  CAGR  +8.5%/nam  sut max  -11.3%  Sharpe 0.71 | 2014-20: tong    -2.1%  CAGR  -0.3%/nam  sut max   -9.1%  Sharpe -0.12 | 2021->: tong  +194.2%  CAGR +19.9%/nam  sut max  -11.3%  Sharpe 1.13
+T2_XA    2014->: tong   +85.5%  CAGR  +4.9%/nam  sut max  -30.4%  Sharpe 0.40 | 2014-20: tong    -6.9%  CAGR  -1.0%/nam  sut max  -11.3%  Sharpe -0.27 | 2021->: tong  +121.3%  CAGR +14.3%/nam  sut max  -30.4%  Sharpe 0.78
+T2_XB    2014->: tong   +65.1%  CAGR  +4.0%/nam  sut max  -37.3%  Sharpe 0.33 | 2014-20: tong    -4.9%  CAGR  -0.7%/nam  sut max  -10.3%  Sharpe -0.10 | 2021->: tong   +88.9%  CAGR +11.3%/nam  sut max  -37.3%  Sharpe 0.64
+T2_XC    2014->: tong   +42.5%  CAGR  +2.8%/nam  sut max  -32.8%  Sharpe 0.25 | 2014-20: tong    -5.3%  CAGR  -0.8%/nam  sut max  -13.5%  Sharpe -0.09 | 2021->: tong   +33.0%  CAGR  +4.9%/nam  sut max  -32.8%  Sharpe 0.35
+T1_XA    2014->: tong  +239.4%  CAGR  +9.9%/nam  sut max  -39.8%  Sharpe 0.51 | 2014-20: tong  +132.3%  CAGR +12.8%/nam  sut max  -33.3%  Sharpe 0.66 | 2021->: tong   +29.0%  CAGR  +4.4%/nam  sut max  -39.8%  Sharpe 0.37
+T1_XB    2014->: tong  +248.5%  CAGR +10.1%/nam  sut max  -49.3%  Sharpe 0.49 | 2014-20: tong  +108.1%  CAGR +11.0%/nam  sut max  -33.5%  Sharpe 0.58 | 2021->: tong    +6.6%  CAGR  +1.1%/nam  sut max  -48.4%  Sharpe 0.26
+T1_XC    2014->: tong  +188.8%  CAGR  +8.5%/nam  sut max  -41.8%  Sharpe 0.45 | 2014-20: tong   +80.5%  CAGR  +8.8%/nam  sut max  -33.1%  Sharpe 0.48 | 2021->: tong   +60.3%  CAGR  +8.3%/nam  sut max  -40.1%  Sharpe 0.50
+
+Phu (hau kiem chinh thuc o dac ta): 3 vi the x 33%:
+E0_mo    2021->: tong  +252.1%  CAGR +23.6%/nam  sut max  -14.9%  Sharpe 1.12
+T2_XA    2021->: tong  +255.0%  CAGR +23.8%/nam  sut max  -34.4%  Sharpe 1.02
+T1_XA    2021->: tong    +3.5%  CAGR  +0.6%/nam  sut max  -59.3%  Sharpe 0.19
