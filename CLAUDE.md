@@ -282,6 +282,12 @@ Web repo nhánh `claude/vigilant-albattani-2mwupw`, `research/vap/KET-QUA.md` (�
 nhưng là nhiễu vị trí (vùng mỏng nằm sát đỉnh cũ, có đà) — kiểm soát vị trí thì hết; "đỡ giá" còn ngược lý thuyết; hàng kẹp phía trên điểm nổ B★ không ảnh hưởng (p 0,44).
 Bài học: so sánh vùng giá phải kiểm soát **vị trí trong biên độ** và đà trước đó, kiểm định tỷ lệ phải **theo cụm tháng**, không đếm từng lần độc lập.
 
+## Mua/quản lý theo nến tuần (13/12/2026) — KHÔNG ĐẠT
+
+Web repo nhánh `claude/vigilant-albattani-2mwupw`, `research/tuan/KET-QUA.md` (đặc tả `DAC-TA.md`). Danh mục 2021–: B★ ngày mua mở cửa phiên sau +19,9%/năm, sụt −11%;
+tín hiệu B★ + quản lý tuần +14,3%, sụt −30%; B★ tuần (Weinstein giai đoạn 2) +4,4%, sụt −40%. Thua vì trả lại lãi (đỉnh +21% → chốt +6%), cắt lỗ đóng tuần trượt xa (21% lệnh lỗ > 10%).
+Hậu kiểm: lỡ trần thì mua đóng cửa thứ Sáu cùng tuần + giữ luật bán ngày ≈ mua mở cửa phiên sau — luật bán phải theo ngày.
+
 ## Phân tích cơ bản chuyên sâu (15/10/2026)
 
 `phantich.js` (file riêng, `?v=`): khối dưới "Tài chính — 12 quý" ở tab Chi tiết mã (web + app). dashboard_app.js bọc trong IIFE nên
