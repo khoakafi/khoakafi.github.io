@@ -11,10 +11,10 @@ const NN = {}, TK = {}, TD = {}, loi = [];
 async function cafef(file, ma, y){
   const out = []; let p = 1;
   for (;;) {
-    const j = await jget(`${CF}${file}?Symbol=${ma}&StartDate=01/01/${y}&EndDate=12/31/${y}&PageIndex=${p}&PageSize=100`);
+    const j = await jget(`${CF}${file}?Symbol=${ma}&StartDate=01/01/${y}&EndDate=12/31/${y}&PageIndex=${p}&PageSize=30`);
     const d = j?.Data?.Data; const rows = Array.isArray(d) ? d : (d?.ListDataTudoanh || []);
     out.push(...rows); const tot = j?.Data?.TotalCount || 0;
-    if (!rows.length || out.length >= tot || p > 6) break; p++; await sleep(150);
+    if (!rows.length || out.length >= tot || p > 25) break; p++; await sleep(150);
   }
   return out;
 }
