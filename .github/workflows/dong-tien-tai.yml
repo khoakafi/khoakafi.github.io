@@ -2,7 +2,7 @@ name: Dong tien - tai khoi ngoai, dat lenh, tu doanh (chi chay tren nhanh nghien
 on:
   push:
     branches: [claude/vigilant-albattani-2mwupw]
-    paths: [scripts/dong-tien/tai.mjs, .github/workflows/dong-tien-tai.yml]
+    paths: [scripts/dong-tien/tai.mjs, scripts/dong-tien/gop.mjs, .github/workflows/dong-tien-tai.yml]
   workflow_dispatch:
 permissions:
   contents: write
@@ -10,12 +10,27 @@ concurrency: { group: dong-tien-tai, cancel-in-progress: true }
 jobs:
   tai:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 175
+    strategy: { fail-fast: false, matrix: { shard: [0,1,2,3,4,5,6,7,8,9,10,11] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
       - run: node scripts/dong-tien/tai.mjs
+        env: { SHARD: '${{ matrix.shard }}', NSHARD: '12', PHUT: '150' }
+      - uses: actions/upload-artifact@v4
+        with: { name: 'dt-${{ matrix.shard }}', path: out/ }
+  gop:
+    needs: tai
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/download-artifact@v4
+        with: { path: out }
+      - run: node scripts/dong-tien/gop.mjs
       - name: Ghi du lieu vao chinh nhanh nay
         run: |
           git config user.name "kafi-research" && git config user.email "research@kafi.local"
