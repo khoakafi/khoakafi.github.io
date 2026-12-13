@@ -1,0 +1,23 @@
+name: Dong tien - tai khoi ngoai, dat lenh, tu doanh (chi chay tren nhanh nghien cuu, khong dong vao web)
+on:
+  push:
+    branches: [claude/vigilant-albattani-2mwupw]
+    paths: [scripts/dong-tien/tai.mjs, .github/workflows/dong-tien-tai.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: dong-tien-tai, cancel-in-progress: true }
+jobs:
+  tai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: node scripts/dong-tien/tai.mjs
+      - name: Ghi du lieu vao chinh nhanh nay
+        run: |
+          git config user.name "kafi-research" && git config user.email "research@kafi.local"
+          git add -f data/dong-tien/*.json.gz && git commit -qm "dong tien: khoi ngoai + dat lenh + tu doanh $(date -u +%Y-%m-%d)"
+          for k in 1 2 3 4; do git pull -q --rebase origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break; sleep $((k*5)); done
