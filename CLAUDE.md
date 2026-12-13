@@ -288,6 +288,15 @@ Web repo nhánh `claude/vigilant-albattani-2mwupw`, `research/tuan/KET-QUA.md` (
 tín hiệu B★ + quản lý tuần +14,3%, sụt −30%; B★ tuần (Weinstein giai đoạn 2) +4,4%, sụt −40%. Thua vì trả lại lãi (đỉnh +21% → chốt +6%), cắt lỗ đóng tuần trượt xa (21% lệnh lỗ > 10%).
 Hậu kiểm: lỡ trần thì mua đóng cửa thứ Sáu cùng tuần + giữ luật bán ngày ≈ mua mở cửa phiên sau — luật bán phải theo ngày.
 
+## Mô hình mua sóng tuần: dòng tiền + siết cung + BCTC (13/12/2026) — KHÔNG ĐẠT
+
+Web repo nhánh `claude/vigilant-albattani-2mwupw`, `research/song-tuan/KET-QUA.md` (đặc tả `DAC-TA.md`). Dòng tiền (KL phiên tăng/giảm 50 phiên), siết cung (4 tuần chặt, KL cạn,
+gần đỉnh), BCTC tăng — so mua tuần bất kỳ cùng vũ trụ: không cái nào qua Holm; ~170 biến thể (CMF, OBV, đếm tuần gom kiểu IBD, VCP) không biến thể nào ổn định 2 giai đoạn.
+Danh mục tốt nhất 2021– +12%/năm sụt −19% (B★ mở cửa phiên sau +20%/−11%).
+**Bẫy dữ liệu (quan trọng cho mọi nghiên cứu cơ bản lịch sử):** VNDirect `createdDate` = 01/12/2019 cho hầu hết quý 2012–Q3/2019 (nhập hàng loạt) → as-of theo createdDate
+trước 12/2019 kẹt ở quý 2010–2012. Sửa: trễ > 120 ngày thì as-of = cuối quý + 45–50 ngày. Ảnh hưởng: `research/eps` (giai đoạn học), `thanh-khoan`, `ma50` (lọc W trước 2020),
+và có thể lọc W lịch sử của engine trước 2020 (chưa kiểm). Giả dược phải dùng **toàn bộ** tuần/ngày trong vũ trụ, không lấy mẫu ngẫu nhiên.
+
 ## Phân tích cơ bản chuyên sâu (15/10/2026)
 
 `phantich.js` (file riêng, `?v=`): khối dưới "Tài chính — 12 quý" ở tab Chi tiết mã (web + app). dashboard_app.js bọc trong IIFE nên
