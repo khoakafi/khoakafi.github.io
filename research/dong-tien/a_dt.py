@@ -6,6 +6,7 @@ sys.path.insert(0, os.path.join(H, '..', 'pocket-pivot')); import pp_lib as P; E
 bc, sk, gia = E.nap(sys.argv[1])
 ld = lambda f: json.load(gzip.open(os.path.join(sys.argv[2], f)))['d']
 NN, TK, TD = ld('khoi_ngoai.json.gz'), ld('dat_lenh.json.gz'), ld('tu_doanh.json.gz')
+NV = ld('khoi_ngoai_vnd.json.gz')  # CafeF hong 02/2019-07/2021 -> VNDirect cho 2018-08-30..2021-12-31 (khop CafeF 98% phien trung)
 PHI = 0.4
 NH = ('K1', 'K2a', 'K2b', 'D1', 'D2', 'D3', 'TD', 'GD')
 TR = {g: [] for g in NH}; PX = {}; BS = []
@@ -34,9 +35,16 @@ for tk, b in sorted(bc['d'].items()):
     ds = [P.ngay_ts(int(x)).isoformat() for x in S['t']]; PX[tk] = (ds, c); di = {d: k for k, d in enumerate(ds)}
     val = S['raw']*1000*v
     nn = np.full(n, np.nan); dm = np.full(n, np.nan); db = np.full(n, np.nan); td = np.full(n, np.nan)
+    gom = {}
     for r in NN.get(tk, []):
-        k = di.get(iso(r[0]))
-        if k is not None and r[3] is not None and r[4] is not None: nn[k] = (r[3] or 0) - (r[4] or 0)
+        if r[3] is None or r[4] is None: continue
+        d = iso(r[0])
+        if '2018-08-30' <= d <= '2021-12-31': continue
+        gom.setdefault(d, set()).add((r[3] or 0) - (r[4] or 0))
+    for r in NV.get(tk, []): gom[r[0][:10]] = {(r[3] or 0) - (r[4] or 0)}
+    for d, st in gom.items():
+        k = di.get(d)
+        if k is not None and len(st) == 1: nn[k] = next(iter(st))  # ngay CafeF ghi trung so khac nhau -> bo
     for r in TK.get(tk, []):
         k = di.get(iso(r[0]))
         if k is not None and (r[2] or 0) > 0 and (r[4] or 0) > 0: dm[k], db[k] = r[2], r[4]

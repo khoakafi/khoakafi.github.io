@@ -1,0 +1,23 @@
+phien co khoi ngoai 1975553 | phien co dat lenh 1744029
+K1  | 14-20: n1126 TB +0.71 thang 35% hon GD -0.34 (t -1.19) | 21-: n1636 TB +0.54 thang 36% hon GD +0.20 (t +0.79) | tat ca: n2762 TB +0.61 thang 36% hon GD -0.09 (t -0.44)
+K2a | 14-20: n321 TB +2.46 thang 39% hon GD +1.74 (t +1.77) | 21-: n466 TB +1.31 thang 38% hon GD -0.22 (t -0.33) | tat ca: n787 TB +1.78 thang 38% hon GD +0.80 (t +1.29)
+K2b | 14-20: n704 TB +1.40 thang 33% hon GD +0.48 (t +1.46) | 21-: n1688 TB +0.94 thang 33% hon GD +0.44 (t +1.46) | tat ca: n2392 TB +1.08 thang 33% hon GD +0.46 (t +2.08)
+D1  | 14-20: n47 TB +0.15 thang 38% hon GD -0.53 (t -0.38) | 21-: n51 TB +3.55 thang 45% hon GD +4.05 (t +1.75) | tat ca: n98 TB +1.92 thang 42% hon GD +1.89 (t +1.28)
+D2  | 14-20: n44 TB +12.19 thang 41% hon GD +8.92 (t +2.27) | 21-: n53 TB +2.89 thang 40% hon GD +2.20 (t +1.32) | tat ca: n97 TB +7.11 thang 40% hon GD +5.29 (t +2.49)
+D3  | 14-20: n7 TB +0.04 thang 29% hon GD -1.83 (t -1.01) | 21-: n3 TB -0.00 thang 67% hon GD +nan (t +nan) | tat ca: n10 TB +0.03 thang 40% hon GD -1.32 (t -1.02)
+TD  | 14-20: n0 hon GD +0.00 (t +0.00) | 21-: n424 TB -0.08 thang 30% hon GD -0.47 (t -0.92) | tat ca: n424 TB -0.08 thang 30% hon GD -0.47 (t -0.92)
+GD  | 14-20: n5187 TB +0.78 thang 36% hon GD +0.00 (t +0.00) | 21-: n11722 TB +0.09 thang 35% hon GD +0.00 (t +0.00) | tat ca: n16909 TB +0.30 thang 35% hon GD +0.00 (t +0.00)
+Holm: [('D2', 0.0126, 5.29), ('K2b', 0.0376, 0.46), ('K2a', 0.1984, 0.8), ('D1', 0.2006, 1.89), ('D3', 0.306, -1.32), ('K1', 0.6574, -0.09)] -> qua: khong
+
+DANH MUC 5 x 20%:
+D1  2014->: CAGR  +2.7% sut  -14.4% Sharpe 0.50 | 2021->: CAGR  +6.0% sut   -8.2% Sharpe 0.92
+D2  2014->: CAGR  +9.5% sut   -9.9% Sharpe 0.73 | 2021->: CAGR  +5.0% sut   -9.9% Sharpe 0.55
+D3  2014->: CAGR  +0.0% sut   -5.3% Sharpe 0.01 | 2021->: CAGR  -0.0% sut   -3.1% Sharpe 0.00
+K1  2014->: CAGR  -0.3% sut  -56.0% Sharpe 0.09 | 2021->: CAGR  +4.4% sut  -50.7% Sharpe 0.29
+K2a 2014->: CAGR  +8.0% sut  -38.7% Sharpe 0.46 | 2021->: CAGR  +3.8% sut  -38.7% Sharpe 0.27
+K2b 2014->: CAGR +11.5% sut  -42.6% Sharpe 0.60 | 2021->: CAGR  +8.2% sut  -34.0% Sharpe 0.45
+GD  2014->: CAGR  +8.4% sut  -49.8% Sharpe 0.42 | 2021->: CAGR  -1.4% sut  -49.8% Sharpe 0.10
+TD (tu doanh mua rong >= 2% GTGD 20 phien, 2022-): n424 TB -0.08 thang 30% | GD 2022-: n8401 TB -0.74 thang 33% | hon GD -0.47 (t -0.92)
+
+Phu (a) deal B* theo dong tien tai phien no:
+  khoi ngoai mua rong 20 phien truoc no: n81 TB +6.80% | ban rong n54 TB +7.46%

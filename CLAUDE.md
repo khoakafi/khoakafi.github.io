@@ -297,6 +297,13 @@ Danh mục tốt nhất 2021– +12%/năm sụt −19% (B★ mở cửa phiên s
 trước 12/2019 kẹt ở quý 2010–2012. Sửa: trễ > 120 ngày thì as-of = cuối quý + 45–50 ngày. Ảnh hưởng: `research/eps` (giai đoạn học), `thanh-khoan`, `ma50` (lọc W trước 2020),
 và có thể lọc W lịch sử của engine trước 2020 (chưa kiểm). Giả dược phải dùng **toàn bộ** tuần/ngày trong vũ trụ, không lấy mẫu ngẫu nhiên.
 
+## Dòng tiền thật: khối ngoại, sổ lệnh, tự doanh (13/12/2026) — KHÔNG DÙNG
+
+Web repo nhánh `claude/vigilant-albattani-2mwupw`, `research/dong-tien/KET-QUA.md` (đặc tả `DAC-TA.md`, dữ liệu `data/dong-tien/`, workflow `dong-tien-tai.yml` 12 mảnh, `dong-tien-nn-vnd.yml`).
+Khối ngoại mua ròng, đặt mua/đặt bán, cung cạn, tự doanh: không qua Holm; gần nhất "đặt mua > bán + cung cạn" +5,3%/lệnh p 0,013 nhưng do TCM/KBC 11/2020, 2021– t 1,3, danh mục Sharpe 0,55.
+**Bẫy nguồn:** CafeF trả 30 dòng/trang (đừng cắt số trang); CafeF khối ngoại hỏng 02/2019–07/2021 → VNDirect `foreigns` (từ 30/08/2018); CafeF ThongKeDL chỉ có lịch sử sàn hiện tại
+(thiếu trước chuyển sàn/UPCoM); KL đặt mua tăng vọt ở phiên trần (lệnh dư) nên tỷ lệ đặt mua/bán chủ yếu đo phiên trần. `fetch` trên runner phải có timeout (bản đầu treo 4 giờ).
+
 ## Phân tích cơ bản chuyên sâu (15/10/2026)
 
 `phantich.js` (file riêng, `?v=`): khối dưới "Tài chính — 12 quý" ở tab Chi tiết mã (web + app). dashboard_app.js bọc trong IIFE nên
