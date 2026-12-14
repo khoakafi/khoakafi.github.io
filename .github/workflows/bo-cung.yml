@@ -10,8 +10,9 @@ jobs:
     steps:
     - uses: actions/checkout@v4
     - run: node scripts/bo-cung-du-lieu.mjs
+    - run: node scripts/bo-cung-pe.mjs
     - name: day len nhanh bo-cung-data (khong dung toi main)
       run: |
         cd out && git init -q -b bo-cung-data && git config user.name "kafi-auto" && git config user.email "auto@khoanguyeninvest.vn"
-        git add gia.json.gz && git commit -qm "gia ngay cho nghien cuu bo cung $(date -u +%F)"
+        git add gia.json.gz pe.json.gz && git commit -qm "gia ngay cho nghien cuu bo cung $(date -u +%F)"
         git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:bo-cung-data
