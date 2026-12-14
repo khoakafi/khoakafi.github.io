@@ -658,7 +658,7 @@ function knVeWl(){
     const top = L.scrollTop;
     L.innerHTML = ds.map(function(t){ const r = byT[t] || {t:t}; const ch = (r._lv != null ? r._lv : r.chg);
       const txt = ch != null ? ((ch > 0 ? '+' : '') + (+ch).toFixed(1) + '%') : '\u2014', col = ch == null ? '#7A828E' : (ch > 0 ? '#18A34B' : (ch < 0 ? '#E5484D' : '#7A828E'));
-      return '<div class="wlR' + (t === curT ? ' on' : '') + '" data-t="' + t + '"><u>' + (r.wstar ? '\u2605' : '') + '</u><b>' + t + '</b>'
+      return '<div class="wlR' + (t === curT ? ' on' : '') + '" data-t="' + t + '"><u>' + (r.wstar ? '\u2605' : '') + '</u><b' + (knNong(r) ? ' style="color:#B42318" title="' + knNong(r).tit + '"' : '') + '>' + t + '</b>'
         + (r.wstar && r.wbuy ? '<i' + (r.wmong ? ' class="m" title="Thanh khoản mỏng: cần TB20 gồm phiên nổ ≥ 15 tỷ"' : ' title="Nếu nổ: Buy ' + r.wbuy + '% tài khoản"') + '>' + r.wbuy + '%</i>' : '<span></span>')
         + '<em style="color:' + col + '">' + txt + '</em></div>'; }).join('');
     L.scrollTop = top;
@@ -1910,13 +1910,27 @@ let activePreset = null;
 function __wmong(r){
   return (r && r.wmong) ? ' <span title="Thanh khoản mỏng: GTGD TB20 dưới 15 tỷ — tín hiệu chỉ hợp lệ nếu phiên nổ kéo TB20 lên ≥ 15 tỷ" style="font-size:9.5px;font-weight:700;padding:0 5px;border-radius:4px;background:#FFF4E5;color:#B45309;vertical-align:1px">mỏng</span>' : '';
 }
+/* Canh bao "tang nong, loi nhuan chua do" (14/12/2026, anh Khoa: "phuong phap phai ne duoc may thang nhu DCL" -> "chi gan canh bao").
+   = gia +80% tro len trong 12 thang VA (loi nhuan 4 quy gan nhat <= 0 HOAC P/E > 40). Nghien cuu scripts/bo-cung (30.261 diem, 2019-2026):
+   nhom nay 60 phien sau co luc kem VN-Index >= 40% o 5,7% (2019-21) / 9,1% (2023-26) so diem, phan con lai 0,7-0,8%. Tang nong ma CO loi nhuan thi binh thuong.
+   CHI CANH BAO, khong chan tin hieu, khong doi so B*. Thieu so (khong co r12 / P/E / quy) thi khong gan. */
+function knNong(r){
+  if (!r || !(+r.r12 >= 80)) return null;
+  const q = (r.q || []).slice(-4), lo = q.length === 4 && q.reduce(function(s, x){ return s + (+x[3] || 0); }, 0) <= 0;
+  if (!lo && !(+r.pe > 40)) return null;
+  const vi = lo ? 'lợi nhuận 4 quý gần nhất âm' : 'P/E ' + Math.round(+r.pe) + ' lần';
+  return { run: Math.round(+r.r12), lo: lo, pe: r.pe, vi: vi, tit: 'Tăng nóng, lợi nhuận chưa đỡ: giá +' + Math.round(+r.r12) + '% trong 12 tháng, ' + vi + '. Lịch sử: nhóm này có xác suất giảm sâu cao gấp khoảng 10 lần mã thường.' };
+}
+window.knNong = knNong;
+function __wnong(r){ const x = knNong(r);
+  return x ? ' <span title="' + x.tit + '" style="font-size:9.5px;font-weight:700;padding:0 5px;border-radius:4px;background:#FDECEC;color:#B42318;vertical-align:1px">nóng</span>' : ''; }
 /* nhan trang thai watchlist: B★ (nen siet, tren MA50) hoac B thuong */
 function __wchip(r){
   if (!r || !r.watch || r.wgrade==='weak') return '';
   const sao = r.wstar===1;
   return ' <span style="font-size:10px;font-weight:800;padding:1px 6px;border-radius:5px;vertical-align:1px;'
     + (sao ? 'background:#E9F7EF;color:#127A3B' : 'background:#EEF2F6;color:#5B6470') + '">'
-    + (sao ? (r.wbuy ? 'Buy ' + r.wbuy + '%' : 'B★') : 'B') + '</span>' + __wmong(r);
+    + (sao ? (r.wbuy ? 'Buy ' + r.wbuy + '%' : 'B★') : 'B') + '</span>' + __wmong(r) + __wnong(r);
 }
 function renderSc(){
   ROWS().forEach(scDerive);
@@ -3746,8 +3760,11 @@ function renderTPN(s){
   } else { chip = ['CHƯA CÓ TÍN HIỆU', '#f3f5f7', '#6b7280']; desc = ''; }
   el.innerHTML = `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
     <span class="tag" style="background:${chip[1]};color:${chip[2]};font-size:12.5px;padding:5px 12px;white-space:nowrap">${chip[0]}</span>
-    <span class="mini" style="max-width:540px">${desc}</span></div>`;
+    <span class="mini" style="max-width:540px">${desc}</span></div>` + knNongDong();
 }
+function knNongDong(){ let x = null; try { x = knNong(byT[curT]); } catch(e){} if (!x) return '';
+  return `<div class="knNongD" style="margin-top:7px;line-height:1.45">
+    <span style="display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.3px;padding:1px 7px;border-radius:5px;background:#FDECEC;color:#B42318;margin-right:5px">CẢNH BÁO</span><span class="mini" style="color:#7A271A"><b>Tăng nóng, lợi nhuận chưa đỡ.</b> Giá +${x.run}% trong 12 tháng, ${x.vi}. Lịch sử: nhóm này có xác suất giảm sâu cao gấp khoảng 10 lần mã thường.</span></div>`; }
 
 function drawPrice(years){
   if (!curOhlc) return;
@@ -4421,7 +4438,7 @@ inits.watch = function(){
   const rowHtml = r=>{
     const qlab=r._q?('Q'+r._q[1]+'/'+r._q[0]):'';
     return `<tr class="row" data-t="${r.t}" onclick="openDetail('${r.t}')">
-      <td style="text-align:left"><b>${r.t}</b>${r.wstar?' <span style="color:#B45309" title="Nền thắt chặt">★</span>':''}${r.wstar?knBuyTag(r.wbuy):''}${__wmong(r)}</td>
+      <td style="text-align:left"><b>${r.t}</b>${r.wstar?' <span style="color:#B45309" title="Nền thắt chặt">★</span>':''}${r.wstar?knBuyTag(r.wbuy):''}${__wmong(r)}${__wnong(r)}</td>
       <td>${fmt(r.p,2)}</td>
       <td id="lv_${r.t}" class="${cls(r.chg)}">${pct(r.chg)}</td>
       <td>${fmt(r._kl,0)}</td>

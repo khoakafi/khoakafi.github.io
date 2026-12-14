@@ -480,7 +480,7 @@
     var K = KN(); if (!K) return {strong:[], weak:[]};
     var all = K.ROWS().filter(function(r){ return r.watch; });
     var enrich = function(r){ return {
-      t:r.t, n:r.n || '', b:r.b, p:r.p, chg:r.chg, star:r.wstar === 1, mong:r.wmong === 1, buy:(r.wstar === 1 && r.wbuy) ? r.wbuy : null,
+      t:r.t, n:r.n || '', b:r.b, p:r.p, chg:r.chg, star:r.wstar === 1, mong:r.wmong === 1, nong:!!(window.knNong && window.knNong(r)), buy:(r.wstar === 1 && r.wbuy) ? r.wbuy : null,
       pkl: r.vx != null ? Math.round(r.vx * 100) : null,
       kl: (r.v20 != null && r.vx != null) ? Math.round(r.v20 * r.vx) : (r.v20 || null),
       val20:r.val20, weak: r.wgrade === 'weak' }; };
@@ -637,7 +637,7 @@
   }
   function rowHtml(r, dim){
     return '<button class="knRow' + (dim ? ' dim' : '') + '" data-t="' + r.t + '">'
-      + '<div class="knRowL"><div class="knTick">' + r.t + (r.star ? '<span class="knStar" title="Nền thắt chặt">★</span>' : '') + (r.buy ? '<span class="knBuy" title="Nếu nổ: tỷ trọng ' + r.buy + '% tài khoản">Buy ' + r.buy + '%</span>' : '') + (r.mong ? '<span class="knMong" title="Thanh khoản mỏng: TB20 10–15 tỷ">mỏng</span>' : '') + (r.pkl != null && r.pkl >= 150 ? '<span class="knHot">KL ' + r.pkl + '%</span>' : '') + '</div>'
+      + '<div class="knRowL"><div class="knTick">' + r.t + (r.star ? '<span class="knStar" title="Nền thắt chặt">★</span>' : '') + (r.buy ? '<span class="knBuy" title="Nếu nổ: tỷ trọng ' + r.buy + '% tài khoản">Buy ' + r.buy + '%</span>' : '') + (r.mong ? '<span class="knMong" title="Thanh khoản mỏng: TB20 10–15 tỷ">mỏng</span>' : '') + (r.nong ? '<span class="knMong" style="background:#FDECEC;color:#B42318" title="Tăng nóng, lợi nhuận chưa đỡ">nóng</span>' : '') + (r.pkl != null && r.pkl >= 150 ? '<span class="knHot">KL ' + r.pkl + '%</span>' : '') + '</div>'
       + '<div class="knSub">' + esc(shortName(r.n)) + '</div></div>'
       + '<div class="knSpark" data-t="' + r.t + '">' + sparkSvg(SPARK && SPARK[r.t]) + '</div>'
       + '<div class="knRowR"><div class="knPx">' + (r.p == null ? '—' : vn(r.p, r.p >= 100 ? 1 : 2)) + '</div><span class="knPill ' + cls(r.chg) + '">' + pct(r.chg) + '</span></div></button>';

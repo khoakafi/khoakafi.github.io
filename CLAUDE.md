@@ -615,4 +615,8 @@ Kết cục đo: trong 60 phiên tới giá có lúc kém VN-Index ≥ 40% ("s�
   Bỏ 4 deal không phải DCL gần như không đổi tổng lãi (+4 điểm % cộng dồn) — giá trị là né đuôi, không phải tăng lãi. **Chưa nướng lại sổ, chưa biết số hero chính xác.**
 - Quan sát phụ (không đăng ký trước, cần kiểm lại bằng BCTC as-of của engine): 22 deal có P/E > 40 hoặc lỗ chỉ +0,5%/deal, 5/22 thắng (chung +7,5%/deal).
 - Lưu ý: P/E VNDirect trước giữa 2022 nhìn trước BCTC 1–2 tháng; số 2023–26 sạch. Hai loại bo cung: "bơm thổi" (DCL — R1 bắt) và "giữ giá" (KOS đứng 39 nhiều năm rồi sập — chỉ R2 bắt).
+- **Anh Khoa chốt 14/12: "chỉ gắn cảnh báo"** (không chặn tín hiệu, không đổi sổ B★). Web/app: `knNong(r)` (dashboard_app.js, cạnh `__wmong`) tính từ `SUMMARY.rows`:
+  `r12 ≥ 80` và (tổng LNST 4 quý cuối trong `q` ≤ 0 hoặc `pe > 40`); thiếu số thì không gắn. Hiện: dòng "CẢNH BÁO · Tăng nóng, lợi nhuận chưa đỡ" dưới chip trạng thái (`knNongDong` trong `renderTPN`, web + app),
+  nhãn đỏ "nóng" ở bộ lọc / chip watchlist (`__wnong`) và hàng watchlist trong app, tên mã tô đỏ ở cột watchlist dọc. Dùng `r12` của engine thay cho 250 phiên trong nghiên cứu (gần như nhau).
+  14/12/2026 chỉ có HEV, CAR dính (thanh khoản thấp). Chưa làm: cảnh báo trong thông báo đẩy; nhãn R2 "giá đi một mình" (cần chuỗi giá từng mã → phải tính ở engine). Test: scratchpad `ng.js` (`GIA=HCM,HUT` giả số, `W=390`, `APP=1`).
 - Muốn áp dụng: thêm R1 vào `engine.js` (cần P/E hoặc LN 4 quý as-of + giá 250 phiên), chạy lại `nuong_bstar` chế độ `sua`. Đổi lịch sử tín hiệu → anh Khoa quyết.
