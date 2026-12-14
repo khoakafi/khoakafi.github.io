@@ -598,3 +598,21 @@ commit `[AUTO] ex-vin <ngày>`; sw.js xếp vào nhóm dữ liệu. Mặc địn
 - **Lời văn (anh Khoa 11/12: "gọn, đơn giản, chuyên nghiệp như analyst, đừng máy móc"):** gọi là "VN-Index loại trừ Vingroup"; tiêu đề ngắn, chú thích một dòng, số kèm "lần";
   không giải thích kiểu "biểu đồ trên là… biểu đồ dưới là…", không đếm "4 trong 2.233 phiên". Câu tóm tắt tự so P/E hôm nay với 2 đáy gần nhất (`cauDay`).
 - Test: scratchpad `ex.js` (`W=390`, `TO=1` phóng to, `MOB=1`, `KHM=750`) và `hv.js` (rê chuột khi phóng to, đổi cỡ, đổi tab).
+
+## Né mã kiểu DCL — nghiên cứu 14/12/2026 (CHƯA đổi luật, chờ anh Khoa quyết)
+
+Anh Khoa: "phương pháp mình phải làm sao né được mấy thèn như DCL". DCL: 27 → 60 (10/2025–04/2026) khi công ty gần như không có lãi (P/E 210), ra B★ 01/04/2026 (−12%),
+rồi 18 phiên sàn liên tiếp đến 14/12/2026 (44 → 12,1, GTGD còn ~3 tỷ). KOS −93%, TIG, HHP cũng sập. Danh sách cấm tay `BO_CUNG` chỉ biết sau khi có chuyện.
+Dữ liệu: workflow `bo-cung.yml` (repo web) → nhánh **`bo-cung-data`** (`gia.json.gz` giá ngày 711 mã từ 2018, `pe.json.gz` P/E + vốn hóa theo ngày VNDirect). Script: `scripts/bo-cung/`
+(`GIA-THUYET.md` ghi trước; chép 2 file .gz vào thư mục rồi `node ft.js`, `node pe.js`, `node bs.js`). kafi-core phiên này không vào được (403) nên làm ở repo web.
+Kết cục đo: trong 60 phiên tới giá có lúc kém VN-Index ≥ 40% ("sập riêng"). Mẫu 30.261 điểm (mã GTGD ≥ 5 tỷ, mỗi 10 phiên, 2019–2026); chỉ mã còn niêm yết.
+- **R1 "tăng nóng không có lợi nhuận đỡ"** = giá +80% trong 250 phiên VÀ (lỗ hoặc P/E > 40): sập 5,7% (2019–21), 9,1% (2023–26) so với 0,7–0,8% phần còn lại; cả 9 ô lưới ngưỡng
+  (50/80/100% × P/E 30/40/60) đều 4,8–15,6%. Tăng nóng mà CÓ lợi nhuận (P/E 0–40): 1,3–1,8% — gần mức thường → không được chặn chỉ vì tăng mạnh (FRT 10/2021 +84%, VTP +69%).
+- **R2 "giá đi một mình"** = tương quan lợi suất ngày với VN-Index 120 phiên < 0,25: sập 4,8% (2019–21), 2,7% (2023–26) so với ~0,6%. Bắt được 16/20 mã anh Khoa gọi là bo cung
+  (KOS, VVS, TDP, NAF, CTF, CDC, MZG… gần 100% thời gian) nhưng dính cả mã phòng thủ thật (VNM, BMP, NTP, BWE, MCH, SBT) → **chỉ nên làm nhãn cảnh báo, không chặn**.
+  Không bắt được VC3, KHG, VTZ, VPI → danh sách tay vẫn cần.
+- Trên 127 điểm mua B★ lịch sử: R1 loại 5 deal (KDC 01/2021 −6%, GEX 03/2024 −6%, FRT 08/2024 −3%, HVN 10/2024 +19%, DCL 04/2026 −12%), 1/5 thắng; R1 bật ở DCL từ 13/01/2026.
+  Bỏ 4 deal không phải DCL gần như không đổi tổng lãi (+4 điểm % cộng dồn) — giá trị là né đuôi, không phải tăng lãi. **Chưa nướng lại sổ, chưa biết số hero chính xác.**
+- Quan sát phụ (không đăng ký trước, cần kiểm lại bằng BCTC as-of của engine): 22 deal có P/E > 40 hoặc lỗ chỉ +0,5%/deal, 5/22 thắng (chung +7,5%/deal).
+- Lưu ý: P/E VNDirect trước giữa 2022 nhìn trước BCTC 1–2 tháng; số 2023–26 sạch. Hai loại bo cung: "bơm thổi" (DCL — R1 bắt) và "giữ giá" (KOS đứng 39 nhiều năm rồi sập — chỉ R2 bắt).
+- Muốn áp dụng: thêm R1 vào `engine.js` (cần P/E hoặc LN 4 quý as-of + giá 250 phiên), chạy lại `nuong_bstar` chế độ `sua`. Đổi lịch sử tín hiệu → anh Khoa quyết.
