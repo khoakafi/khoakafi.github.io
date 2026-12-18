@@ -107,7 +107,7 @@ header h1 i{width:10px;height:10px;border-radius:3px;background:var(--acc);displ
 <style>
 .tot{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:2px 0 10px;border-bottom:1px solid var(--line);margin-bottom:6px;flex:none}
 .tot .n{font-size:26px}
-.lm{display:grid;grid-template-columns:10px minmax(0,1fr) 108px 28px;gap:8px;align-items:center;padding:4px 0}
+.lm{display:grid;grid-template-columns:10px minmax(0,1fr) 118px 28px;gap:8px;align-items:center;padding:4px 0}
 .lm input{border:1px solid transparent;border-radius:8px;padding:6px 6px;background:none;outline:none;width:100%}
 .lm input:hover{border-color:var(--line)}
 .lm input:focus{border-color:var(--acc);background:#fff}
@@ -222,6 +222,7 @@ const pD=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const addMon=(m,n)=>{const [y,mm]=m.split('-').map(Number);const d=new Date(y,mm-1+n,1);return d.getFullYear()+'-'+pad(d.getMonth()+1)};
 const vnd=n=>Math.round(n).toLocaleString('vi-VN')+'đ';
 const sh=n=>{n=Math.round(n);const a=Math.abs(n),s=n<0?'-':'';if(a>=1e9)return s+(a/1e9).toFixed(2).replace(/\.?0+$/,'').replace('.',',')+' tỷ';if(a>=1e6)return s+(a/1e6).toFixed(1).replace(/\.0$/,'').replace('.',',')+'tr';if(a>=1e3)return s+Math.round(a/1e3)+'k';return s+a+'đ'};
+const full=n=>Math.round(n).toLocaleString('vi-VN');
 const DOW=['CN','T2','T3','T4','T5','T6','T7'];
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}};
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -344,12 +345,12 @@ function mine(){if(!cfg)cfg={cats:cats().map(c=>({...c}))};return cfg.cats}
 function renderLims(force){
   $('limTot').textContent=vnd(cats().reduce((s,c)=>s+(+c.lim||0),0));
   if(!force&&limEditing())return;
-  $('lims').innerHTML=cats().map((c,i)=>`<div class="lm" data-i="${i}"><span class="dot" style="background:${esc(c.c)}"></span><input data-k="n" value="${esc(c.n)}" aria-label="Tên mục" enterkeyhint="next"><input class="v money" data-k="lim" inputmode="decimal" value="${c.lim?esc(sh(c.lim)):''}" placeholder="0" aria-label="Hạn mức ${esc(c.n)}" enterkeyhint="done"><button class="x" data-rm="${i}" aria-label="Xóa mục ${esc(c.n)}" title="Xóa mục">✕</button></div>`).join('');
+  $('lims').innerHTML=cats().map((c,i)=>`<div class="lm" data-i="${i}"><span class="dot" style="background:${esc(c.c)}"></span><input data-k="n" value="${esc(c.n)}" aria-label="Tên mục" enterkeyhint="next"><input class="v money" data-k="lim" inputmode="decimal" value="${c.lim?esc(full(c.lim)):''}" placeholder="0" aria-label="Hạn mức ${esc(c.n)}" enterkeyhint="done"><button class="x" data-rm="${i}" aria-label="Xóa mục ${esc(c.n)}" title="Xóa mục">✕</button></div>`).join('');
 }
 function commit(inp){
   const r=inp.closest('[data-i]');if(!r)return;const C=mine(),c=C[+r.dataset.i];if(!c)return;
   if(inp.dataset.k==='n'){const v=inp.value.trim();if(!v){inp.value=c.n;return}if(v===c.n)return;c.n=v}
-  else{const v=inp.value.trim()?money(inp.value):0;if(inp.value.trim()&&!v){inp.value=c.lim?sh(c.lim):'';toast('Số tiền chưa đúng, vd 3tr hoặc 500k');return}inp.value=v?sh(v):'';if(v===(+c.lim||0))return;c.lim=v;r.classList.add('ok');setTimeout(()=>r.classList.remove('ok'),900)}
+  else{const v=inp.value.trim()?money(inp.value):0;if(inp.value.trim()&&!v){inp.value=c.lim?full(c.lim):'';toast('Số tiền chưa đúng, vd 3tr hoặc 500k');return}inp.value=v?full(v):'';if(v===(+c.lim||0))return;c.lim=v;r.classList.add('ok');setTimeout(()=>r.classList.remove('ok'),900)}
   renderInput();renderProg();renderDetail();$('limTot').textContent=vnd(C.reduce((s,c)=>s+(+c.lim||0),0));queueCfg();
 }
 $('lims').addEventListener('input',e=>{if(e.target.dataset.k!=='lim')return;const C=cats(),i=+e.target.closest('[data-i]').dataset.i;
@@ -359,7 +360,7 @@ $('lims').addEventListener('focusin',e=>{if(e.target.dataset.k!=='lim')return;co
 $('lims').addEventListener('mouseup',e=>{if(e.target.dataset.fresh){e.preventDefault();delete e.target.dataset.fresh}});
 $('lims').addEventListener('keydown',e=>{delete e.target.dataset.fresh},true);
 $('lims').addEventListener('keydown',e=>{
-  if(e.key==='Escape'){const c=cats()[+e.target.closest('[data-i]').dataset.i];e.target.value=e.target.dataset.k==='n'?c.n:(c.lim?sh(c.lim):'');e.target.blur();return}
+  if(e.key==='Escape'){const c=cats()[+e.target.closest('[data-i]').dataset.i];e.target.value=e.target.dataset.k==='n'?c.n:(c.lim?full(c.lim):'');e.target.blur();return}
   if(e.key!=='Enter')return;e.preventDefault();const r=e.target.closest('[data-i]');
   if(e.target.dataset.k==='n'){commit(e.target);r.querySelector('[data-k=lim]').focus();return}
   commit(e.target);const nx=r.nextElementSibling;nx?nx.querySelector('[data-k=lim]').focus():e.target.blur();
