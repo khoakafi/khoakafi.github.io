@@ -119,7 +119,7 @@ header h1 i{width:10px;height:10px;border-radius:3px;background:var(--acc);displ
 #limSave{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600;display:none}
 </style>
 <section class="p" id="p2">
-  <h2><b>2</b><span>Hạn mức tháng</span><small class="mute" style="font-weight:400">sửa trực tiếp</small></h2>
+  <h2><b>2</b><span>Hạn mức tháng</span><small class="mute" style="font-weight:400">sửa xong bấm Enter</small></h2>
   <div class="tot"><span class="mute">Tổng hạn mức</span><span class="n" id="limTot">0đ</span></div>
   <div class="sc" id="lims"></div>
   <div class="f2"><button id="limAdd">+ Thêm mục</button><span style="flex:1"></span><button id="limSave">Lưu hạn mức</button></div>
@@ -333,6 +333,13 @@ $('lims').addEventListener('input',e=>{const r=e.target.closest('[data-i]');if(!
   if(k==='n')c.n=e.target.value;else c.lim=money(e.target.value);
   $('limTot').textContent=vnd(D.reduce((s,c)=>s+(+c.lim||0),0));$('limSave').style.display='block'});
 $('lims').addEventListener('focusout',e=>{if(e.target.dataset.k==='lim'&&limDraft){const r=e.target.closest('[data-i]');const c=limDraft[+r.dataset.i];e.target.value=c.lim?sh(c.lim):''}});
+$('lims').addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&limDraft){limDraft=null;document.activeElement.blur();renderLims();return}
+  if(e.key!=='Enter')return;e.preventDefault();
+  const r=e.target.closest('[data-i]');if(!r)return;
+  if(e.target.dataset.k==='n'){const v=r.querySelector('[data-k=lim]');v.focus();v.select();return}
+  if(limDraft)$('limSave').click();else e.target.blur();
+});
 $('lims').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const D=draft();D.splice(+b.dataset.rm,1);renderLims()});
 $('limAdd').onclick=()=>{const D=draft();D.push({id:'c'+rid(),n:'Mục mới',lim:0,c:PAL[D.length%PAL.length]});renderLims();const i=$('lims').querySelector('.lm:last-child input');i.focus();i.select()};
 $('limSave').onclick=async()=>{const D=(limDraft||[]).map(c=>({...c,n:c.n.trim()||'Mục'}));if(!D.length){toast('Cần ít nhất 1 mục');return}
