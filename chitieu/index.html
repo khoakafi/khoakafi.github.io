@@ -26,16 +26,16 @@ header h1 i{width:10px;height:10px;border-radius:3px;background:var(--acc);displ
 .ib{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:19px;color:var(--mute)}
 .ib:hover{background:#e3f0e8;color:var(--ink)}
 #mon{font-weight:600;min-width:96px;text-align:center}
-.grid{flex:1;min-height:0;display:grid;gap:12px;grid-template-columns:minmax(330px,380px) minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.grid{flex:1;min-height:0;display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr)}
 .p{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;min-height:0}
-.p>h2{font:600 12.5px/1 Inter;color:var(--mute);margin:0 0 10px;display:flex;align-items:center;gap:8px;flex:none}
-.p>h2 b{width:20px;height:20px;border-radius:6px;background:var(--soft);color:var(--accd);display:grid;place-items:center;font-size:11.5px}
-.p>h2 span{flex:1}
+.p h2{font:600 12.5px/1 Inter;color:var(--mute);margin:0 0 10px;display:flex;align-items:center;gap:8px;flex:none}
+.p h2 b{width:20px;height:20px;border-radius:6px;background:var(--soft);color:var(--accd);display:grid;place-items:center;font-size:11.5px}
+.p h2 span{flex:1}
 .sc{overflow:auto;min-height:0;flex:1;margin:0 -6px;padding:0 6px}
-#p1{grid-column:1;grid-row:1}
+#p1{grid-column:1/-1;grid-row:1}
 #p2{grid-column:1;grid-row:2}
-#p3{grid-column:2;grid-row:1/3}
-#p4{grid-column:3;grid-row:1/3}
+#p3{grid-column:2;grid-row:2}
+#p4{grid-column:3;grid-row:2}
 .tabs{display:none}
 @media(max-width:1050px){
   .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -73,7 +73,13 @@ header h1 i{width:10px;height:10px;border-radius:3px;background:var(--acc);displ
 #amt{flex:1;border:0;outline:none;font:500 30px/1.2 "Inter Tight",Inter;background:none;width:100%}
 #amt::placeholder{color:#b5c6bb}
 #amtV{font-size:13px;color:var(--mute);white-space:nowrap}
-.cc{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px;max-height:118px;overflow:auto}
+.hz{display:grid;grid-template-columns:minmax(200px,250px) minmax(0,1fr) minmax(300px,360px);gap:18px;align-items:start}
+.hz .c2{border-left:1px solid var(--line);border-right:1px solid var(--line);padding:0 16px;min-height:100%}
+.lb{display:block;font:600 12.5px/1 Inter;color:var(--mute);margin:3px 0 9px}
+.cc{display:flex;flex-wrap:wrap;gap:6px;max-height:80px;overflow:auto}
+#save{flex:none!important;padding:0 22px}
+@media(max-width:1050px){.hz{grid-template-columns:minmax(0,1fr)}.hz .c2{border:0;padding:0}.lb{display:none}.cc{margin:10px 0 2px}}
+@media(max-width:700px){.hz{gap:6px}.hz h2{display:none}.cc{flex-wrap:nowrap;overflow-x:auto;max-height:none;scrollbar-width:none;margin:8px 0 4px}.cc button{flex:none}}
 .cc button{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;background:#fff}
 .cc button.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .dot{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
@@ -91,14 +97,15 @@ header h1 i{width:10px;height:10px;border-radius:3px;background:var(--acc);displ
 #tok{display:none;margin-top:8px;font-size:13px;color:#8a2c1a;background:#fff3ef;border-radius:10px;padding:7px 10px;text-align:left;width:100%}
 </style>
 <section class="p" id="p1">
-  <h2><b>1</b><span>Ghi khoản chi</span></h2>
-  <div class="amtw"><input id="amt" class="money" inputmode="decimal" autocomplete="off" placeholder="Số tiền, vd 45k" aria-label="Số tiền"><span id="amtV"></span></div>
-  <div class="cc" id="cc" aria-label="Chọn mục"></div>
-  <div class="r">
-    <div class="datew"><button id="dateB" type="button">📅 <span id="dateL">Hôm nay</span></button><input type="date" id="dateI" tabindex="-1" aria-label="Chọn ngày"></div>
-    <input id="note" placeholder="Ghi chú (không bắt buộc)" autocomplete="off" aria-label="Ghi chú">
+  <div class="hz">
+    <div class="c1"><h2><b>1</b><span>Ghi khoản chi</span></h2>
+      <div class="amtw"><input id="amt" class="money" inputmode="decimal" autocomplete="off" placeholder="Số tiền" aria-label="Số tiền"><span id="amtV"></span></div></div>
+    <div class="c2"><small class="lb">Chọn mục</small><div class="cc" id="cc" aria-label="Chọn mục"></div></div>
+    <div class="c3">
+      <div class="r"><div class="datew"><button id="dateB" type="button">📅 <span id="dateL">Hôm nay</span></button><input type="date" id="dateI" tabindex="-1" aria-label="Chọn ngày"></div><div class="who" id="who"></div></div>
+      <div class="r" style="margin-top:8px"><input id="note" placeholder="Ghi chú (không bắt buộc)" autocomplete="off" aria-label="Ghi chú"><button id="save" disabled>Lưu</button></div>
+    </div>
   </div>
-  <div class="r" style="margin-top:8px"><div class="who" id="who"></div><button id="save" disabled>Lưu</button></div>
   <button id="tok">Máy này chưa có mã lưu nên chỉ xem được. Bấm ⚙ để nhập mã (1 lần).</button>
 </section>
 
@@ -107,7 +114,11 @@ header h1 i{width:10px;height:10px;border-radius:3px;background:var(--acc);displ
 <style>
 .tot{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:2px 0 10px;border-bottom:1px solid var(--line);margin-bottom:6px;flex:none}
 .tot .n{font-size:26px}
-.lm{display:grid;grid-template-columns:10px minmax(0,1fr) 118px 28px;gap:8px;align-items:center;padding:4px 0}
+.th,.lm{display:grid;grid-template-columns:10px minmax(0,1fr) 118px 40px 28px;gap:8px;align-items:center}
+.th{font-size:12px;color:var(--mute);padding:0 0 6px;border-bottom:1px solid var(--line);flex:none}
+.lm{padding:2px 0;border-bottom:1px solid #f0f5f2}
+.lm:nth-child(even){background:#fafdfb}
+.lm .pc{font-size:12px;color:var(--mute);text-align:right;font-family:"Inter Tight"}
 .lm input{border:1px solid transparent;border-radius:8px;padding:6px 6px;background:none;outline:none;width:100%}
 .lm input:hover{border-color:var(--line)}
 .lm input:focus{border-color:var(--acc);background:#fff}
@@ -130,6 +141,7 @@ header h1 i{width:10px;height:10px;border-radius:3px;background:var(--acc);displ
 <section class="p" id="p2">
   <h2><b>2</b><span>Hạn mức tháng</span><button id="limSort" class="srt" title="Mục nhiều tiền lên trên">⇅ Sắp xếp</button></h2>
   <div class="tot"><span class="mute">Tổng hạn mức</span><span class="n" id="limTot">0đ</span></div>
+  <div class="th"><span></span><span>Hạng mục</span><span style="text-align:right">Hạn mức (đ)</span><span style="text-align:right">%</span><span></span></div>
   <div class="sc" id="lims"></div>
   <div class="add"><input id="nN" placeholder="Tên mục mới" aria-label="Tên mục mới"><input id="nL" class="v money" inputmode="decimal" placeholder="Số tiền" aria-label="Hạn mức mục mới"><button id="nAdd">+ Thêm</button></div>
 </section>
@@ -347,7 +359,8 @@ function mine(){if(!cfg)cfg={cats:cats().map(c=>({...c}))};return cfg.cats}
 function renderLims(force){
   $('limTot').textContent=vnd(cats().reduce((s,c)=>s+(+c.lim||0),0));
   if(!force&&limEditing())return;
-  $('lims').innerHTML=cats().map((c,i)=>`<div class="lm" data-i="${i}"><span class="dot" style="background:${esc(c.c)}"></span><input data-k="n" value="${esc(c.n)}" aria-label="Tên mục" enterkeyhint="next"><input class="v money" data-k="lim" inputmode="decimal" value="${c.lim?esc(full(c.lim)):''}" placeholder="0" aria-label="Hạn mức ${esc(c.n)}" enterkeyhint="done"><button class="x" data-rm="${i}" aria-label="Xóa mục ${esc(c.n)}" title="Xóa mục">✕</button></div>`).join('');
+  const tot=cats().reduce((s,c)=>s+(+c.lim||0),0);
+  $('lims').innerHTML=cats().map((c,i)=>`<div class="lm" data-i="${i}"><span class="dot" style="background:${esc(c.c)}"></span><input data-k="n" value="${esc(c.n)}" aria-label="Tên mục" enterkeyhint="next"><input class="v money" data-k="lim" inputmode="decimal" value="${c.lim?esc(full(c.lim)):''}" placeholder="0" aria-label="Hạn mức ${esc(c.n)}" enterkeyhint="done"><span class="pc">${tot?Math.round((+c.lim||0)/tot*100)+'%':''}</span><button class="x" data-rm="${i}" aria-label="Xóa mục ${esc(c.n)}" title="Xóa mục">✕</button></div>`).join('');
 }
 function commit(inp){
   const r=inp.closest('[data-i]');if(!r)return;const C=mine(),c=C[+r.dataset.i];if(!c)return;
