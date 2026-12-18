@@ -116,13 +116,20 @@ header h1 i{width:10px;height:10px;border-radius:3px;background:var(--acc);displ
 .lm .x:hover{color:var(--red)}
 .f2{display:flex;gap:8px;margin-top:8px;flex:none}
 .f2 button{min-height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);font-size:13.5px}
-#limSave{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600;display:none}
+.add{display:grid;grid-template-columns:minmax(0,1fr) 96px auto;gap:6px;margin-top:8px;flex:none;padding-top:8px;border-top:1px dashed var(--line)}
+.add input{border:1px solid var(--line);border-radius:10px;padding:0 10px;min-height:40px;font-size:15px;outline:none;background:#fff}
+.add input:focus{border-color:var(--acc)}
+.add input.v{text-align:right}
+.add button{min-height:40px;padding:0 14px;border-radius:10px;background:var(--acc);color:#fff;font-weight:600;font-size:14px}
+.lm .x{width:28px;border-radius:8px}
+.lm .x:hover{background:#fdecea}
+.lm.ok input.v{background:#e3f4ea}
 </style>
 <section class="p" id="p2">
-  <h2><b>2</b><span>Hạn mức tháng</span><small class="mute" style="font-weight:400">sửa xong bấm Enter</small></h2>
+  <h2><b>2</b><span>Hạn mức tháng</span><small class="mute" style="font-weight:400">bấm vào số để sửa · tự lưu</small></h2>
   <div class="tot"><span class="mute">Tổng hạn mức</span><span class="n" id="limTot">0đ</span></div>
   <div class="sc" id="lims"></div>
-  <div class="f2"><button id="limAdd">+ Thêm mục</button><span style="flex:1"></span><button id="limSave">Lưu hạn mức</button></div>
+  <div class="add"><input id="nN" placeholder="Tên mục mới" aria-label="Tên mục mới"><input id="nL" class="v" inputmode="decimal" placeholder="Số tiền" aria-label="Hạn mức mục mới"><button id="nAdd">+ Thêm</button></div>
 </section>
 
 <style>
@@ -263,7 +270,7 @@ const mp=m=>'v2/'+m+'.json';
 /* ---------- trạng thái ---------- */
 let cfg=null,names={a:'Chồng',b:'Vợ'};
 const M={};let pending=0,syncing=false,loaded=false;
-let sel=ymd(today()).slice(0,7),cat=null,dateSel=null,who=store.get('who')||'a',fcat='all',flash=null,limDraft=null;
+let sel=ymd(today()).slice(0,7),cat=null,dateSel=null,who=store.get('who')||'a',fcat='all',flash=null,cfgDirty=false,cfgT=null;
 const cats=()=>cfg?cfg.cats:DEF.map(([n,l],i)=>({id:'c'+i,n,lim:l,c:PAL[i%PAL.length]}));
 const catOf=id=>cats().find(c=>c.id===id)||{id,n:'Mục đã xóa',lim:0,c:'#b7c9be'};
 const nm=w=>w==='b'?names.b:names.a;
@@ -274,7 +281,7 @@ async function sync(){
   try{
     const [c,x]=await Promise.all([ghGet('v2/cfg.json'),ghGet(mp(sel))]);
     if(!pending){
-      if(c.data&&Array.isArray(c.data.cats)){cfg={cats:c.data.cats.filter(k=>k&&k.id&&k.n)};}
+      if(!cfgDirty&&!limEditing()&&c.data&&Array.isArray(c.data.cats)){cfg={cats:c.data.cats.filter(k=>k&&k.id&&k.n)};}
       names={a:'Chồng',b:'Vợ',...((c.data||{}).names||{})};
       M[sel]={tx:(x.data&&x.data.tx)||{}};loaded=true;render();
     }
@@ -320,30 +327,48 @@ async function save(){
   else{amt.value=keep[0];$('note').value=keep[1];renderInput()}
 }
 
-/* ---------- 2. hạn mức ---------- */
-function renderLims(){
-  const L=limDraft||cats();
-  $('limTot').textContent=vnd(L.reduce((s,c)=>s+(+c.lim||0),0));
-  if(document.activeElement&&$('lims').contains(document.activeElement))return;
-  $('lims').innerHTML=L.map((c,i)=>`<div class="lm" data-i="${i}"><span class="dot" style="background:${esc(c.c)}"></span><input data-k="n" value="${esc(c.n)}" aria-label="Tên mục"><input class="v" data-k="lim" inputmode="decimal" value="${c.lim?esc(sh(c.lim)):''}" placeholder="0" aria-label="Hạn mức"><button class="x" data-rm="${i}" aria-label="Xóa mục">✕</button></div>`).join('');
-  $('limSave').style.display=limDraft?'block':'none';
+/* ---------- 2. hạn mức: sửa tại chỗ, tự lưu ---------- */
+const limEditing=()=>{const a=document.activeElement;return !!(a&&a.tagName==='INPUT'&&$('lims').contains(a))};
+function queueCfg(){cfgDirty=true;clearTimeout(cfgT);cfgT=setTimeout(async()=>{cfgDirty=false;await saveCfg()},700)}
+function mine(){if(!cfg)cfg={cats:cats().map(c=>({...c}))};return cfg.cats}
+function renderLims(force){
+  $('limTot').textContent=vnd(cats().reduce((s,c)=>s+(+c.lim||0),0));
+  if(!force&&limEditing())return;
+  $('lims').innerHTML=cats().map((c,i)=>`<div class="lm" data-i="${i}"><span class="dot" style="background:${esc(c.c)}"></span><input data-k="n" value="${esc(c.n)}" aria-label="Tên mục" enterkeyhint="next"><input class="v" data-k="lim" inputmode="decimal" value="${c.lim?esc(sh(c.lim)):''}" placeholder="0" aria-label="Hạn mức ${esc(c.n)}" enterkeyhint="done"><button class="x" data-rm="${i}" aria-label="Xóa mục ${esc(c.n)}" title="Xóa mục">✕</button></div>`).join('');
 }
-const draft=()=>limDraft||(limDraft=cats().map(c=>({...c})));
-$('lims').addEventListener('input',e=>{const r=e.target.closest('[data-i]');if(!r)return;const D=draft(),c=D[+r.dataset.i],k=e.target.dataset.k;
-  if(k==='n')c.n=e.target.value;else c.lim=money(e.target.value);
-  $('limTot').textContent=vnd(D.reduce((s,c)=>s+(+c.lim||0),0));$('limSave').style.display='block'});
-$('lims').addEventListener('focusout',e=>{if(e.target.dataset.k==='lim'&&limDraft){const r=e.target.closest('[data-i]');const c=limDraft[+r.dataset.i];e.target.value=c.lim?sh(c.lim):''}});
+function commit(inp){
+  const r=inp.closest('[data-i]');if(!r)return;const C=mine(),c=C[+r.dataset.i];if(!c)return;
+  if(inp.dataset.k==='n'){const v=inp.value.trim();if(!v){inp.value=c.n;return}if(v===c.n)return;c.n=v}
+  else{const v=inp.value.trim()?money(inp.value):0;if(inp.value.trim()&&!v){inp.value=c.lim?sh(c.lim):'';toast('Số tiền chưa đúng, vd 3tr hoặc 500k');return}inp.value=v?sh(v):'';if(v===(+c.lim||0))return;c.lim=v;r.classList.add('ok');setTimeout(()=>r.classList.remove('ok'),900)}
+  renderInput();renderProg();renderDetail();$('limTot').textContent=vnd(C.reduce((s,c)=>s+(+c.lim||0),0));queueCfg();
+}
+$('lims').addEventListener('input',e=>{if(e.target.dataset.k!=='lim')return;const C=cats(),i=+e.target.closest('[data-i]').dataset.i;
+  $('limTot').textContent=vnd(C.reduce((s,c,j)=>s+(j===i?money(e.target.value):(+c.lim||0)),0))});
+$('lims').addEventListener('change',e=>{if(e.target.dataset.k)commit(e.target)});
+$('lims').addEventListener('focusin',e=>{if(e.target.dataset.k==='lim')setTimeout(()=>e.target.select(),0)});
 $('lims').addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&limDraft){limDraft=null;document.activeElement.blur();renderLims();return}
-  if(e.key!=='Enter')return;e.preventDefault();
-  const r=e.target.closest('[data-i]');if(!r)return;
-  if(e.target.dataset.k==='n'){const v=r.querySelector('[data-k=lim]');v.focus();v.select();return}
-  if(limDraft)$('limSave').click();else e.target.blur();
+  if(e.key==='Escape'){const c=cats()[+e.target.closest('[data-i]').dataset.i];e.target.value=e.target.dataset.k==='n'?c.n:(c.lim?sh(c.lim):'');e.target.blur();return}
+  if(e.key!=='Enter')return;e.preventDefault();const r=e.target.closest('[data-i]');
+  if(e.target.dataset.k==='n'){commit(e.target);r.querySelector('[data-k=lim]').focus();return}
+  commit(e.target);const nx=r.nextElementSibling;nx?nx.querySelector('[data-k=lim]').focus():e.target.blur();
 });
-$('lims').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const D=draft();D.splice(+b.dataset.rm,1);renderLims()});
-$('limAdd').onclick=()=>{const D=draft();D.push({id:'c'+rid(),n:'Mục mới',lim:0,c:PAL[D.length%PAL.length]});renderLims();const i=$('lims').querySelector('.lm:last-child input');i.focus();i.select()};
-$('limSave').onclick=async()=>{const D=(limDraft||[]).map(c=>({...c,n:c.n.trim()||'Mục'}));if(!D.length){toast('Cần ít nhất 1 mục');return}
-  cfg={cats:D};limDraft=null;document.activeElement?.blur();render();if(await saveCfg())toast('Đã lưu hạn mức')};
+$('lims').addEventListener('mousedown',e=>{if(e.target.closest('[data-rm]'))e.preventDefault()});
+$('lims').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;
+  const C=mine(),i=+b.dataset.rm,c=C[i];if(!c)return;if(C.length<2){toast('Cần giữ ít nhất 1 mục');return}
+  C.splice(i,1);if(cat===c.id)cat=null;if(fcat===c.id)fcat='all';
+  renderLims(true);renderInput();renderProg();renderDetail();queueCfg();
+  toast('Đã xóa mục '+c.n,()=>{mine().splice(Math.min(i,mine().length),0,c);render();renderLims(true);queueCfg()});
+});
+function addCat(){
+  const n=$('nN').value.trim(),v=$('nL').value.trim()?money($('nL').value):0;
+  if(!n){$('nN').focus();return}if($('nL').value.trim()&&!v){toast('Số tiền chưa đúng, vd 3tr hoặc 500k');$('nL').focus();return}
+  const C=mine();C.push({id:'c'+rid(),n,lim:v,c:PAL[C.length%PAL.length]});
+  $('nN').value='';$('nL').value='';renderLims(true);renderInput();renderProg();queueCfg();
+  $('lims').scrollTop=$('lims').scrollHeight;$('nN').focus();
+}
+$('nAdd').onclick=addCat;
+$('nN').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('nL').focus()}});
+$('nL').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addCat()}});
 
 /* ---------- 3. tiến độ ---------- */
 function renderProg(){
@@ -412,8 +437,8 @@ function toast(msg,undo){
   document.body.append(d);tT=setTimeout(()=>d.remove(),5000);
 }
 render();sync();
-setInterval(()=>{if(!document.hidden&&!limDraft)sync()},20000);
-addEventListener('visibilitychange',()=>{if(!document.hidden&&!limDraft)sync()});
+setInterval(()=>{if(!document.hidden)sync()},20000);
+addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
 }
 </script>
 </body>
