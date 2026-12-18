@@ -2,8 +2,16 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F6FBF7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chi tiêu">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="/chitieu/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/chitieu/apple-touch-icon.png">
+<link rel="icon" href="/chitieu/icon-192.png">
 <title>Chi tiêu nhà mình</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +31,7 @@ button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
 header{display:flex;align-items:center;gap:6px;padding:10px 0 8px;flex:none}
 header h1{font:600 17px/1 Inter;margin:0;flex:1;display:flex;align-items:center;gap:8px}
 header h1 i{width:10px;height:10px;border-radius:3px;background:var(--acc);display:inline-block}
-.ib{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:19px;color:var(--mute)}
+.ib{flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:19px;color:var(--mute)}
 .ib:hover{background:#e3f0e8;color:var(--ink)}
 #mon{font-weight:600;min-width:96px;text-align:center}
 .grid{flex:1;min-height:0;display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr)}
@@ -37,31 +45,52 @@ header h1 i{width:10px;height:10px;border-radius:3px;background:var(--acc);displ
 #p3{grid-column:2;grid-row:2}
 #p4{grid-column:3;grid-row:2}
 .tabs{display:none}
+#fab,#shBg,.grab,#shX{display:none}
+#inst{display:none}
 @media(max-width:1050px){
   .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   #p1{grid-column:1/3}#p2{grid-column:1;grid-row:2}#p3{grid-column:2;grid-row:2}#p4{display:none}
   .grid.d4 #p3{display:none}.grid.d4 #p4{display:flex;grid-column:2;grid-row:2}
 }
 @media(max-width:700px){
-  .app{padding:0 10px 8px}
-  .grid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);gap:8px}
-  #p1{grid-column:1;grid-row:1}
-  header h1{font-size:15px}#mon{min-width:84px;font-size:14px}
-  #amt{font-size:26px}
-  .cc{flex-wrap:nowrap;overflow-x:auto;max-height:none;margin:10px 0 8px;scrollbar-width:none}.cc button{flex:none}
-  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#e6f0ea;border-radius:12px;padding:3px;grid-row:2}
-  .tabs button{min-height:38px;border-radius:9px;font-size:14px;font-weight:500;color:var(--mute);text-align:center}
-  .tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px #0001}
-  #p2,#p3,#p4{display:none!important;grid-column:1;grid-row:3}
+  html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+  button{-webkit-user-select:none;user-select:none}
+  .app{padding:env(safe-area-inset-top) 10px calc(68px + env(safe-area-inset-bottom))}
+  header{padding:8px 2px 8px}
+  header h1{font-size:19px;font-weight:700}#mon{min-width:84px;font-size:14px}
+  .grid{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:0}
+  .p{border-radius:20px;border:0;box-shadow:0 2px 14px #14261b0d}
+  #p2,#p3,#p4{display:none!important;grid-column:1;grid-row:1}
   .grid[data-t="2"] #p2,.grid[data-t="3"] #p3,.grid[data-t="4"] #p4{display:flex!important}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:15;background:#ffffffee;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+  .tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:50px;justify-content:center;font-size:11.5px;font-weight:500;color:#8aa093}
+  .tabs button svg{width:23px;height:23px}
+  .tabs button.on{color:var(--accd)}
+  #fab{display:grid;position:fixed;right:18px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:16;width:60px;height:60px;border-radius:20px;background:var(--acc);color:#fff;font-size:32px;font-weight:300;place-items:center;box-shadow:0 10px 26px #37a76f66}
+  #fab:active{transform:scale(.94)}
+  #p1{position:fixed;left:0;right:0;bottom:0;z-index:30;border-radius:24px 24px 0 0;padding:10px 16px calc(16px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 40px #14261b33;max-height:88dvh;overflow:auto}
+  body.sh #p1{transform:none}
+  #shBg{position:fixed;inset:0;background:#14261b55;z-index:25;opacity:0;pointer-events:none;transition:opacity .25s}
+  body.sh #shBg{opacity:1;pointer-events:auto}
+  .grab{display:block;width:40px;height:5px;border-radius:3px;background:#d3e0d7;margin:0 auto 10px}
+  #shX{display:grid}
+  #amt{font-size:34px}
+  .cc{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));max-height:38dvh!important;overflow:auto;margin:12px 0 10px!important}
+  .cc button{justify-content:flex-start;min-height:42px;border-radius:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #save{min-height:50px;font-size:16px}
+  .grid.d4 #p4{grid-column:1;grid-row:1}
+  body .toast{left:12px;right:90px;transform:none;bottom:calc(84px + env(safe-area-inset-bottom));max-width:none}
+  header h1{font-size:17px!important;white-space:nowrap;overflow:hidden}header h1 i{display:none}#mon{min-width:0}.lg{display:none}.leg2{display:none}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="app">
+<div id="inst" class="inst"><span>Thêm vào màn hình chính để dùng như app: <b id="instHow"></b></span><button id="instX" aria-label="Ẩn">✕</button></div>
+<style>.inst{flex:none;margin:8px 0 0;background:#14261b;color:#fff;border-radius:14px;padding:10px 12px;gap:10px;align-items:center;font-size:13.5px;box-shadow:0 8px 26px #0004}.inst span{flex:1}.inst button{color:#9fe0bd;font-size:16px;padding:4px 6px}</style>
 <header>
-  <h1><i></i>Chi tiêu nhà mình</h1>
+  <h1><i></i>Chi tiêu<span class="lg">&nbsp;nhà mình</span></h1>
   <button class="ib" id="prev" aria-label="Tháng trước">‹</button><span id="mon">—</span><button class="ib" id="next" aria-label="Tháng sau">›</button>
   <button class="ib" id="gear" aria-label="Cài đặt">⚙</button>
 </header>
@@ -79,7 +108,7 @@ header h1 i{width:10px;height:10px;border-radius:3px;background:var(--acc);displ
 .cc{display:flex;flex-wrap:wrap;gap:6px;max-height:80px;overflow:auto}
 #save{flex:none!important;padding:0 22px}
 @media(max-width:1050px){.hz{grid-template-columns:minmax(0,1fr)}.hz .c2{border:0;padding:0}.lb{display:none}.cc{margin:10px 0 2px}}
-@media(max-width:700px){.hz{gap:6px}.hz h2{display:none}.cc{flex-wrap:nowrap;overflow-x:auto;max-height:none;scrollbar-width:none;margin:8px 0 4px}.cc button{flex:none}}
+@media(max-width:700px){.hz{gap:4px}.hz h2{margin-bottom:6px}}
 .cc button{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;background:#fff}
 .cc button.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .dot{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
@@ -97,8 +126,9 @@ header h1 i{width:10px;height:10px;border-radius:3px;background:var(--acc);displ
 #tok{display:none;margin-top:8px;font-size:13px;color:#8a2c1a;background:#fff3ef;border-radius:10px;padding:7px 10px;text-align:left;width:100%}
 </style>
 <section class="p" id="p1">
+  <span class="grab"></span>
   <div class="hz">
-    <div class="c1"><h2><b>1</b><span>Ghi khoản chi</span></h2>
+    <div class="c1"><h2><b>1</b><span>Ghi khoản chi</span><button class="ib" id="shX" aria-label="Đóng">✕</button></h2>
       <div class="amtw"><input id="amt" class="money" inputmode="decimal" autocomplete="off" placeholder="Số tiền" aria-label="Số tiền"><span id="amtV"></span></div></div>
     <div class="c2"><small class="lb">Chọn mục</small><div class="cc" id="cc" aria-label="Chọn mục"></div></div>
     <div class="c3">
@@ -109,7 +139,13 @@ header h1 i{width:10px;height:10px;border-radius:3px;background:var(--acc);displ
   <button id="tok">Máy này chưa có mã lưu nên chỉ xem được. Bấm ⚙ để nhập mã (1 lần).</button>
 </section>
 
-<nav class="tabs" id="tabs"><button data-t="3" class="on">Tiến độ</button><button data-t="4">Chi tiết</button><button data-t="2">Hạn mức</button></nav>
+<nav class="tabs" id="tabs">
+  <button data-t="3" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V5M4 19h16M8 15v-3M12 15V8M16 15v-5"/></svg>Tiến độ</button>
+  <button data-t="4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Chi tiết</button>
+  <button data-t="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></svg>Hạn mức</button>
+</nav>
+<button id="fab" aria-label="Ghi khoản chi">+</button>
+<div id="shBg"></div>
 
 <style>
 .tot{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:2px 0 10px;border-bottom:1px solid var(--line);margin-bottom:6px;flex:none}
@@ -216,6 +252,7 @@ dialog h3{font:500 20px "Inter Tight";margin:0 0 12px;display:flex;justify-conte
 .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#14261b;color:#fff;border-radius:13px;padding:10px 12px 10px 16px;display:flex;gap:10px;align-items:center;box-shadow:0 8px 30px #0005;font-size:14.5px;z-index:9;max-width:92vw}
 .toast button{font-weight:600;color:#7fe0ab;padding:6px 8px}
 </style>
+
 <dialog id="dSet">
   <h3>Cài đặt <button class="ib" data-close aria-label="Đóng">✕</button></h3>
   <label class="f">Mã lưu dữ liệu của máy này (GitHub token)<input id="sTok" type="password" autocomplete="off" placeholder="github_pat_…"></label>
@@ -346,7 +383,7 @@ async function save(){
   const id=rid(),keep=[amt.value,$('note').value];
   amt.value='';$('note').value='';dateSel=null;
   if(t.m!==sel){sel=t.m;M[sel]=M[sel]||{tx:{}}}
-  fcat=t.c;flash=id;showTab(4);
+  fcat=t.c;flash=id;showTab(4);if(mob())sheet(false);
   const ok=await addTx(id,t);
   if(ok)toast(`Đã ghi ${sh(a)} · ${catOf(t.c).n}`,()=>delTx(id,t.m));
   else{amt.value=keep[0];$('note').value=keep[1];renderInput()}
@@ -448,6 +485,15 @@ document.addEventListener('click',e=>{
 });
 
 /* ---------- khung chung ---------- */
+const mob=()=>matchMedia('(max-width:700px)').matches;
+function sheet(o){document.body.classList.toggle('sh',o);if(o)setTimeout(()=>amt.focus(),250);else amt.blur()}
+$('fab').onclick=()=>sheet(true);$('shX').onclick=()=>sheet(false);$('shBg').onclick=()=>sheet(false);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('sh'))sheet(false)});
+(()=>{const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  if(sa||store.get('inst_x')||!mob())return;const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  $('instHow').textContent=ios?'bấm nút Chia sẻ ⎋ rồi "Thêm vào MH chính"':'bấm ⋮ rồi "Cài đặt ứng dụng"';$('inst').style.display='flex';
+  $('instX').onclick=()=>{$('inst').style.display='none';store.set('inst_x','1')}})();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 function showTab(t){const g=$('grid');g.dataset.t=t;g.classList.toggle('d4',t===4);$('tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.t===t))}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)showTab(+b.dataset.t)});
 function render(){renderInput();renderLims();renderProg();renderDetail()}
