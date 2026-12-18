@@ -116,6 +116,8 @@ header h1 i{width:10px;height:10px;border-radius:3px;background:var(--acc);displ
 .lm .x:hover{color:var(--red)}
 .f2{display:flex;gap:8px;margin-top:8px;flex:none}
 .f2 button{min-height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);font-size:13.5px}
+.srt{min-height:30px;padding:0 10px;border-radius:9px;border:1px solid var(--line);font:500 12.5px Inter;color:var(--ink)}
+.srt:hover{border-color:var(--acc);color:var(--accd)}
 .add{display:grid;grid-template-columns:minmax(0,1fr) 96px auto;gap:6px;margin-top:8px;flex:none;padding-top:8px;border-top:1px dashed var(--line)}
 .add input{border:1px solid var(--line);border-radius:10px;padding:0 10px;min-height:40px;font-size:15px;outline:none;background:#fff}
 .add input:focus{border-color:var(--acc)}
@@ -126,7 +128,7 @@ header h1 i{width:10px;height:10px;border-radius:3px;background:var(--acc);displ
 .lm.ok input.v{background:#e3f4ea}
 </style>
 <section class="p" id="p2">
-  <h2><b>2</b><span>Hạn mức tháng</span><small class="mute" style="font-weight:400">bấm vào số để sửa · tự lưu</small></h2>
+  <h2><b>2</b><span>Hạn mức tháng</span><button id="limSort" class="srt" title="Mục nhiều tiền lên trên">⇅ Sắp xếp</button></h2>
   <div class="tot"><span class="mute">Tổng hạn mức</span><span class="n" id="limTot">0đ</span></div>
   <div class="sc" id="lims"></div>
   <div class="add"><input id="nN" placeholder="Tên mục mới" aria-label="Tên mục mới"><input id="nL" class="v money" inputmode="decimal" placeholder="Số tiền" aria-label="Hạn mức mục mới"><button id="nAdd">+ Thêm</button></div>
@@ -380,6 +382,9 @@ function addCat(){
   $('lims').scrollTop=$('lims').scrollHeight;$('nN').focus();
 }
 $('nAdd').onclick=addCat;
+$('limSort').onclick=()=>{document.activeElement?.blur();const C=mine(),before=C.map(c=>c.id).join();
+  C.sort((a,b)=>(+b.lim||0)-(+a.lim||0));if(C.map(c=>c.id).join()===before){toast('Đã đúng thứ tự từ nhiều đến ít');return}
+  renderLims(true);renderInput();queueCfg();$('lims').scrollTop=0;toast('Đã xếp mục nhiều tiền lên trên')};
 $('nN').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('nL').focus()}});
 $('nL').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addCat()}});
 
