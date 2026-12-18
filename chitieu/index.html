@@ -92,7 +92,7 @@ header h1 i{width:10px;height:10px;border-radius:3px;background:var(--acc);displ
 </style>
 <section class="p" id="p1">
   <h2><b>1</b><span>Ghi khoản chi</span></h2>
-  <div class="amtw"><input id="amt" inputmode="decimal" autocomplete="off" placeholder="Số tiền, vd 45k" aria-label="Số tiền"><span id="amtV"></span></div>
+  <div class="amtw"><input id="amt" class="money" inputmode="decimal" autocomplete="off" placeholder="Số tiền, vd 45k" aria-label="Số tiền"><span id="amtV"></span></div>
   <div class="cc" id="cc" aria-label="Chọn mục"></div>
   <div class="r">
     <div class="datew"><button id="dateB" type="button">📅 <span id="dateL">Hôm nay</span></button><input type="date" id="dateI" tabindex="-1" aria-label="Chọn ngày"></div>
@@ -129,7 +129,7 @@ header h1 i{width:10px;height:10px;border-radius:3px;background:var(--acc);displ
   <h2><b>2</b><span>Hạn mức tháng</span><small class="mute" style="font-weight:400">bấm vào số để sửa · tự lưu</small></h2>
   <div class="tot"><span class="mute">Tổng hạn mức</span><span class="n" id="limTot">0đ</span></div>
   <div class="sc" id="lims"></div>
-  <div class="add"><input id="nN" placeholder="Tên mục mới" aria-label="Tên mục mới"><input id="nL" class="v" inputmode="decimal" placeholder="Số tiền" aria-label="Hạn mức mục mới"><button id="nAdd">+ Thêm</button></div>
+  <div class="add"><input id="nN" placeholder="Tên mục mới" aria-label="Tên mục mới"><input id="nL" class="v money" inputmode="decimal" placeholder="Số tiền" aria-label="Hạn mức mục mới"><button id="nAdd">+ Thêm</button></div>
 </section>
 
 <style>
@@ -234,6 +234,16 @@ function money(s){
   if(/^(k|nghin|ngan)$/.test(u||''))return Math.round(f*1e3+(tail?+tail*10**(3-tail.length):0));
   let n=/^\d{1,3}([.,]\d{3})+$/.test(num)?+num.replace(/[.,]/g,''):f;if(n<1000)n*=1000;return Math.round(n);
 }
+/* gõ số thì tự chèn dấu phẩy ngăn cách hàng nghìn (chỉ khi ô toàn chữ số) */
+const grp=d=>d.replace(/^0+(?=\d)/,'').replace(/\B(?=(\d{3})+(?!\d))/g,',');
+document.addEventListener('input',e=>{
+  const el=e.target;if(!el.classList||!el.classList.contains('money'))return;
+  const v=el.value;if(!/^[\d,.\s]*$/.test(v)||!/\d/.test(v))return;
+  const pos=el.selectionStart??v.length,before=v.slice(0,pos).replace(/\D/g,'').length;
+  const f=grp(v.replace(/\D/g,''));if(f===v)return;el.value=f;
+  let i=0,k=0;while(i<f.length&&k<before){if(/\d/.test(f[i]))k++;i++}
+  try{el.setSelectionRange(i,i)}catch(_){}
+},true);
 const PAL=['#37A76F','#2F7FBF','#E8A33D','#7a6fd1','#d9577a','#1f9e8f','#c26bc0','#8a9a3a','#e0703d','#5b6b7f','#2fa3a3','#b8863b'];
 const DEF=[['Ăn uống',5e6],['Đi chợ',4e6],['Hóa đơn nhà (điện, nước, net)',3e6],['Đi lại',1.5e6],['Biếu ba mẹ',3e6],['Mua sắm',2e6],['Sức khỏe',1e6],['Giải trí',1.5e6],['Hiếu hỉ, quà',1e6],['Khác',1e6]];
 
@@ -334,7 +344,7 @@ function mine(){if(!cfg)cfg={cats:cats().map(c=>({...c}))};return cfg.cats}
 function renderLims(force){
   $('limTot').textContent=vnd(cats().reduce((s,c)=>s+(+c.lim||0),0));
   if(!force&&limEditing())return;
-  $('lims').innerHTML=cats().map((c,i)=>`<div class="lm" data-i="${i}"><span class="dot" style="background:${esc(c.c)}"></span><input data-k="n" value="${esc(c.n)}" aria-label="Tên mục" enterkeyhint="next"><input class="v" data-k="lim" inputmode="decimal" value="${c.lim?esc(sh(c.lim)):''}" placeholder="0" aria-label="Hạn mức ${esc(c.n)}" enterkeyhint="done"><button class="x" data-rm="${i}" aria-label="Xóa mục ${esc(c.n)}" title="Xóa mục">✕</button></div>`).join('');
+  $('lims').innerHTML=cats().map((c,i)=>`<div class="lm" data-i="${i}"><span class="dot" style="background:${esc(c.c)}"></span><input data-k="n" value="${esc(c.n)}" aria-label="Tên mục" enterkeyhint="next"><input class="v money" data-k="lim" inputmode="decimal" value="${c.lim?esc(sh(c.lim)):''}" placeholder="0" aria-label="Hạn mức ${esc(c.n)}" enterkeyhint="done"><button class="x" data-rm="${i}" aria-label="Xóa mục ${esc(c.n)}" title="Xóa mục">✕</button></div>`).join('');
 }
 function commit(inp){
   const r=inp.closest('[data-i]');if(!r)return;const C=mine(),c=C[+r.dataset.i];if(!c)return;
@@ -345,7 +355,9 @@ function commit(inp){
 $('lims').addEventListener('input',e=>{if(e.target.dataset.k!=='lim')return;const C=cats(),i=+e.target.closest('[data-i]').dataset.i;
   $('limTot').textContent=vnd(C.reduce((s,c,j)=>s+(j===i?money(e.target.value):(+c.lim||0)),0))});
 $('lims').addEventListener('change',e=>{if(e.target.dataset.k)commit(e.target)});
-$('lims').addEventListener('focusin',e=>{if(e.target.dataset.k==='lim')setTimeout(()=>e.target.select(),0)});
+$('lims').addEventListener('focusin',e=>{if(e.target.dataset.k!=='lim')return;const c=cats()[+e.target.closest('[data-i]').dataset.i];if(c&&c.lim)e.target.value=grp(String(c.lim));e.target.select();e.target.dataset.fresh='1'});
+$('lims').addEventListener('mouseup',e=>{if(e.target.dataset.fresh){e.preventDefault();delete e.target.dataset.fresh}});
+$('lims').addEventListener('keydown',e=>{delete e.target.dataset.fresh},true);
 $('lims').addEventListener('keydown',e=>{
   if(e.key==='Escape'){const c=cats()[+e.target.closest('[data-i]').dataset.i];e.target.value=e.target.dataset.k==='n'?c.n:(c.lim?sh(c.lim):'');e.target.blur();return}
   if(e.key!=='Enter')return;e.preventDefault();const r=e.target.closest('[data-i]');
