@@ -620,3 +620,12 @@ Kết cục đo: trong 60 phiên tới giá có lúc kém VN-Index ≥ 40% ("s�
   nhãn đỏ "nóng" ở bộ lọc / chip watchlist (`__wnong`) và hàng watchlist trong app, tên mã tô đỏ ở cột watchlist dọc. Dùng `r12` của engine thay cho 250 phiên trong nghiên cứu (gần như nhau).
   14/12/2026 chỉ có HEV, CAR dính (thanh khoản thấp). Chưa làm: cảnh báo trong thông báo đẩy; nhãn R2 "giá đi một mình" (cần chuỗi giá từng mã → phải tính ở engine). Test: scratchpad `ng.js` (`GIA=HCM,HUT` giả số, `W=390`, `APP=1`).
 - Muốn áp dụng: thêm R1 vào `engine.js` (cần P/E hoặc LN 4 quý as-of + giá 250 phiên), chạy lại `nuong_bstar` chế độ `sua`. Đổi lịch sử tín hiệu → anh Khoa quyết.
+
+## Lọc "top 5 cổ phiếu" sau phiên (23/12/2026, anh Khoa: "thị trường nát quá, nghiên cứu top 5 sau khi đóng cửa")
+
+Cách làm lại: chạy workflow `bo-cung.yml` (kéo giá ngày đến hôm nay → nhánh `bo-cung-data`), chép `gia.json.gz` vào `scripts/bo-cung/`, `node scripts/bo-cung/top5.js` → `rows.json`
+(giá, GTGD, P/E quy theo giá mới, LN 4 quý, cách đỉnh 12 tháng, so VN-Index từ đỉnh, điểm Leader, giá trị cơ sở hồ sơ, khối ngoại 20 phiên) + độ rộng, dòng tiền xấp xỉ (711 mã, TB20/TB250).
+Quy tắc đã dùng (ghi trước khi xếp): GTGD ≥ 30 tỷ, không thuộc danh sách bo cung; P/E < 15, PEG ≤ 1 (P/E ÷ tăng LN 4 quý), LN quý ≥ cùng kỳ; có hồ sơ và tiềm năng ≥ +15% so với giá trị cơ sở;
+LN 2027E cơ sở không giảm quá 10% so với 2026E (bỏ mã lãi đang ở đỉnh: POW, BSR, VHM, DCM, PVT, PLX); xếp theo gần đỉnh 12 tháng nhất (điều kiện "≥ 80% đỉnh" của mô hình đã kiểm định), tối đa 2 mã/ngành.
+23/12/2026 (VN-Index 1.605,6; 9% mã thanh khoản trên MA50; dòng tiền ~0,55): HDB, VNM, GMD (đạt đủ ≥ 80% đỉnh), TCB, MSN (sát ngưỡng); dự bị MWG, VPB/MBB, FPT. Đây là xấp xỉ mô hình TÍCH CỰC bằng số trong
+`dashboard_data.js`, không phải bản `nmTinh` đầy đủ; mô hình từng cho thấy mua lúc thị trường xấu thì tuyệt đối vẫn âm → danh sách để canh, không phải lệnh mua.
