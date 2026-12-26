@@ -12,7 +12,11 @@ function tai(url, f = '/tmp/_ls.bin') {
   for (let k = 0; ; k++) {
     const code = execFileSync('curl', ['-s', '--compressed', '-L', '-m', '40', '-c', '/tmp/_ls.jar', '-b', '/tmp/_ls.jar', '-o', f, '-w', '%{http_code}',
       '-H', 'User-Agent: ' + UA, '-H', 'Accept-Language: vi-VN,vi;q=0.9', url]).toString();
-    if (code === '200') return fs.readFileSync(f);
+    if (code === '200') { const b = fs.readFileSync(f), dau = b.subarray(0, 6000).toString('latin1');
+      // 26/12/2026: NHNN bat lop chan robot (F5 TSPD) — tra HTTP 200 kem trang thu thach JS cho moi URL, script tuong la "chua co bai" suot tu ~24/11.
+      // Gap trang nay thi DUNG va bao loi (workflow do), khong duoc coi la bai chua dang.
+      if (/bobcmn|\/TSPD\/|Request Rejected/.test(dau)) throw new Error('NHNN CHAN ROBOT (trang thu thach / Request Rejected) — khong doc duoc ' + url.slice(0, 100));
+      return b; }
     // NHNN chan ~5 luot/IP (403) -> doi 70 s thu lai, toi da 2 lan
     if (code === '403' && k < 2) { execFileSync('sleep', ['70']); continue; }
     throw new Error(`HTTP ${code} ${url.slice(0, 120)}`);

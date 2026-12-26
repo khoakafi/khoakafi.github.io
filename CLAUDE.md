@@ -192,6 +192,11 @@ tháng M+2) mà không thấy tháng M thì tự thử tháng sau, khỏi kẹt.
 6/2025, 8/2025 (404 cả hai bản), 11/2025 (bản EN không kèm PDF) → vẫn dùng số VnExpress. Trang NHNN mới chỉ còn bài từ ~giữa 2025; 2012–2024 không có (IMF, World Bank,
 web.archive không có số tháng VN). Năm 2019–2023 chỉ có World Bank bình quân năm (khác định nghĩa). Chưa có số tháng 2024 – 5/2025.
 
+**NHNN chặn robot (phát hiện 26/12/2026):** `sbv.gov.vn` bật F5 TSPD — curl nhận HTTP 200 kèm trang thử thách JS (~5 KB, có `bobcmn`, `/TSPD/`) cho MỌI URL; Chromium/WebKit trên runner nhận "Request Rejected".
+Script cũ coi đó là "bài chưa có (VN + EN đều 404)" nên im lặng từ sau 23/11 → **không biết tháng 11/2026 đã đăng hay chưa**. Đã sửa `tai()`: gặp trang thử thách thì ném lỗi (workflow đỏ).
+Không tìm cách lách lớp chặn. Lấy số tháng mới: anh Khoa mở bài trên Chrome của anh, gửi PDF / 6 con số → ghi tay vào `sbv-thang.json` (nhánh `lai-suat-data`). Tìm trên báo (WebSearch 26/12) chưa thấy số bình quân tháng 11.
+Kèm theo: `tongquan_data.js` đứng từ 08/12/2026 (kafi-core `tong-quan.yml` không ghi nữa, phiên Claude không vào được kafi-core) → có số mới cũng chưa lên biểu đồ cho tới khi phần đó chạy lại.
+
 ## Nghiên cứu đỉnh/đáy lớn (27/09/2026, CHƯA lên web)
 
 kafi-core `research/dinh-day/` (`KET-QUA.md`, script Python, `bao-cao.html`). Rổ 150 mã, zigzag 15% (12 đỉnh, 12 đáy).
