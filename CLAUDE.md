@@ -663,3 +663,7 @@ Kết quả (sổ đơn giản 25% vốn/deal, trừ phí 0,4%, không lãi kép
 - Nhưng thanh khoản: GTGD TB20 trung vị ~1 tỷ; 23/30 deal 2017 và 21/23 deal 2018 dưới 5 tỷ/phiên; 3 deal lớn nhất 2017 (VOS +99% ở 0,1 tỷ/phiên, SHS +87% ở 1,5 tỷ, AGR +59% ở 1 tỷ) tạo 61/76 điểm %.
 - Prime + tối thiểu 5 tỷ: 2017 7 deal −1,3%; 2018 2 deal −2,4%. Luật 15 tỷ (bản dựng lại): 2017 3 deal −2,8%; 2018 0 deal.
 - Danh sách Prime là của 12/2026 (nhìn lại); 128/153 mã có giá trong 2015–2019.
+- **Sửa lại phần thanh khoản (29/12 chiều):** GTGD tính bằng giá dchart đã điều chỉnh × KL thấp hơn thật 2–5 lần (SHS 1,5 tỷ → thật 8,0 tỷ). Số thật lấy từ VNDirect `stock_prices` (`nmValue`, `close`, `ceilingPrice`
+  theo `code` + khoảng `date`, có từ 2017). Với TB20 thật: 14/30 deal 2017 ≥ 5 tỷ → sổ ≈ +21% (5 thắng), gần hết nhờ SHS +87% (TB20 8 tỷ, phiên mua 31 tỷ); bỏ SHS ≈ −0,7%. ≥ 15 tỷ thật: 7 deal ≈ −1,4%.
+  VOS +99% (giá 1.110 đ, TB20 0,07 tỷ), AGR +59% (1,3 tỷ), PAN +34% (0,7 tỷ), HDG +14% (0,5 tỷ), EIB +14% (0,5 tỷ) không mua được cỡ lệnh. **22/30 phiên mua đóng cửa đúng giá trần** → mua giá đóng cửa nhiều khi không khớp.
+  Con số "Prime + sàn 5 tỷ: −1,3%" ghi ở trên là theo GTGD điều chỉnh, KHÔNG dùng.
