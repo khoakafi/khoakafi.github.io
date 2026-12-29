@@ -634,3 +634,11 @@ Quy tắc đã dùng (ghi trước khi xếp): GTGD ≥ 30 tỷ, không thuộc 
 LN 2027E cơ sở không giảm quá 10% so với 2026E (bỏ mã lãi đang ở đỉnh: POW, BSR, VHM, DCM, PVT, PLX); xếp theo gần đỉnh 12 tháng nhất (điều kiện "≥ 80% đỉnh" của mô hình đã kiểm định), tối đa 2 mã/ngành.
 23/12/2026 (VN-Index 1.605,6; 9% mã thanh khoản trên MA50; dòng tiền ~0,55): HDB, VNM, GMD (đạt đủ ≥ 80% đỉnh), TCB, MSN (sát ngưỡng); dự bị MWG, VPB/MBB, FPT. Đây là xấp xỉ mô hình TÍCH CỰC bằng số trong
 `dashboard_data.js`, không phải bản `nmTinh` đầy đủ; mô hình từng cho thấy mua lúc thị trường xấu thì tuyệt đối vẫn âm → danh sách để canh, không phải lệnh mua.
+
+## Sổ B★ 2017–2018 theo bảng Prime (29/12/2026, anh Khoa — CHƯA làm được, chờ vào kafi-core)
+
+Anh Khoa hỏi vì sao tab Hệ thống không có 2017–2018. Sổ (`bstar_books.js`) dựng từ 01/2019; tín hiệu engine trước đó có nhưng rất thưa (B★: 2014–16 mỗi năm 1, 2017: 6 — VCG +19%, còn lại 0 đến −10%; 2018: 0)
+vì luật 15 tỷ: 2018–2019 chỉ ~26–35 mã đạt (từ 2021: 115–138). Anh chốt: **"không cần để 15 tỷ, kiểm tra hồi đó theo danh sách bảng Prime"** = giai đoạn trước 2019 thay điều kiện GTGD ≥ 15 tỷ bằng
+"mã thuộc HOSE Prime Board" (153 mã, hiệu lực 28/12/2026; lưu ở `scripts/prime-board.json`, nguồn VPS `getlistckindex/VNPRIME`). Từ 2019 giữ nguyên 15 tỷ.
+Việc cần làm ở kafi-core: sửa lọc thanh khoản trong `engine.js` cho phiên < 01/01/2019, chạy lại tín hiệu, `nuong_bstar` dựng sổ từ 2017, đổi chữ "Hệ thống từ 2019" trên web. Phải ghi rõ với khách: danh sách Prime là của
+cuối 2026 (chọn theo tiêu chí hôm nay → thiên lệch nhìn lại), giá lịch sử đã điều chỉnh cổ tức, và nên in GTGD từng deal 2017–2018 để biết deal nào thực tế mua được.
