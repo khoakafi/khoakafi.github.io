@@ -652,3 +652,14 @@ Luật test: ATR Wilder 10, dải ±2×ATR; đảo sang tăng → mua giá mở 
 - **2017–2021: +3,48%/lệnh; 2022–2026: −0,16%/lệnh (thắng 34%)**. Năm dương: 2020, 2021, 2023, 2025; âm: 2018, 2019, 2022, 2024, 2026 (−3,4%/lệnh, thắng 21%). 5% lệnh tốt nhất tạo ra hơn toàn bộ lợi nhuận.
 - Danh mục 10 mã × 10%: +5,7%/năm, sụt −50% (VN-Index +7,5%/năm, −45%); chỉ mã Prime: +8,2%/năm, −48%; chỉ mua khi Toàn cảnh Tích cực: +5,3%/năm, sụt −30%, dùng 34% vốn; ST(10,3): +1,5%/năm. Gần hết lãi đến từ 2020–2021.
 - Tín hiệu lúc Toàn cảnh Tích cực +2,15%/lệnh, lúc khác +0,10%. Lọc giá > MA50 không giúp (+0,85%). Chỉ mã còn niêm yết → số thật còn kém hơn.
+
+**Ước tính 2017–2018 bằng bản dựng lại luật (29/12/2026, anh Khoa: "gởi hiệu suất trước đã") — CHƯA phải số engine, không đưa lên web.**
+Không vào được kafi-core nên dựng lại luật B★ từ chính tín hiệu engine đã công bố (`signals_data.js`: marker X/B/W/T/S) + giá dchart + LNST quý VNDirect. Độ khớp 2019–2026: bắt 127/133 điểm mua B★ (95%),
+chính xác 89% (143 điểm, 16 điểm engine không có), 127/127 deal trùng cho kết quả lệch ≤ 1 điểm %, luật bán khớp 138/138. **Script dựng lại KHÔNG commit vào repo này (repo công khai, công thức để ở kho riêng)** —
+nằm ở scratchpad phiên 29/12 (mất khi hết phiên); khi vào được kafi-core thì dùng engine thật. Dữ liệu: workflow `bstar-cu.yml` → nhánh `bstar-cu-gia` (`gia-cu.json.gz`, giá 2015–2019; lịch phiên phải lấy hợp ngày với
+mã lâu đời vì dchart chỉ có VNINDEX từ 24/08/2017) và `bstar-cu-data` (`bctc.json.gz`, LNST quý + ngày VNDirect nhập; quý trước 2019 ngày nhập đều là 2019-12-01 → as-of phải giả định cuối quý + 30 ngày, trễ thật trung vị 27 ngày).
+Kết quả (sổ đơn giản 25% vốn/deal, trừ phí 0,4%, không lãi kép/lãi vay):
+- Bảng Prime thay cho 15 tỷ: **2017: 30 deal, 12 thắng, ≈ +76%** (VN-Index +48%); **2018: 23 deal, 6 thắng, ≈ +1,7%** (VN-Index −9,3%). Cùng lúc tối đa 6 mã.
+- Nhưng thanh khoản: GTGD TB20 trung vị ~1 tỷ; 23/30 deal 2017 và 21/23 deal 2018 dưới 5 tỷ/phiên; 3 deal lớn nhất 2017 (VOS +99% ở 0,1 tỷ/phiên, SHS +87% ở 1,5 tỷ, AGR +59% ở 1 tỷ) tạo 61/76 điểm %.
+- Prime + tối thiểu 5 tỷ: 2017 7 deal −1,3%; 2018 2 deal −2,4%. Luật 15 tỷ (bản dựng lại): 2017 3 deal −2,8%; 2018 0 deal.
+- Danh sách Prime là của 12/2026 (nhìn lại); 128/153 mã có giá trong 2015–2019.
