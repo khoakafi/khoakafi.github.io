@@ -642,3 +642,13 @@ vì luật 15 tỷ: 2018–2019 chỉ ~26–35 mã đạt (từ 2021: 115–138)
 "mã thuộc HOSE Prime Board" (153 mã, hiệu lực 28/12/2026; lưu ở `scripts/prime-board.json`, nguồn VPS `getlistckindex/VNPRIME`). Từ 2019 giữ nguyên 15 tỷ.
 Việc cần làm ở kafi-core: sửa lọc thanh khoản trong `engine.js` cho phiên < 01/01/2019, chạy lại tín hiệu, `nuong_bstar` dựng sổ từ 2017, đổi chữ "Hệ thống từ 2019" trên web. Phải ghi rõ với khách: danh sách Prime là của
 cuối 2026 (chọn theo tiêu chí hôm nay → thiên lệch nhìn lại), giá lịch sử đã điều chỉnh cổ tức, và nên in GTGD từng deal 2017–2018 để biết deal nào thực tế mua được.
+
+## SuperTrend(10, 2) đánh ngắn hạn — test 29/12/2026: KHÔNG có lợi thế từ 2022, không lên web
+
+Anh Khoa: "test thử supertrend 10-2 xem đánh ngắn hạn thế nào". `scripts/supertrend/` (`GIA-THUYET.md` ghi trước, `st.js` thống kê lệnh, `dm.js` danh mục); dữ liệu: workflow `bo-cung.yml`
+ô `tu_nam`=2015, `pe`=false → nhánh `bo-cung-data` `gia.json.gz` (nay có cả giá mở cửa; dchart chỉ trả VNINDEX từ 24/08/2017 nên lịch bắt đầu từ đó). Chép `gia.json.gz` vào thư mục rồi `node st.js`, `node dm.js`.
+Luật test: ATR Wilder 10, dải ±2×ATR; đảo sang tăng → mua giá mở cửa phiên sau (bỏ nếu mở trần), đảo sang giảm → bán mở cửa phiên sau nhưng không sớm hơn T+3, nằm sàn cứng thì dời; GTGD TB20 ≥ 15 tỷ; phí 0,4%/lệnh.
+- 4.586 lệnh (09/2017–12/2026): TB +0,96%/lệnh, trung vị −2,95%, thắng 37%, lãi TB +13,8% / lỗ TB −6,4%, giữ trung vị 16 phiên (TB 21) — không hẳn "ngắn hạn". Mua bừa cùng tập, giữ 16 phiên: +0,04%.
+- **2017–2021: +3,48%/lệnh; 2022–2026: −0,16%/lệnh (thắng 34%)**. Năm dương: 2020, 2021, 2023, 2025; âm: 2018, 2019, 2022, 2024, 2026 (−3,4%/lệnh, thắng 21%). 5% lệnh tốt nhất tạo ra hơn toàn bộ lợi nhuận.
+- Danh mục 10 mã × 10%: +5,7%/năm, sụt −50% (VN-Index +7,5%/năm, −45%); chỉ mã Prime: +8,2%/năm, −48%; chỉ mua khi Toàn cảnh Tích cực: +5,3%/năm, sụt −30%, dùng 34% vốn; ST(10,3): +1,5%/năm. Gần hết lãi đến từ 2020–2021.
+- Tín hiệu lúc Toàn cảnh Tích cực +2,15%/lệnh, lúc khác +0,10%. Lọc giá > MA50 không giúp (+0,85%). Chỉ mã còn niêm yết → số thật còn kém hơn.
