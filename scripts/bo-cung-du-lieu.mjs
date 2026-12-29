@@ -11,8 +11,13 @@ async function oh(t){ for (let lan = 0; lan < 4; lan++) { try {
     const r = await fetch(`https://dchart-api.vndirect.com.vn/dchart/history?symbol=${t}&resolution=D&from=${from}&to=${to}`, { headers: UA });
     if (!r.ok) throw new Error('HTTP ' + r.status); const j = await r.json(); if (j.s !== 'ok' || !j.t || !j.t.length) throw new Error('rong ' + j.s); return j;
   } catch (e) { if (lan === 3) throw e; await new Promise(z => setTimeout(z, 800 * (lan + 1))); } } }
-const vni = await oh('VNINDEX'); const lich = vni.t.map(x => Math.round(x / 86400)); const viTri = new Map(lich.map((d, i) => [d, i]));
-const out = { tao: new Date().toISOString(), d: lich, vni: vni.c, san: SAN, t: {} }; let loi = [], xong = 0;
+const vni = await oh('VNINDEX');
+// dchart chi co VNINDEX tu 24/08/2017 -> lich phien = hop ngay cua VNINDEX va vai ma lau doi (de lay duoc gia truoc 2017)
+const ngaySet = new Set(vni.t.map(x => Math.round(x / 86400)));
+for (const m of ['VNM', 'FPT', 'SSI', 'HPG', 'VCB', 'REE', 'STB']) { try { (await oh(m)).t.forEach(x => ngaySet.add(Math.round(x / 86400))); } catch (e) {} }
+const lich = [...ngaySet].sort((a, b) => a - b); const viTri = new Map(lich.map((d, i) => [d, i]));
+const vniMap = new Map(vni.t.map((x, k) => [Math.round(x / 86400), vni.c[k]]));
+const out = { tao: new Date().toISOString(), d: lich, vni: lich.map(d => vniMap.has(d) ? vniMap.get(d) : null), san: SAN, t: {} }; let loi = [], xong = 0;
 const hang = MA.slice(); await Promise.all(Array.from({ length: 6 }, async () => { for (;;) { const t = hang.shift(); if (!t) return;
   try { const j = await oh(t); const idx = j.t.map(x => viTri.get(Math.round(x / 86400))); const co = idx.filter(i => i != null); if (!co.length) throw new Error('khong khop lich');
     const s = Math.min(...co), e = Math.max(...co), n = e - s + 1, mk = () => new Array(n).fill(0), c = mk(), h = mk(), l = mk(), v = mk(), o = mk();

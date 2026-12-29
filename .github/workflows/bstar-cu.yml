@@ -13,9 +13,8 @@ jobs:
       env:
         TU_NAM: '2015'
         DEN_NAM: '2019'
-    - run: node scripts/bo-cung-bctc.mjs
     - name: day len nhanh bstar-cu-data (khong dung toi main)
       run: |
         cd out && git init -q -b bstar-cu-data && git config user.name "kafi-auto" && git config user.email "auto@khoanguyeninvest.vn"
-        git add gia-cu.json.gz bctc.json.gz && git commit -qm "gia 2015-2019 + LNST quy cho viec dung lai B* 2017-2018 $(date -u +%F)"
-        git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:bstar-cu-data
+        git add gia-cu.json.gz && git commit -qm "gia 2015-2019 + LNST quy cho viec dung lai B* 2017-2018 $(date -u +%F)"
+        git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:bstar-cu-gia
