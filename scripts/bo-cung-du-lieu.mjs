@@ -4,7 +4,8 @@ import fs from 'node:fs'; import zlib from 'node:zlib';
 const w = {}; new Function('window', fs.readFileSync('dashboard_data.js', 'utf8'))(w); new Function('window', fs.readFileSync('signals_data.js', 'utf8'))(w);
 const MA = [...new Set(w.SUMMARY.rows.map(r => r.t).concat(Object.keys(w.SIGS.t)))].sort();
 const SAN = Object.fromEntries(w.SUMMARY.rows.map(r => [r.t, r.b]));
-const to = Math.floor(Date.now() / 1000) + 86400, from = Date.UTC(+(process.env.TU_NAM || 2018), 0, 1) / 1000;
+const to = process.env.DEN_NAM ? Date.UTC(+process.env.DEN_NAM, 11, 31) / 1000 + 86400 : Math.floor(Date.now() / 1000) + 86400,   // dchart chi tra ~2.330 nen/lan -> lay khuc cu bang DEN_NAM
+  from = Date.UTC(+(process.env.TU_NAM || 2018), 0, 1) / 1000;
 const UA = { 'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36' };
 async function oh(t){ for (let lan = 0; lan < 4; lan++) { try {
     const r = await fetch(`https://dchart-api.vndirect.com.vn/dchart/history?symbol=${t}&resolution=D&from=${from}&to=${to}`, { headers: UA });

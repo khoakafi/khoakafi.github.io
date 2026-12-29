@@ -1,0 +1,21 @@
+name: bstar-cu-du-lieu
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  tai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+    - uses: actions/checkout@v4
+    - run: node scripts/bo-cung-du-lieu.mjs && mv out/gia.json.gz out/gia-cu.json.gz
+      env:
+        TU_NAM: '2015'
+        DEN_NAM: '2019'
+    - run: node scripts/bo-cung-bctc.mjs
+    - name: day len nhanh bstar-cu-data (khong dung toi main)
+      run: |
+        cd out && git init -q -b bstar-cu-data && git config user.name "kafi-auto" && git config user.email "auto@khoanguyeninvest.vn"
+        git add gia-cu.json.gz bctc.json.gz && git commit -qm "gia 2015-2019 + LNST quy cho viec dung lai B* 2017-2018 $(date -u +%F)"
+        git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:bstar-cu-data
