@@ -667,3 +667,6 @@ Kết quả (sổ đơn giản 25% vốn/deal, trừ phí 0,4%, không lãi kép
   theo `code` + khoảng `date`, có từ 2017). Với TB20 thật: 14/30 deal 2017 ≥ 5 tỷ → sổ ≈ +21% (5 thắng), gần hết nhờ SHS +87% (TB20 8 tỷ, phiên mua 31 tỷ); bỏ SHS ≈ −0,7%. ≥ 15 tỷ thật: 7 deal ≈ −1,4%.
   VOS +99% (giá 1.110 đ, TB20 0,07 tỷ), AGR +59% (1,3 tỷ), PAN +34% (0,7 tỷ), HDG +14% (0,5 tỷ), EIB +14% (0,5 tỷ) không mua được cỡ lệnh. **22/30 phiên mua đóng cửa đúng giá trần** → mua giá đóng cửa nhiều khi không khớp.
   Con số "Prime + sàn 5 tỷ: −1,3%" ghi ở trên là theo GTGD điều chỉnh, KHÔNG dùng.
+
+**Hero: Risk/Reward có thêm dòng "Lãi TB · Lỗ TB" (29/12/2026, anh Khoa: "lỗ trung bình là bao nhiêu, nó chỉ có R:R").** R:R = lãi TB deal thắng ÷ |lỗ TB deal thua|, tính trên vốn từng deal, đã trừ phí 0,4%
+(`bstarStats` trả thêm `aw`, `al`; sổ đến hết năm trước lấy `BSTAR_CURVE.avgw/avgl`, năm nay cộng `BSTAR.liveClosed`). 29/12/2026: 60 thắng +21,6% / 70 thua −3,9% → 5,6; lỗ trung vị −3,2%, nặng nhất −12%.

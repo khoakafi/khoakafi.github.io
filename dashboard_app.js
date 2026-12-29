@@ -1357,7 +1357,7 @@ function bstarStats(cv){
   const nw = C.wins + lw.length, nl = C.losses + ll.length;
   const aw = nw ? (C.avgw*C.wins + lw.reduce((a,b)=>a+b,0))/nw : 0, al = nl ? (C.avgl*C.losses + ll.reduce((a,b)=>a+b,0))/nl : 0;
   return { all:rel(L[1], cv[0][1]), y1:rel(L[1], at(52)[1]), y3:rel(L[1], at(156)[1]), vall:rel(L[2], cv[0][2]), vy1:rel(L[2], at(52)[2]), vy3:rel(L[2], at(156)[2]),
-           maxdd:mdd*100, winrate: nw+nl ? nw/(nw+nl)*100 : 0, rr: al ? Math.abs(aw/al) : 0, ndeal: nw+nl };
+           maxdd:mdd*100, winrate: nw+nl ? nw/(nw+nl)*100 : 0, rr: al ? Math.abs(aw/al) : 0, ndeal: nw+nl, aw: aw, al: al };
 }
 function renderStatsStar(){
   try {
@@ -1808,7 +1808,7 @@ function knHeroVe(){
     const cv = bstarCurve(); const st = cv ? bstarStats(cv) : null;
     if (!st) return;
     const f = v => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1) + '%';
-    const o = (l, v, cls) => `<div><div class="l">${l}</div><div class="v ${cls||''}">${v}</div></div>`;
+    const o = (l, v, cls, phu) => `<div><div class="l">${l}</div><div class="v ${cls||''}">${v}</div>${phu ? `<div class="khPhu" style="font-size:11.5px;color:#6B7280;margin-top:2px;white-space:nowrap">${phu}</div>` : ''}</div>`;
     const nam = new Date().getFullYear();
     const dangTinh = BSTAR.thieu == null && window.BSTAR_CURVE && window.BSTAR_CURVE.end < nam + '-01-01';
     const thieu = (BSTAR.thieu || []).length;
@@ -1818,7 +1818,8 @@ function knHeroVe(){
     num.innerHTML = '<div class="kh-n1">' + o(nhan.replace('Hệ thống từ 2019', 'Lợi nhuận hệ thống từ 2019'), vn(f(st.all)), 'up')
       + o('VN-Index cùng kỳ', vn(f(st.vall)), 'mut') + '</div><div class="kh-n2">'
       + o('Tỷ lệ thắng', Math.round(st.winrate) + '%') + o('Số giao dịch', String(st.ndeal))
-      + o('Risk/Reward', vn(st.rr.toFixed(1))) + o('Drawdown tối đa', '−' + vn(Math.abs(st.maxdd).toFixed(1)) + '%', 'down') + '</div>'
+      + o('Risk/Reward', vn(st.rr.toFixed(1)), '', (st.aw > 0 && st.al < 0) ? 'Lãi TB ' + vn(f(st.aw)) + ' · Lỗ TB ' + vn(f(st.al)) : '') +   /* 29/12/2026 anh Khoa: "lo trung binh la bao nhieu, no chi co R:R" -> ghi ro lai TB deal thang / lo TB deal thua (tren von tung deal, da tru phi) */
+      o('Drawdown tối đa', '−' + vn(Math.abs(st.maxdd).toFixed(1)) + '%', 'down') + '</div>'
       + '<p class="kh-ghi">Sổ mô phỏng theo tín hiệu B★ từ 2019: mỗi deal 25% vốn đầu năm, giá đóng cửa, đã trừ phí 0,4%/deal và lãi vay 13%/năm phần vượt vốn, chưa tính trượt giá. Kết quả quá khứ, không phải cam kết lợi nhuận.</p>';
   }catch(e){}
 }
