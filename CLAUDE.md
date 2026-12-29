@@ -670,3 +670,8 @@ Kết quả (sổ đơn giản 25% vốn/deal, trừ phí 0,4%, không lãi kép
 
 **Hero: Risk/Reward có thêm dòng "Lãi TB · Lỗ TB" (29/12/2026, anh Khoa: "lỗ trung bình là bao nhiêu, nó chỉ có R:R").** R:R = lãi TB deal thắng ÷ |lỗ TB deal thua|, tính trên vốn từng deal, đã trừ phí 0,4%
 (`bstarStats` trả thêm `aw`, `al`; sổ đến hết năm trước lấy `BSTAR_CURVE.avgw/avgl`, năm nay cộng `BSTAR.liveClosed`). 29/12/2026: 60 thắng +21,6% / 70 thua −3,9% → 5,6; lỗ trung vị −3,2%, nặng nhất −12%.
+
+**Kiểm deal B★ bán đúng giá sàn (29/12/2026, anh Khoa: "check kĩ có deal nào phải cắt khi giá sàn không").** 135 deal từ 2019 (133 trong sổ + DCL, KHG bị cấm), đối chiếu phiên bán với VNDirect `stock_prices`
+(`close`, `floorPrice`, `high`, `low`, `nmVolume`): 5 phiên bán đóng cửa đúng giá sàn — VIX 08/09/2025 (+145,4%), PC1 25/08/2025 (+5,9%), NLG 18/08/2023 (+3,3%), CTD 07/05/2026 (−7,0%) và DCL 06/04/2026 (−11,9%, ngoài sổ).
+4 deal trong sổ đều là phiên có khớp lệnh lớn, rơi dần về sàn (không nằm sàn cả phiên); nếu không bán được ở giá sàn mà bán mở cửa hôm sau: VIX +138,8%, PC1 +5,5%, NLG +2,5%, CTD −7,7% (tổng lệch ~8,5 điểm % deal ≈ 2 điểm % vốn).
+DCL nằm sàn một giá 2 phiên liền (06–07/04/2026), thực tế chỉ thoát được từ 08/04 ở khoảng −23% thay vì −11,9%. Thêm 6 phiên bán có chạm sàn trong phiên nhưng đóng cửa trên sàn (MSN 21/10/2025, ORS 10/03/2026, LDG, DCM, VGC, PNJ 2021).
