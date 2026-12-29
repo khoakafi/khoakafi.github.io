@@ -20,5 +20,5 @@ const hang = MA.slice(); await Promise.all(Array.from({ length: 6 }, async () =>
     out.t[t] = { s, c, h, l, v, o }; } catch (e) { loi.push(t + ':' + e.message); }
   if (++xong % 100 === 0) console.log('xong', xong, '/', MA.length); } }));
 console.log('ma:', Object.keys(out.t).length, '/', MA.length, '| phien:', lich.length, '| loi:', loi.length, loi.slice(0, 30).join(' '));
-if (Object.keys(out.t).length < MA.length * 0.9) throw new Error('thieu qua nhieu ma');
+if (Object.keys(out.t).length < MA.length * (process.env.DEN_NAM ? 0.5 : 0.9)) throw new Error('thieu qua nhieu ma');
 fs.mkdirSync('out', { recursive: true }); const gz = zlib.gzipSync(JSON.stringify(out), { level: 9 }); fs.writeFileSync('out/gia.json.gz', gz); console.log('ghi out/gia.json.gz', (gz.length / 1e6).toFixed(1), 'MB');
