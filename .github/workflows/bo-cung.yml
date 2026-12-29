@@ -1,6 +1,15 @@
 name: bo-cung-du-lieu
 on:
   workflow_dispatch:
+    inputs:
+      tu_nam:
+        description: Nam bat dau keo gia
+        default: '2018'
+        type: string
+      pe:
+        description: Keo ca P/E theo ngay (cham, ~5 phut)
+        default: true
+        type: boolean
 permissions:
   contents: write
 jobs:
@@ -10,9 +19,12 @@ jobs:
     steps:
     - uses: actions/checkout@v4
     - run: node scripts/bo-cung-du-lieu.mjs
+      env:
+        TU_NAM: ${{ inputs.tu_nam }}
     - run: node scripts/bo-cung-pe.mjs
+      if: ${{ inputs.pe }}
     - name: day len nhanh bo-cung-data (khong dung toi main)
       run: |
         cd out && git init -q -b bo-cung-data && git config user.name "kafi-auto" && git config user.email "auto@khoanguyeninvest.vn"
-        git add gia.json.gz pe.json.gz && git commit -qm "gia ngay cho nghien cuu bo cung $(date -u +%F)"
+        git add gia.json.gz && (git add pe.json.gz 2>/dev/null || true) && git commit -qm "gia ngay cho nghien cuu bo cung $(date -u +%F)"
         git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:bo-cung-data
