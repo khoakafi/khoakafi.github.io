@@ -66,7 +66,8 @@
   async function phatHanhBstarLive(tok){
     var SIGS=window.SIGS, C=window.BSTAR_CURVE;
     if(!SIGS||!SIGS.t) throw new Error('chua co SIGS');
-    var y=new Date().getFullYear(), moc=new Date(Date.now()-200*86400000).toISOString().slice(0,10);
+    var y=new Date().getFullYear(); try{ var ce=window.BSTAR_CURVE&&window.BSTAR_CURVE.end; if(ce) y=Math.min(y, +String(ce).slice(0,4)+1); }catch(e){}   /* 01/01/2027: 'nam song' = nam sau nam da chot trong so, khong phai nam tren dong ho */
+    var moc=new Date(Date.now()-200*86400000).toISOString().slice(0,10);
     var giuTu=(y-1)+'-12-01';
     var need={}; dealsB(SIGS).forEach(function(d){ if(d.bdate>=(y+'-01-01')||d.bdate>=moc) need[d.t]=1; });
     ((C&&C.carry)||[]).forEach(function(c){ need[c.t]=1; });

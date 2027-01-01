@@ -675,3 +675,11 @@ Kết quả (sổ đơn giản 25% vốn/deal, trừ phí 0,4%, không lãi kép
 (`close`, `floorPrice`, `high`, `low`, `nmVolume`): 5 phiên bán đóng cửa đúng giá sàn — VIX 08/09/2025 (+145,4%), PC1 25/08/2025 (+5,9%), NLG 18/08/2023 (+3,3%), CTD 07/05/2026 (−7,0%) và DCL 06/04/2026 (−11,9%, ngoài sổ).
 4 deal trong sổ đều là phiên có khớp lệnh lớn, rơi dần về sàn (không nằm sàn cả phiên); nếu không bán được ở giá sàn mà bán mở cửa hôm sau: VIX +138,8%, PC1 +5,5%, NLG +2,5%, CTD −7,7% (tổng lệch ~8,5 điểm % deal ≈ 2 điểm % vốn).
 DCL nằm sàn một giá 2 phiên liền (06–07/04/2026), thực tế chỉ thoát được từ 08/04 ở khoảng −23% thay vì −11,9%. Thêm 6 phiên bán có chạm sàn trong phiên nhưng đóng cửa trên sàn (MSN 21/10/2025, ORS 10/03/2026, LDG, DCM, VGC, PNJ 2021).
+
+## Sang năm mới mà sổ B★ chưa chốt năm cũ (01/01/2027: hero tụt 640% → 520%, 131 → 120 deal)
+
+`bstar_books.js` mới chốt đến hết 2025 (`BSTAR_CURVE.end`). Code tính "năm nay" bằng `new Date().getFullYear()` → sang 2027 chỉ tải giá cho deal từ ~giữa 6/2026 (mốc 200 ngày), deal đầu 2026 bị bỏ khỏi đường hiệu suất,
+bảng tháng không có dòng 2026, danh sách deal mất 2026. Đã sửa (`dashboard_app.js`, `app-shell.js`, `autorun.js` v=20270101a): `bstarNamSong()` = năm đầu tiên CHƯA chốt trong sổ (năm sau `BSTAR_CURVE.end`), `bstarY0()`;
+`bstarLoadPrices`, `bstarRecent`, khung deal chờ giá, `phatHanhBstarLive` đều dùng mốc này; `bstarBookLive(năm)` tính sống cho từng năm chưa chốt (2026 ghi "tạm tính", năm hiện tại "đang chạy"). Kho giá đổi khoá `v3`.
+**Việc còn nợ ở kafi-core:** nướng 2026 vào `bstar_books.js` (`nuong_bstar`), và sửa `run.mjs` bước nướng `bstar_live.js` theo cùng mốc (bản run.mjs hiện sẽ chỉ giữ giá từ 01/12/2026 → client bỏ file đó, tự tải dchart từ 15/11/2025, chậm vài giây nhưng đúng).
+Mỗi lần sang năm mới: kiểm hero ngay ngày 01–02/01.

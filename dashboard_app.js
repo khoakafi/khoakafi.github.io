@@ -1147,6 +1147,11 @@ function renderTops(){
    Các năm đã khép: window.BSTAR_BOOKS (bstar_books.js). Năm hiện tại: tính sống ở đây, cùng quy ước. */
 const BSTAR = { deals:null, px:{}, vni:null, ready:false, thieu:null, loi:{} };   // thieu=null: chua tai xong lan dau
 window.__bstar = { S:BSTAR, deals:()=>bstarDeals(), live:()=>bstarBookLive(), curve:()=>bstarCurve(), stats:(cv)=>bstarStats(cv), recent:()=>bstarRecent() };
+/* 01/01/2027: so B* (bstar_books.js) moi chot den het 2025. Sang 2027 code hieu "nam nay" = 2027 nen chi tai gia cho deal tu ~giua 6/2026,
+   cac deal dau 2026 bi bo -> hero 640% tut con 520%, 131 deal con 120, khong co dong 2026 trong bang thang.
+   "Nam song" = nam dau tien CHUA chot trong so (nam sau BSTAR_CURVE.end), khong phai nam tren dong ho. Moi cho tinh song deu dung moc nay. */
+function bstarNamSong(){ const C = window.BSTAR_CURVE, yNay = new Date().getFullYear(); const yEnd = (C && C.end) ? +String(C.end).slice(0,4) : yNay - 1; return Math.min(yNay, yEnd + 1); }
+function bstarY0(){ return bstarNamSong() + '-01-01'; }
 function bstarDeals(){
   if (BSTAR.deals) return BSTAR.deals;
   const out = []; const T = (window.SIGS && window.SIGS.t) || {};
@@ -1207,7 +1212,7 @@ async function bstarTaiNhom(syms, from, to, song){
   return ra;
 }
 async function bstarLoadPrices(onlyOpen){
-  const y = new Date().getFullYear();
+  const y = bstarNamSong();
   const moc = new Date(Date.now()-200*86400000).toISOString().slice(0,10);
   const deals = bstarDeals().filter(d => d.bdate >= (y+'-01-01') || d.bdate >= moc);
   const need = new Set(deals.map(d => d.t));
@@ -1215,7 +1220,7 @@ async function bstarLoadPrices(onlyOpen){
   const mo = new Set(deals.filter(d => !d.sdate).map(d => d.t));
   /* 1) Lay tu kho (giu QUA NGAY, khong theo phien): lich su den phien truoc khong doi, con gia
         hom nay bstarGia lay tu bang gia (byT) roi. Ma nao lich su ket thuc truoc phien truoc -> tai lai. */
-  const khoa = 'v2';
+  const khoa = 'v3';
   const phienTruoc = knPhienTruoc(new Date(Date.now() + 7*3600*1000)).toISOString().slice(0,10);
   const kho = knDocCache(KN_BS_KHO, khoa) || {};
   // Du lich su = bat dau tu thang 12 nam truoc (may phat hanh giu tu 01/12). Truoc: 'ds.length > 100' -> thang 1 den ~cuoi thang 4 moi nam
@@ -1238,7 +1243,7 @@ async function bstarLoadPrices(onlyOpen){
   const can = [...need].filter(s => !BSTAR.px[s] || (onlyOpen && mo.has(s)));
   /* 02/12/2026: truoc chi lay 330 ngay -> sang thang 12 mat gia 01/12 nam truoc..dau nam: deal mua dau nam + vi the chuyen tu nam truoc bi bo,
      hero tu 6xx% rot con 490%. Lay toi thieu tu 15/11 nam truoc. */
-  const to = NOW()+86400, from = Math.min(to - 86400*330, Date.UTC(new Date().getFullYear()-1, 10, 15)/1000);
+  const to = NOW()+86400, from = Math.min(to - 86400*330, Date.UTC(bstarNamSong()-1, 10, 15)/1000);
   const [ra, vni] = await Promise.all([
     bstarTaiNhom(can, from, to, 8),
     bstarTaiNhom(['VNINDEX'], from, to, 1)     // VN-Index luon nap lai: khong thi duong so sanh dung im ca phien
@@ -1251,7 +1256,7 @@ async function bstarLoadPrices(onlyOpen){
   BSTAR.ready = !!BSTAR.vni;
 }
 function bstarRecent(){
-  const y0 = new Date().getFullYear()+'-01-01';
+  const y0 = bstarY0();
   const fmt = d => d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(2,4);
   const rows = [];
   // năm hiện tại: tính sống từ dấu X + giá dchart
@@ -1276,11 +1281,12 @@ function bstarRecent(){
   rows.sort((a,b) => a.bdate < b.bdate ? 1 : (a.bdate > b.bdate ? -1 : 0));
   return rows;
 }
-function bstarBookLive(){
-  const y = new Date().getFullYear(); const ys = String(y);
+function bstarBookLive(nam){
+  const y = nam || new Date().getFullYear(); const ys = String(y);
   const ds = bstarDeals().filter(d => d.bdate.slice(0,4) === ys).map(d => ({...d}));
-  if (!ds.length || !BSTAR.vni) return null;
-  const cal = BSTAR.vni.ds.filter(d => d >= ys+'-01-01');
+  if (!BSTAR.vni) return null;
+  const cal = BSTAR.vni.ds.filter(d => d >= ys+'-01-01' && d <= ys+'-12-31');   // chi trong nam do: nam da qua (2026 khi dang o 2027) khong lan sang nam sau
+  if (!ds.length || !cal.length) return { m:{}, spill:0, year:0, vni: cal.length ? (BSTAR.vni.mp[cal[cal.length-1]]/BSTAR.vni.mp[cal[0]]-1)*100 : 0, n:0, win:0, maxpos:0, maxexp:0, live:true };
   const by = {}; ds.forEach(d => (by[d.bdate] = by[d.bdate] || []).push(d));
   let nav = 100, opn = [], wins = 0, maxpos = 0, maxexp = 0; const mend = {}; let last = 100;
   const FEE = 0.004, MR = 0.13/250;
@@ -1376,9 +1382,12 @@ function renderStatsStar(){
 }
 function renderMonthlyStar(){
   const el = document.getElementById('moTable'); if (!el || !window.BSTAR_BOOKS) return false;
-  const B = Object.assign({}, window.BSTAR_BOOKS); const live = BSTAR.ready ? bstarBookLive() : null;
-  if (live) B[String(new Date().getFullYear())] = live;
-  else if (!B[String(new Date().getFullYear())]) B[String(new Date().getFullYear())] = { m:{}, spill:0, year:0, vni:0, n:'…', win:'…', live:true, pending:true };
+  const B = Object.assign({}, window.BSTAR_BOOKS);
+  for (let yy = bstarNamSong(); yy <= new Date().getFullYear(); yy++) {   // moi nam chua chot trong so deu tinh song (2026 va 2027 khi so moi chot het 2025)
+    const live = BSTAR.ready ? bstarBookLive(yy) : null;
+    if (live) B[String(yy)] = live;
+    else if (!B[String(yy)]) B[String(yy)] = { m:{}, spill:0, year:0, vni:0, n:'…', win:'…', live:true, pending:true };
+  }
   const years = Object.keys(B).sort();
   const G = ['#EAF7EF','#D0EFDC','#AEE4C4','#86D7A8','#5CC98C'], R = ['#FDEEEE','#FBD9DA','#F8C2C3','#F3A6A8','#EE8A8D'];
   let nAct = 0, nPos = 0, best = null, worst = null;
@@ -1394,10 +1403,10 @@ function renderMonthlyStar(){
   const thS = 'border-bottom:none;text-align:center;padding:4px 0;font-size:11px';
   const head = `<tr><th style="${thS};text-align:left;padding-left:4px">Năm</th>` + Array.from({length:12},(_,i)=>`<th style="${thS}">T${i+1}</th>`).join('') + `<th style="${thS}">Sau 31/12</th><th style="${thS}">Cả năm</th><th style="${thS}">VN-Index</th><th style="${thS}">Deal ★</th></tr>`;
   const rows = years.slice().reverse().map(y => { const b = B[y];
-    return `<tr><td style="border-top:none;text-align:left;padding:6px 4px"><b>${y}</b>${b.live?'<span class="hint" style="margin-left:4px">đang chạy</span>':''}</td>` + Array.from({length:12},(_,i)=>cell(b.m[i+1])).join('')
+    return `<tr><td style="border-top:none;text-align:left;padding:6px 4px"><b>${y}</b>${b.live?'<span class="hint" style="margin-left:4px">' + (String(y) === String(new Date().getFullYear()) ? 'đang chạy' : 'tạm tính') + '</span>':''}</td>` + Array.from({length:12},(_,i)=>cell(b.m[i+1])).join('')
       + cell(b.spill)
       + `<td style="border-top:none;text-align:center;padding:6px 0;border-radius:4px;background:${b.pending?'#9CA3AF':(Math.abs(b.year)<0.05?'#9CA3AF':(b.year>0?'#128A3E':'#E5484D'))};color:#fff;font-weight:700">${b.pending?'…':(Math.abs(b.year)<0.05?'0.0':(b.year>0?'+':'−')+Math.abs(b.year).toFixed(1))}</td>`
-      + `<td style="border-top:none;text-align:center;padding:6px 0;color:#6B7280;font-weight:600">${b.pending?'…':(b.vni>0?'+':'−')+Math.abs(b.vni).toFixed(1)}</td>`
+      + `<td style="border-top:none;text-align:center;padding:6px 0;color:#6B7280;font-weight:600">${b.pending?'…':(Math.abs(b.vni)<0.05?'0.0':(b.vni>0?'+':'−')+Math.abs(b.vni).toFixed(1))}</td>`
       + `<td style="border-top:none;text-align:center;padding:6px 0;color:#6B7280;font-weight:500;font-size:11.5px">${b.n} · thắng ${b.win}</td></tr>`; });
   el.innerHTML = `<table style="border-collapse:separate;border-spacing:2px;table-layout:fixed;font-size:12px">` + head + rows.join('') + '</table>'
     + `<div class="hint" style="margin-top:8px">Chỉ deal B★. Mỗi năm một sổ riêng khởi đầu 100, gồm deal mua trong năm, giả định vào hết, mỗi deal đúng 25% NAV đầu năm (cố định cả năm, cuối năm mới cộng lãi), phí 0,4%, vay 13%/năm phần vượt vốn. "Sau 31/12" = lãi/lỗ phát sinh sau 31/12 của deal mua cuối năm bán sang năm sau (thuộc sổ năm mua).</div>`;
@@ -1409,13 +1418,14 @@ function renderRecentStar(){
   if (BSTAR.ready) rows = bstarRecent();
   else {
     // chưa có giá: vẽ ngay khung B★ (deal năm nay chờ giá, các năm cũ đã chốt) để không giật khi giá về
-    const y0 = String(new Date().getFullYear())+'-01-01'; const fmt = d => d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(2,4);
+    const y0 = bstarY0(); const fmt = d => d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(2,4);
     rows = bstarDeals().filter(d => d.bdate >= y0).map(d => ({ t:d.t, bd:fmt(d.bdate), bdate:d.bdate, bp:'…', sp:'…', sd:d.sdate ? fmt(d.sdate) : '—', ret:null, open:!d.sdate, buy:knBuyOf(d.t, d.bdate) }))
       .concat((window.BSTAR_DEALS || []).filter(d => d.b < y0 && !BO_CUNG.has(d.t)).map(d => ({ t:d.t, bd:fmt(d.b), bdate:d.b, bp:d.bp, sp:d.sp, sd:fmt(d.s), ret:+(((d.sp/d.bp-1)*100)-0.4).toFixed(1), open:false, buy:knBuyOf(d.t, d.b) })));
   }
   if (!rows.length) return false;
-  const yNow = String(new Date().getFullYear());
-  const nNow = rows.filter(r => r.bdate.slice(0,4) === yNow).length;
+  let yNow = String(new Date().getFullYear());
+  let nNow = rows.filter(r => r.bdate.slice(0,4) === yNow).length;
+  if (!nNow) { yNow = rows.reduce((m, r) => r.bdate > m ? r.bdate : m, '').slice(0,4); nNow = rows.filter(r => r.bdate.slice(0,4) === yNow).length; }   // dau nam chua co deal: ghi nam gan nhat co deal
   try { const cd = el.closest ? el.closest('.card') : el.parentElement; const h = cd && cd.querySelector('h2'); if (h) h.innerHTML = 'TÍN HIỆU B★ ' + yNow + ' <span class="hint">' + nNow + ' deal · kéo xuống xem từ ' + rows[rows.length-1].bdate.slice(0,4) + '</span>'; } catch(e){}
   const thS = 'position:sticky;top:0;background:#fff;z-index:1';
   let lastY = null; const body = [];
@@ -5128,7 +5138,7 @@ window.KN = {
   LB_SECTORS, LB_BANDS, lbBand, lbLoad,
   get lbScores(){ return lbScores; }, get lbKhoa(){ return lbKhoa; }, get lbLoading(){ return lbLoading; }, get lbStamp(){ return lbStamp; },
   SEC_GROUPS, drawSec, get secCache(){ return secCache; }, get secGrp(){ return secGrp; }, set secGrp(v){ secGrp = v; },
-  BSTAR, bstarDeals, bstarRecent, bstarCurve, bstarGia, bstarNgayVN, knHieuSuatTuoi, knBuyOf,
+  BSTAR, bstarDeals, bstarRecent, bstarCurve, bstarGia, bstarNgayVN, bstarY0, knHieuSuatTuoi, knBuyOf,
   knKhoaPhien, KN_MOC_LB, KN_MOC_SEC, knDocCache, knGhiCache,
   get curT(){ return curT; }, get curOhlc(){ return curOhlc; }, get proOh(){ return proOh; }, get curMarkers(){ return curMarkers; },
   get proChart(){ return proChart; }, get proVolChart(){ return proVolChart; }, get proLoadedFor(){ return proLoadedFor; },

@@ -570,7 +570,7 @@
     var c = K.knDocCache('kn_deals', khoa); if (c && c.length){ dealsDone = true; return c; }
     /* chưa có giá: dựng khung từ dấu X (deal năm nay chờ giá, năm cũ đã chốt) */
     try {
-      var y0 = String(new Date().getFullYear()) + '-01-01'; var f = function(d){ return d.slice(8,10) + '/' + d.slice(5,7) + '/' + d.slice(2,4); };
+      var y0 = (K.bstarY0 ? K.bstarY0() : String(new Date().getFullYear()) + '-01-01'); var f = function(d){ return d.slice(8,10) + '/' + d.slice(5,7) + '/' + d.slice(2,4); };
       var now = K.bstarDeals().filter(function(d){ return d.bdate >= y0; }).map(function(d){ return {t:d.t, bd:f(d.bdate), bdate:d.bdate, bp:null, sp:null, sd:d.sdate ? f(d.sdate) : '—', ret:null, open:!d.sdate}; });
       var old = (window.BSTAR_DEALS || []).filter(function(d){ return d.b < y0; }).map(function(d){ return {t:d.t, bd:f(d.b), bdate:d.b, bp:d.bp, sp:d.sp, sd:f(d.s), ret:+(((d.sp/d.bp-1)*100)-0.4).toFixed(1), open:false}; });
       return now.concat(old);
