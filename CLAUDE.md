@@ -681,5 +681,10 @@ DCL nằm sàn một giá 2 phiên liền (06–07/04/2026), thực tế chỉ t
 `bstar_books.js` mới chốt đến hết 2025 (`BSTAR_CURVE.end`). Code tính "năm nay" bằng `new Date().getFullYear()` → sang 2027 chỉ tải giá cho deal từ ~giữa 6/2026 (mốc 200 ngày), deal đầu 2026 bị bỏ khỏi đường hiệu suất,
 bảng tháng không có dòng 2026, danh sách deal mất 2026. Đã sửa (`dashboard_app.js`, `app-shell.js`, `autorun.js` v=20270101a): `bstarNamSong()` = năm đầu tiên CHƯA chốt trong sổ (năm sau `BSTAR_CURVE.end`), `bstarY0()`;
 `bstarLoadPrices`, `bstarRecent`, khung deal chờ giá, `phatHanhBstarLive` đều dùng mốc này; `bstarBookLive(năm)` tính sống cho từng năm chưa chốt (2026 ghi "tạm tính", năm hiện tại "đang chạy"). Kho giá đổi khoá `v3`.
-**Việc còn nợ ở kafi-core:** nướng 2026 vào `bstar_books.js` (`nuong_bstar`), và sửa `run.mjs` bước nướng `bstar_live.js` theo cùng mốc (bản run.mjs hiện sẽ chỉ giữ giá từ 01/12/2026 → client bỏ file đó, tự tải dchart từ 15/11/2025, chậm vài giây nhưng đúng).
+**Đã chốt 2026 vào `bstar_books.js` ngay 01/01/2027 (anh Khoa: "tính luôn 2026 đi, chốt sổ rồi mà")** bằng chính phép tính sống của trang: `scripts/chot-so/chot.js` (Chromium mở trang, dchart lấy từ
+`gia.json.gz` của nhánh `bo-cung-data` — chạy `bo-cung.yml` ô `tu_nam` = năm trước, `pe` = false; cần thư viện chart.js + lightweight-charts cài ở `npmc/` cạnh script và `python3 -m http.server 8766` tại thư mục web)
+→ `chot-kq.json` → `ghi-so.js <thư mục web>` ghi `BSTAR_BOOKS[năm]`, thêm deal vào `BSTAR_DEALS`, nối điểm tuần + `nav`/`eq0`/`end`/`carry`/`wins`/`losses`/`avgw`/`avgl` vào `BSTAR_CURVE`. Script tự dừng nếu thiếu giá,
+đường tính lại không khớp trang, hoặc còn vị thế mở cuối năm (chưa xử lý phần "spill"). Kết quả: hết 2026 **+640,65%** (nav 740,6476), 131 deal, 61 thắng / 70 thua, lãi TB +21,41% / lỗ TB −3,85%, sụt tối đa −9,05%;
+riêng 2026 **+26,62%** (VN-Index −11,66%), 16 deal, 7 thắng, tối đa 5 mã cùng lúc; không còn vị thế mở 31/12/2026. Nhớ tăng `bstar_books.js?v=`. Chưa đối chiếu với `nuong_bstar` của kafi-core.
+**Việc còn nợ ở kafi-core:** đối chiếu sổ 2026 bằng `nuong_bstar` chế độ `kiem`, và sửa `run.mjs` bước nướng `bstar_live.js` theo cùng mốc (bản run.mjs hiện sẽ chỉ giữ giá từ 01/12/2026 → client bỏ file đó, tự tải dchart từ 15/11/2025, chậm vài giây nhưng đúng).
 Mỗi lần sang năm mới: kiểm hero ngay ngày 01–02/01.

@@ -1,0 +1,17 @@
+const fs=require('fs');const WT=process.argv[2];const kq=JSON.parse(fs.readFileSync(__dirname+'/chot-kq.json'));
+const src=fs.readFileSync(WT+'/bstar_books.js','utf8');const w={};new Function('window',src)(w);
+const B=w.BSTAR_BOOKS,DL=w.BSTAR_DEALS,C=w.BSTAR_CURVE;const nam=kq.cal[1].slice(0,4);
+if(C.end>=nam+'-01-01')throw new Error('so da chot '+C.end);if(kq.thieu.length||kq.bo.length||!kq.khopWeb)throw new Error('du lieu chua du/khong khop');if(kq.carry.length)throw new Error('con vi the mo cuoi nam — chua xu ly spill');
+const r2=v=>+(+v).toFixed(2);const bk=kq.book;const m={};for(let k=1;k<=12;k++)m[k]=bk.m[k]==null?null:r2(bk.m[k]);
+B[nam]={m,spill:0,year:r2(bk.year),vni:r2(bk.vni),n:bk.n,win:bk.win,maxpos:bk.maxpos,maxexp:bk.maxexp};
+const moi=kq.deals.filter(d=>d.b.slice(0,4)===nam).map(d=>({t:d.t,b:d.b,s:d.s,bp:+(+d.bp).toFixed(3),sp:+(+d.sp).toFixed(3)})).sort((a,b)=>a.b<b.b?1:-1);
+const DL2=moi.concat(DL);
+const W=kq.closed.filter(x=>x>0),L=kq.closed.filter(x=>x<=0);const wins=C.wins+W.length,losses=C.losses+L.length;
+const avgw=(C.avgw*C.wins+W.reduce((a,b)=>a+b,0))/wins,avgl=(C.avgl*C.losses+L.reduce((a,b)=>a+b,0))/losses;
+const C2={pts:C.pts.concat(kq.live),nav:+kq.nav.toFixed(4),eq0:+kq.eq.toFixed(4),end:kq.cal[1],vni0:C.vni0,carry:[],wins,losses,avgw:r2(avgw),avgl:r2(avgl)};
+const i=src.indexOf('window.BSTAR_BOOKS=');let dau=src.slice(0,i);
+const ghiChu='/* Chot '+nam+' ngay 01/01/2027 bang chinh phep tinh song cua trang (bstarCurve / bstarBookLive, scratchpad chot.js): gia dong cua dchart den '+kq.cal[1]+', '+moi.length+' deal, khong con vi the mo cuoi nam.\n   Chua qua nuong_bstar cua kafi-core (phien Claude khong vao duoc kho do) — khi vao duoc thi chay che do kiem de doi chieu. */\n';
+const out=dau+ghiChu+'window.BSTAR_BOOKS='+JSON.stringify(B)+';\nwindow.BSTAR_DEALS='+JSON.stringify(DL2)+';\nwindow.BSTAR_CURVE='+JSON.stringify(C2)+';\n';
+new Function('window',out)({});fs.writeFileSync(WT+'/bstar_books.js',out);
+console.log('da ghi: end',C2.end,'| nav',C2.nav,'| pts',C2.pts.length,'| deals',DL2.length,'| thang/thua',wins,losses,'| avgw',C2.avgw,'avgl',C2.avgl,'| so',nam,JSON.stringify(B[nam]));
+console.log('deal '+nam+':',moi.map(d=>d.t+' '+d.b.slice(5)+' '+d.bp+'→'+d.sp+' ('+((d.sp/d.bp-1)*100-0.4).toFixed(1)+'%)').join(' | '));

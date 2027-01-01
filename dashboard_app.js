@@ -1146,7 +1146,7 @@ function renderTops(){
    Nguồn sự thật: window.SIGS.t[mã].m (dấu X = B★, S = bán). Giá: dchart nến ngày (tải khi mở tab).
    Các năm đã khép: window.BSTAR_BOOKS (bstar_books.js). Năm hiện tại: tính sống ở đây, cùng quy ước. */
 const BSTAR = { deals:null, px:{}, vni:null, ready:false, thieu:null, loi:{} };   // thieu=null: chua tai xong lan dau
-window.__bstar = { S:BSTAR, deals:()=>bstarDeals(), live:()=>bstarBookLive(), curve:()=>bstarCurve(), stats:(cv)=>bstarStats(cv), recent:()=>bstarRecent() };
+window.__bstar = { S:BSTAR, deals:()=>bstarDeals(), live:(y)=>bstarBookLive(y), curve:()=>bstarCurve(), stats:(cv)=>bstarStats(cv), recent:()=>bstarRecent() };
 /* 01/01/2027: so B* (bstar_books.js) moi chot den het 2025. Sang 2027 code hieu "nam nay" = 2027 nen chi tai gia cho deal tu ~giua 6/2026,
    cac deal dau 2026 bi bo -> hero 640% tut con 520%, 131 deal con 120, khong co dong 2026 trong bang thang.
    "Nam song" = nam dau tien CHUA chot trong so (nam sau BSTAR_CURVE.end), khong phai nam tren dong ho. Moi cho tinh song deu dung moc nay. */
